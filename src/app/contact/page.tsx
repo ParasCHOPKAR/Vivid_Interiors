@@ -17,8 +17,8 @@ const contactFaqs = [
     a: "Our initial discovery session is complimentary. Should you decide to proceed with our studio, we prepare a formal engagement contract with 3D visualization, detailed space plans, and a guaranteed itemized BOQ.",
   },
   {
-    q: "Do you take projects outside our studio cities?",
-    a: "Yes. In addition to Mumbai, Bengaluru, Delhi NCR, Hyderabad, and Pune, our turnkey project management team routinely delivers luxury villas and estates in Goa, Alibaug, Chandigarh, Chennai, and overseas for NRI clients.",
+    q: "Do you design projects outside Pune?",
+    a: "Our flagship atelier and core execution teams are based in Pune (serving Kothrud, Erandwane, Koregaon Park, Baner, Kalyani Nagar, Viman Nagar, Hinjawadi, and surrounding areas). We also deliver turnkey luxury villas in nearby destinations such as Lonavala and Khandala, as well as comprehensive remote design management for NRI homeowners building in Pune.",
   },
   {
     q: "How early should we engage Vivid Interiors before receiving possession?",
@@ -34,7 +34,7 @@ export default function ContactPage() {
     name: "",
     email: "",
     phone: "",
-    city: "Mumbai",
+    city: "Pune - Kothrud / Erandwane / Karve Road",
     propertyType: "Luxury Apartment",
     budget: "₹60L – ₹1.2 Cr",
     meetingType: "In-Person Studio Visit",
@@ -166,13 +166,14 @@ export default function ContactPage() {
                       value={formData.city}
                       onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                     >
-                      <option value="Mumbai">Mumbai (Bandra / South Bombay / Suburbs)</option>
-                      <option value="Bengaluru">Bengaluru (Indiranagar / Whitefield / Koramangala)</option>
-                      <option value="Delhi NCR">Delhi NCR (Gurgaon / Central Delhi / Noida)</option>
-                      <option value="Hyderabad">Hyderabad (Jubilee Hills / Hitec City)</option>
-                      <option value="Pune">Pune (Koregaon Park / Kalyani Nagar)</option>
-                      <option value="Goa">Goa (Villa / Estate)</option>
-                      <option value="Overseas / NRI">International / NRI Client</option>
+                      <option value="Pune - Kothrud / Erandwane / Karve Road">Pune (Kothrud / Erandwane / Karve Rd)</option>
+                      <option value="Pune - Koregaon Park / Kalyani Nagar">Pune (Koregaon Park / Kalyani Nagar / Boat Club)</option>
+                      <option value="Pune - Baner / Balewadi / Aundh">Pune (Baner / Balewadi / Aundh)</option>
+                      <option value="Pune - Shivaji Nagar / Model Colony / Prabhat Rd">Pune (Shivaji Nagar / Model Colony / Prabhat Rd)</option>
+                      <option value="Pune - Viman Nagar / Kharadi / Magarpatta">Pune (Viman Nagar / Kharadi / Magarpatta)</option>
+                      <option value="Pune - Hinjawadi / Wakad / Bavdhan">Pune (Hinjawadi / Wakad / Bavdhan)</option>
+                      <option value="Pune Surrounds / Lonavala / Khandala">Pune Surrounds (Lonavala / Khandala Villa)</option>
+                      <option value="Overseas / NRI (Building in Pune)">International / NRI Client (Building in Pune)</option>
                     </select>
                   </div>
                 </div>
