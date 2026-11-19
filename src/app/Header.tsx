@@ -98,7 +98,15 @@ export default function Header() {
   };
 
   const isProjectsActive = pathname === "/projects";
-  const isServicesActive = pathname.startsWith("/services");
+  const isServicesActive =
+    pathname.startsWith("/services") ||
+    pathname.includes("residential-interior-design") ||
+    pathname.includes("commercial-interior-design") ||
+    pathname.includes("turnkey-interior-solutions") ||
+    pathname.includes("modular-kitchen-furniture") ||
+    pathname.includes("architectural-3d-visualization") ||
+    pathname.includes("lighting-ceiling-design") ||
+    pathname.includes("landscape-design");
   const isAboutActive = pathname === "/about" || pathname === "/how-it-work" || pathname === "/testimonials";
   const isResourcesActive = pathname === "/design-ideas" || pathname === "/locations";
 
@@ -175,77 +183,166 @@ export default function Header() {
                 >
                   <div className="flyout-card mega">
                     <div className="mega-cols">
-                      {/* Column 1: Residential */}
+                      {/* Column 1: Services 1 & 2 */}
                       <div className="mega-col">
                         <div className="mega-group">
-                          <div className="mega-h">Residential</div>
-                          <Link className="dd-item" href="/services#residential" onClick={() => setActiveDropdown(null)}>
-                            Residential Interiors
+                          <Link
+                            href="/residential-interior-design-in-pune"
+                            className="mega-h"
+                            style={{ textDecoration: "none", display: "block" }}
+                            onClick={() => setActiveDropdown(null)}
+                          >
+                            1. Residential Interior Design
                           </Link>
-                          <Link className="dd-item" href="/services#apartment" onClick={() => setActiveDropdown(null)}>
-                            Apartment Interiors (2–4 BHK & Above)
+                          <Link className="dd-item" href="/residential-interior-design-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Apartment Design (1BHK, 2BHK, 3BHK)
                           </Link>
-                          <Link className="dd-item" href="/services#villa" onClick={() => setActiveDropdown(null)}>
-                            Villa & Penthouse
+                          <Link className="dd-item" href="/residential-interior-design-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Villa & Bungalow Interiors
                           </Link>
-                          <Link className="dd-item" href="/services#bungalow" onClick={() => setActiveDropdown(null)}>
-                            Bungalow & Row House
+                          <Link className="dd-item" href="/residential-interior-design-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Living Room & Dining Design
                           </Link>
-                          <Link className="dd-item" href="/services#kitchen" onClick={() => setActiveDropdown(null)}>
-                            Modular Kitchen & Wardrobe
+                          <Link className="dd-item" href="/residential-interior-design-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Bedroom & Wardrobe Design
+                          </Link>
+                          <Link className="dd-item" href="/residential-interior-design-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Home Renovation
+                          </Link>
+                        </div>
+
+                        <div className="mega-group">
+                          <Link
+                            href="/commercial-interior-design-in-pune"
+                            className="mega-h"
+                            style={{ textDecoration: "none", display: "block" }}
+                            onClick={() => setActiveDropdown(null)}
+                          >
+                            2. Commercial Interior Design
+                          </Link>
+                          <Link className="dd-item" href="/commercial-interior-design-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Corporate Office Interiors
+                          </Link>
+                          <Link className="dd-item" href="/commercial-interior-design-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Retail & Showroom Interiors
+                          </Link>
+                          <Link className="dd-item" href="/commercial-interior-design-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Restaurant & Cafe Interiors
+                          </Link>
+                          <Link className="dd-item" href="/commercial-interior-design-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Clinic, Healthcare & Workspaces
                           </Link>
                         </div>
                       </div>
 
-                      {/* Column 2: Signature & Commercial */}
+                      {/* Column 2: Services 3 & 4 */}
                       <div className="mega-col">
                         <div className="mega-group">
-                          <div className="mega-h">Signature</div>
-                          <Link className="dd-item" href="/services#turnkey" onClick={() => setActiveDropdown(null)}>
-                            Turnkey Interiors
+                          <Link
+                            href="/turnkey-interior-solutions-in-pune"
+                            className="mega-h"
+                            style={{ textDecoration: "none", display: "block" }}
+                            onClick={() => setActiveDropdown(null)}
+                          >
+                            3. Turnkey Interior Solutions
                           </Link>
-                          <Link className="dd-item" href="/services#renovation" onClick={() => setActiveDropdown(null)}>
-                            Luxury Renovation
+                          <Link className="dd-item" href="/turnkey-interior-solutions-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Complete Design & Execution
+                          </Link>
+                          <Link className="dd-item" href="/turnkey-interior-solutions-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Material Procurement & PMC
+                          </Link>
+                          <Link className="dd-item" href="/turnkey-interior-solutions-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Civil & Interior Work
+                          </Link>
+                          <Link className="dd-item" href="/turnkey-interior-solutions-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Electrical & Plumbing Coordination
+                          </Link>
+                          <Link className="dd-item" href="/turnkey-interior-solutions-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Site Supervision & Handover
                           </Link>
                         </div>
+
                         <div className="mega-group">
-                          <div className="mega-h">Commercial & Developer</div>
-                          <Link className="dd-item" href="/services#commercial" onClick={() => setActiveDropdown(null)}>
-                            Office & Commercial
+                          <Link
+                            href="/modular-kitchen-furniture-in-pune"
+                            className="mega-h"
+                            style={{ textDecoration: "none", display: "block" }}
+                            onClick={() => setActiveDropdown(null)}
+                          >
+                            4. Modular Kitchen & Furniture
                           </Link>
-                          <Link className="dd-item" href="/services#showhomes" onClick={() => setActiveDropdown(null)}>
-                            Sample Flats & Show Homes
+                          <Link className="dd-item" href="/modular-kitchen-furniture-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Modular Kitchen Design
                           </Link>
-                          <Link className="dd-item" href="/services#experience" onClick={() => setActiveDropdown(null)}>
-                            Sales Office & Experience Centre
+                          <Link className="dd-item" href="/modular-kitchen-furniture-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Custom Wardrobes & Walk-ins
+                          </Link>
+                          <Link className="dd-item" href="/modular-kitchen-furniture-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Modular Furniture & TV Units
+                          </Link>
+                          <Link className="dd-item" href="/modular-kitchen-furniture-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Storage Solutions & Cabinets
                           </Link>
                         </div>
                       </div>
 
-                      {/* Column 3: Design-Led · Pune */}
+                      {/* Column 3: Services 5, 6 & 7 */}
                       <div className="mega-col">
                         <div className="mega-group">
-                          <div className="mega-h">Design-Led · India-Wide</div>
-                          <Link className="dd-item" href="/services#design" onClick={() => setActiveDropdown(null)}>
-                            Design Services
+                          <Link
+                            href="/architectural-3d-visualization-in-pune"
+                            className="mega-h"
+                            style={{ textDecoration: "none", display: "block" }}
+                            onClick={() => setActiveDropdown(null)}
+                          >
+                            5. Architectural & 3D Visualization
                           </Link>
-                          <Link className="dd-item" href="/services#consultancy" onClick={() => setActiveDropdown(null)}>
-                            Design & Consultancy
+                          <Link className="dd-item" href="/architectural-3d-visualization-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Architectural & Space Planning
                           </Link>
-                          <Link className="dd-item" href="/services#3d" onClick={() => setActiveDropdown(null)}>
-                            3D Spatial Walkthroughs
+                          <Link className="dd-item" href="/architectural-3d-visualization-in-pune" onClick={() => setActiveDropdown(null)}>
+                            2D Layouts & Technical Drawings
                           </Link>
-                          <Link className="dd-item" href="/how-it-work" onClick={() => setActiveDropdown(null)}>
-                            Turnkey Execution & PMC
+                          <Link className="dd-item" href="/architectural-3d-visualization-in-pune" onClick={() => setActiveDropdown(null)}>
+                            3D Interior Rendering & Walkthrough
                           </Link>
                         </div>
+
                         <div className="mega-group">
-                          <div className="mega-h">Locations</div>
-                          <Link className="dd-item" href="/locations" onClick={() => setActiveDropdown(null)}>
-                            Interior Designers in Pune
+                          <Link
+                            href="/lighting-ceiling-design-in-pune"
+                            className="mega-h"
+                            style={{ textDecoration: "none", display: "block" }}
+                            onClick={() => setActiveDropdown(null)}
+                          >
+                            6. Lighting & Ceiling Design
                           </Link>
-                          <Link className="dd-item" href="/locations#areas" onClick={() => setActiveDropdown(null)}>
-                            Baner, Wakad, Kothrud & Kharadi
+                          <Link className="dd-item" href="/lighting-ceiling-design-in-pune" onClick={() => setActiveDropdown(null)}>
+                            False Ceiling (POP & Gypsum)
+                          </Link>
+                          <Link className="dd-item" href="/lighting-ceiling-design-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Architectural & Decorative Lighting
+                          </Link>
+                          <Link className="dd-item" href="/lighting-ceiling-design-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Acoustic Ceiling Solutions
+                          </Link>
+                        </div>
+
+                        <div className="mega-group">
+                          <Link
+                            href="/landscape-design-in-pune"
+                            className="mega-h"
+                            style={{ textDecoration: "none", display: "block" }}
+                            onClick={() => setActiveDropdown(null)}
+                          >
+                            7. Landscape Design
+                          </Link>
+                          <Link className="dd-item" href="/landscape-design-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Residential Landscape & Greenery
+                          </Link>
+                          <Link className="dd-item" href="/landscape-design-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Terrace Garden & Outdoor Spaces
                           </Link>
                         </div>
                       </div>
@@ -268,6 +365,25 @@ export default function Header() {
                           <span>Request a Free Estimate</span>
                           <span>→</span>
                         </button>
+
+                        <div style={{ marginTop: "1.5rem", paddingTop: "1.2rem", borderTop: "1px solid var(--nav-line)" }}>
+                          <Link
+                            href="/services"
+                            style={{
+                              fontSize: "12px",
+                              color: "var(--nav-ink-2)",
+                              textDecoration: "none",
+                              fontWeight: 500,
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: "4px",
+                            }}
+                            onClick={() => setActiveDropdown(null)}
+                          >
+                            <span>View All Services Overview</span>
+                            <span>→</span>
+                          </Link>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -442,60 +558,35 @@ export default function Header() {
               </button>
               <div className={`mnav-panel ${mobileAcc === "services" ? "open" : ""}`}>
                 <div className="mnav-sub">
-                  <div className="mnav-sub-h">Residential</div>
-                  <Link className="mnav-link sub" href="/services#residential" onClick={() => setMobileOpen(false)}>
-                    Residential Interiors
+                  <div className="mnav-sub-h">Our Services</div>
+                  <Link className="mnav-link sub" href="/residential-interior-design-in-pune" onClick={() => setMobileOpen(false)}>
+                    1. Residential Interior Design
                   </Link>
-                  <Link className="mnav-link sub" href="/services#apartment" onClick={() => setMobileOpen(false)}>
-                    Apartment Interiors (2–4 BHK & Above)
+                  <Link className="mnav-link sub" href="/commercial-interior-design-in-pune" onClick={() => setMobileOpen(false)}>
+                    2. Commercial Interior Design
                   </Link>
-                  <Link className="mnav-link sub" href="/services#villa" onClick={() => setMobileOpen(false)}>
-                    Villa & Penthouse
+                  <Link className="mnav-link sub" href="/turnkey-interior-solutions-in-pune" onClick={() => setMobileOpen(false)}>
+                    3. Turnkey Interior Solutions
                   </Link>
-                  <Link className="mnav-link sub" href="/services#bungalow" onClick={() => setMobileOpen(false)}>
-                    Bungalow & Row House
+                  <Link className="mnav-link sub" href="/modular-kitchen-furniture-in-pune" onClick={() => setMobileOpen(false)}>
+                    4. Modular Kitchen &amp; Furniture
                   </Link>
-                  <Link className="mnav-link sub" href="/services#kitchen" onClick={() => setMobileOpen(false)}>
-                    Modular Kitchen & Wardrobe
+                  <Link className="mnav-link sub" href="/architectural-3d-visualization-in-pune" onClick={() => setMobileOpen(false)}>
+                    5. Architectural &amp; 3D Visualization
                   </Link>
-
-                  <div className="mnav-sub-h">Signature & Commercial</div>
-                  <Link className="mnav-link sub" href="/services#turnkey" onClick={() => setMobileOpen(false)}>
-                    Turnkey Interiors
+                  <Link className="mnav-link sub" href="/lighting-ceiling-design-in-pune" onClick={() => setMobileOpen(false)}>
+                    6. Lighting &amp; Ceiling Design
                   </Link>
-                  <Link className="mnav-link sub" href="/services#renovation" onClick={() => setMobileOpen(false)}>
-                    Luxury Renovation
+                  <Link className="mnav-link sub" href="/landscape-design-in-pune" onClick={() => setMobileOpen(false)}>
+                    7. Landscape Design
                   </Link>
-                  <Link className="mnav-link sub" href="/services#commercial" onClick={() => setMobileOpen(false)}>
-                    Office & Commercial
-                  </Link>
-                  <Link className="mnav-link sub" href="/services#showhomes" onClick={() => setMobileOpen(false)}>
-                    Sample Flats & Show Homes
-                  </Link>
-                  <Link className="mnav-link sub" href="/services#experience" onClick={() => setMobileOpen(false)}>
-                    Sales Office & Experience Centre
-                  </Link>
-
-                  <div className="mnav-sub-h">Design-Led · India-Wide</div>
-                  <Link className="mnav-link sub" href="/services#design" onClick={() => setMobileOpen(false)}>
-                    Design Services
-                  </Link>
-                  <Link className="mnav-link sub" href="/services#consultancy" onClick={() => setMobileOpen(false)}>
-                    Design & Consultancy
-                  </Link>
-                  <Link className="mnav-link sub" href="/services#3d" onClick={() => setMobileOpen(false)}>
-                    3D Spatial Walkthroughs
-                  </Link>
-                  <Link className="mnav-link sub" href="/how-it-work" onClick={() => setMobileOpen(false)}>
-                    Turnkey Execution & PMC
-                  </Link>
-
-                  <div className="mnav-sub-h">Locations</div>
-                  <Link className="mnav-link sub" href="/locations" onClick={() => setMobileOpen(false)}>
-                    Interior Designers in Pune
-                  </Link>
-                  <Link className="mnav-link sub" href="/locations#areas" onClick={() => setMobileOpen(false)}>
-                    Baner, Wakad, Kothrud & Kharadi
+                  <Link
+                    className="mnav-link sub"
+                    href="/services"
+                    style={{ color: "#e8651c", fontWeight: 600, marginTop: "4px" }}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    View All Services Overview →
                   </Link>
                 </div>
               </div>

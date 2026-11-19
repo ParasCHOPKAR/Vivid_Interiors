@@ -15,98 +15,121 @@ interface ServiceItem {
   desc: string;
   deliverables: string[];
   duration: string;
+  href: string;
 }
 
 const servicesList: ServiceItem[] = [
   {
     num: "01",
-    title: "Bespoke Residential Interiors",
-    tagline: "Tailored sanctums for luxury apartments, penthouses, and private estates.",
+    title: "Residential Interior Design",
+    tagline: "Apartment interior design (1BHK, 2BHK, 3BHK), villas, bungalows, living rooms, and home renovations.",
     img: "/images/project_villa.jpg",
     desc: "We approach each residence as a singular work of art. By understanding the cadence of your daily life, natural daylight cycles, and entertaining habits, we sculpt harmonious spaces with tailored millwork, noble stones, and timeless furnishings.",
     deliverables: [
-      "Comprehensive spatial planning & architectural alterations",
-      "Curated material boards (marbles, hardwoods, bespoke textiles)",
-      "Detailed 3D photorealistic visualization & virtual walkthroughs",
-      "Custom furniture fabrication & designer lighting procurement",
-      "Complete soft styling, art curation, and accessory dressing",
+      "Apartment Interior Design (1BHK, 2BHK, 3BHK)",
+      "Villa & Bungalow Interiors",
+      "Living Room & Dining Room Design",
+      "Bedroom & Custom Wardrobe Design",
+      "Complete Home Renovation & Structural Redesign",
     ],
-    duration: "90 – 140 Days",
+    duration: "75 – 120 Days",
+    href: "/residential-interior-design-in-pune",
   },
   {
     num: "02",
-    title: "Corporate & Executive Workplaces",
-    tagline: "High-performance office environments that embody brand prestige.",
+    title: "Commercial Interior Design",
+    tagline: "High-performance office environments, retail boutiques, clinics, and educational academies.",
     img: "/images/service_commercial.jpg",
-    desc: "From private equity offices and boutique law chambers to luxury retail flagships, we craft spaces that balance productivity, acoustic privacy, and commanding brand presence.",
+    desc: "From private equity offices and boutique law chambers to luxury retail flagships, we craft spaces that balance productivity, acoustic privacy, compliance, and commanding brand presence.",
     deliverables: [
-      "Acoustic engineering & acoustic wall fluting systems",
-      "Executive boardroom & private lounge design",
-      "Ergonomic workstation procurement & HVAC integration",
-      "Smart conference automation & video conferencing acoustics",
-      "Compliance with commercial fire, safety, and green building norms",
+      "Corporate Office Interiors & Executive Boardrooms",
+      "Retail & Luxury Showroom Interiors",
+      "Restaurant & Cafe Experiential Design",
+      "Clinic & Healthcare Infrastructure",
+      "Educational Institution & Business Workspace Design",
     ],
-    duration: "60 – 120 Days",
+    duration: "45 – 90 Days",
+    href: "/commercial-interior-design-in-pune",
   },
   {
     num: "03",
-    title: "Full Turnkey General Contracting",
+    title: "Turnkey Interior Solutions",
     tagline: "Single-point studio accountability from demolition to final handover.",
     img: "/images/about_studio.jpg",
-    desc: "Never juggle ten independent contractors again. Our in-house site engineers, project managers, and quality supervisors manage civil work, plumbing, HVAC, electrical, and carpentry under unified studio oversight.",
+    desc: "Never juggle multiple independent contractors again. Our in-house site engineers, architects, and quality supervisors manage civil work, plumbing, HVAC, electrical, and carpentry under unified studio oversight.",
     deliverables: [
-      "Fixed-fee price guarantee with zero surprise escalations",
-      "Real-time digital project tracker with weekly photo updates",
-      "Comprehensive MEP (Mechanical, Electrical, Plumbing) drawings",
-      "Milimetric quality audits before every stage sign-off",
-      "10-Year Studio Warranty on structural and custom millwork",
+      "Complete Design & Turnkey Execution",
+      "Factory Material Procurement (Marine Ply, Marble, Hardware)",
+      "Civil & Interior Alterations Work",
+      "Electrical & Plumbing Coordination",
+      "Rigorous Site Supervision & Final White-Glove Handover",
     ],
-    duration: "End-to-End Schedule",
+    duration: "60 – 120 Days",
+    href: "/turnkey-interior-solutions-in-pune",
   },
   {
     num: "04",
-    title: "Photorealistic 3D VR Visualization",
+    title: "Modular Kitchen & Furniture Design",
+    tagline: "Precision German hardware married to handcrafted Italian aesthetics.",
+    img: "/images/service_kitchen.jpg",
+    desc: "The kitchen is the culinary heart of the home. We build bespoke modular systems featuring quartzite waterfall islands, anti-fingerprint surfaces, concealed pantries, and walk-in wardrobe suites.",
+    deliverables: [
+      "Modular Kitchen Design & Waterfall Islands",
+      "Custom Floor-to-Ceiling Wardrobes & Walk-ins",
+      "Modular Furniture & Floating TV Units",
+      "Concealed Foyer Storage & Custom Cabinets",
+      "12-Year Water-Resistant & Anti-Termite Warranty",
+    ],
+    duration: "25 – 40 Days",
+    href: "/modular-kitchen-furniture-in-pune",
+  },
+  {
+    num: "05",
+    title: "Architectural & 3D Visualization",
     tagline: "Step inside your home with hyper-realistic realism before construction starts.",
     img: "/images/project_penthouse.jpg",
     desc: "We eliminate guesswork. Our state-of-the-art 3D studio generates photorealistic renders matching exact sunlight angles, custom furniture proportions, and real stone slabs.",
     deliverables: [
-      "Hyper-realistic 4K interior perspectives for every room",
-      "Day vs. Night architectural lighting simulations",
-      "Interactive 360° VR headset walkthroughs in our studios",
-      "Exact material texture and reflective index matching",
-      "Comprehensive digital visual twin of your future home",
+      "Architectural Planning & Vastu Orientations",
+      "Interior Space Planning & Ergonomic Circulation",
+      "2D Dimensioned Civil & Carpenter Layouts",
+      "Photorealistic 4K 3D Interior Rendering",
+      "3D Virtual Walkthroughs & Technical Schematics",
     ],
-    duration: "14 – 21 Days",
-  },
-  {
-    num: "05",
-    title: "Modular Kitchens & Bespoke Wardrobes",
-    tagline: "Precision German hardware married to handcrafted Italian aesthetics.",
-    img: "/images/service_kitchen.jpg",
-    desc: "The kitchen is the culinary heart of the home. We build bespoke modular systems featuring quartzite waterfall islands, anti-fingerprint Fenix nano surfaces, and concealed pocket pantries.",
-    deliverables: [
-      "Custom quartz & quartzite waterfall counter engineering",
-      "Integrated Blum & Hettich motorized hardware systems",
-      "Smoked glass walk-in wardrobe suites with sensor illumination",
-      "Concealed breakfast bars & motorized spice pull-outs",
-      "12-Year water-resistant & termite-proof material warranty",
-    ],
-    duration: "30 – 45 Days Fabrication",
+    duration: "10 – 20 Days",
+    href: "/architectural-3d-visualization-in-pune",
   },
   {
     num: "06",
-    title: "Lighting Design & Acoustic Engineering",
+    title: "Lighting & Ceiling Design",
     tagline: "Sculpting the invisible: mood lighting scenes and acoustic serenity.",
     img: "/images/service_bedroom.jpg",
     desc: "Lighting can transform a room from cold to sublime. We design multi-layered illumination plans combining architectural cove uplights, magnetic track spotlights, and warm decorative pendants.",
     deliverables: [
-      "Custom DALI / KNX architectural lighting automation scenes",
-      "Circadian rhythm Kelvin-temperature tuning (2700K - 4000K)",
-      "Concealed architectural cove profiles with zero glare",
-      "Acoustic paneling behind fluted timber and velvet walls",
-      "Home theater Dolby Atmos acoustic isolation design",
+      "False Ceiling Design (Perimeter drops, Floating islands)",
+      "POP & Saint-Gobain Certified Gypsum Ceilings",
+      "Decorative Chandeliers & Bedside Pendants",
+      "Architectural Low-Glare Magnetic Track Lighting",
+      "Acoustic Ceiling Solutions for Cinema & Boardrooms",
     ],
-    duration: "Integrated with Project",
+    duration: "15 – 30 Days",
+    href: "/lighting-ceiling-design-in-pune",
+  },
+  {
+    num: "07",
+    title: "Landscape Design",
+    tagline: "Biophilic outdoor sanctuaries: lush terrace gardens, vertical living walls, and exterior leisure areas.",
+    img: "/images/vivid_vertical_green_wall.webp",
+    desc: "Bring natural vitality into your residence. We design bespoke terrace gardens, balcony retreats, and vertical living walls with automated drip-irrigation and weather-resistant timber decking.",
+    deliverables: [
+      "Residential Landscape Architecture & Greenery",
+      "Terrace Garden Design & Shaded Pergolas",
+      "Outdoor Space Planning & Weatherproof Balcony Suites",
+      "Vertical Living Walls & Automated Drip Irrigation",
+      "Outdoor Garden Illumination & Composite Decking",
+    ],
+    duration: "20 – 35 Days",
+    href: "/landscape-design-in-pune",
   },
 ];
 
@@ -237,12 +260,28 @@ export default function ServicesPage() {
                       </div>
                     </div>
 
-                    <ForgeButton href="/contact" variant="dark">
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
-                        <LetterRoll text={`INQUIRE ABOUT ${service.title.toUpperCase()}`} />
-                        <ArrowUpRight size={14} />
-                      </span>
-                    </ForgeButton>
+                    <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", alignItems: "center" }}>
+                      <ForgeButton href={service.href} variant="dark">
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
+                          <LetterRoll text={`EXPLORE ${service.title.toUpperCase()}`} />
+                          <ArrowUpRight size={14} />
+                        </span>
+                      </ForgeButton>
+                      <Link
+                        href="/contact"
+                        style={{
+                          fontSize: "0.78rem",
+                          letterSpacing: "1.5px",
+                          textTransform: "uppercase",
+                          color: "#e8651c",
+                          textDecoration: "none",
+                          fontWeight: 600,
+                          padding: "0.6rem 1rem",
+                        }}
+                      >
+                        BOOK CONSULTATION →
+                      </Link>
+                    </div>
                   </Reveal>
                 </div>
 
