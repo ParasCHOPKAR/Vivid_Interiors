@@ -135,6 +135,7 @@ export default function Header() {
               priority
               className="brand-logo-img"
               src="/images/logo.png"
+              style={{ filter: "none" }}
             />
           </Link>
 

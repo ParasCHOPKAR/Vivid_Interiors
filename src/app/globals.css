@@ -316,8 +316,8 @@ a {
   width: auto;
   object-fit: contain;
   display: block;
-  filter: var(--logo-filter);
-  transition: filter 0.3s ease;
+  filter: none !important;
+  transition: none;
 }
 
 .nav-menu {
