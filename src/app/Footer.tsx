@@ -27,7 +27,7 @@ export default function Footer() {
       {/* ═══════════════ ANIMATED FOOTER CTA ═══════════════ */}
       <section style={{ background: "#0d0d0d", padding: "7rem 8%", textAlign: "center", overflow: "hidden", position: "relative" }}>
         <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: "500px", height: "500px", background: "radial-gradient(circle, rgba(232,101,28,0.12) 0%, transparent 70%)", pointerEvents: "none" }} />
-        
+
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -148,6 +148,7 @@ export default function Footer() {
                 { label: "How It Works (26 Steps)", href: "/how-it-work" },
                 { label: "Our Studios & Locations", href: "/locations" },
                 { label: "Client Testimonials", href: "/testimonials" },
+                { label: "Careers & Openings", href: "/careers" },
                 { label: "Design Ideas Journal", href: "/design-ideas" },
                 { label: "Reach Us / Consultation", href: "/contact" },
               ].map((item, idx) => (

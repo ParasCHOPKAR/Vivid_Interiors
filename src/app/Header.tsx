@@ -452,6 +452,9 @@ export default function Header() {
                     <Link className="dd-item" href="/testimonials" onClick={() => setActiveDropdown(null)}>
                       Client Testimonials
                     </Link>
+                    <Link className="dd-item" href="/careers" onClick={() => setActiveDropdown(null)}>
+                      Careers &amp; Opportunities
+                    </Link>
                     <Link className="dd-item" href="/contact" onClick={() => setActiveDropdown(null)}>
                       Contact Us
                     </Link>
@@ -636,6 +639,9 @@ export default function Header() {
                   </Link>
                   <Link className="mnav-link sub" href="/testimonials" onClick={() => setMobileOpen(false)}>
                     Client Testimonials
+                  </Link>
+                  <Link className="mnav-link sub" href="/careers" onClick={() => setMobileOpen(false)}>
+                    Careers &amp; Opportunities
                   </Link>
                   <Link className="mnav-link sub" href="/contact" onClick={() => setMobileOpen(false)}>
                     Contact Us
