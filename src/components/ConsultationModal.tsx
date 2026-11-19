@@ -634,7 +634,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                         className="time-slots"
                         style={{ maxHeight: "170px", overflowY: "auto", paddingRight: "4px" }}
                       >
-                        {["10:00 AM", "11:30 AM", "02:00 PM", "04:30 PM", "06:00 PM", "07:30 PM"].map((slot) => (
+                        {["10:00 AM", "11:30 AM", "01:30 PM", "03:00 PM", "04:30 PM", "06:00 PM"].map((slot) => (
                           <button
                             key={slot}
                             type="button"

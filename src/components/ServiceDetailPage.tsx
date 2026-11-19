@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Phone, Calendar, ShieldCheck, Sparkles, Clock, MapPin } from "lucide-react";
 import { PageHero, Reveal, MarqueeTicker } from "@/components/SharedUI";
+import { WhatsAppIcon } from "@/components/SocialIcons";
 
 export interface ServiceDetailConfig {
   title: string;
@@ -339,23 +340,27 @@ export default function ServiceDetailPage({ service }: { service: ServiceDetailC
                   CHAT ON WHATSAPP (+91 99701 80947)
                 </a>
 
-                <a
-                  href="tel:+919970180947"
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: "0.5rem",
-                    color: "#fff",
-                    textDecoration: "none",
-                    fontSize: "0.85rem",
-                    marginTop: "0.8rem",
-                    opacity: 0.85,
-                  }}
-                >
-                  <Phone size={14} color="#e8651c" />
-                  <span>Call Direct: +91 99701 80947 / +91 89999 23438</span>
-                </a>
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.45rem", marginTop: "0.8rem", alignItems: "center" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.85rem" }}>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "3px" }}>
+                      <Phone size={13} color="#e8651c" />
+                      <WhatsAppIcon size={13} color="#25D366" />
+                    </span>
+                    <a href="tel:+919970180947" style={{ color: "#fff", textDecoration: "none", fontWeight: 500 }}>
+                      +91 99701 80947
+                    </a>
+                    <span style={{ fontSize: "0.7rem", color: "#25D366" }}>(Call &amp; WhatsApp)</span>
+                  </div>
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.85rem" }}>
+                    <span style={{ display: "inline-flex", alignItems: "center" }}>
+                      <Phone size={13} color="#e8651c" />
+                    </span>
+                    <a href="tel:+918999923438" style={{ color: "#fff", textDecoration: "none", fontWeight: 500 }}>
+                      +91 89999 23438
+                    </a>
+                    <span style={{ fontSize: "0.7rem", color: "#aaa" }}>(Call Only)</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

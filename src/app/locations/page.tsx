@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { MapPin, Phone, Mail, Clock, ArrowRight, ArrowUpRight, Compass, Sparkles, Monitor, Coffee } from "lucide-react";
+import { WhatsAppIcon } from "@/components/SocialIcons";
 import { PageHero, Reveal, ParallaxImg, MarqueeTicker, ForgeButton, LetterRoll } from "@/components/SharedUI";
 import GoogleMapEmbed from "@/components/GoogleMapEmbed";
 
@@ -31,7 +32,7 @@ const studios: Studio[] = [
     studioHead: "Ananya Mehta (Principal Architect)",
     phone: "+91 98765 43210",
     email: "mumbai@vividinteriors.in",
-    hours: "Mon – Sat: 10:00 AM – 7:30 PM",
+    hours: "Mon – Sat: 10:00 AM – 7:00 PM",
     img: "/images/locations_studio.jpg",
     amenities: ["6,000 sq ft Material Atelier", "Full VR 3D Walkthrough Pod", "Italian Marble Gallery", "Private Tasting & Coffee Bar"],
     area: "Flagship 6,000 sq ft",
@@ -44,7 +45,7 @@ const studios: Studio[] = [
     studioHead: "Rohan Verghese (Studio Director)",
     phone: "+91 98765 43211",
     email: "blr@vividinteriors.in",
-    hours: "Mon – Sat: 10:00 AM – 7:30 PM",
+    hours: "Mon – Sat: 10:00 AM – 7:00 PM",
     img: "/images/about_studio.jpg",
     amenities: ["Biophilic Living Showcase", "Smart Home Automation Lab", "Bespoke Lighting Simulator", "Outdoor Pavilion Mockup"],
     area: "4,500 sq ft Atelier",
@@ -70,7 +71,7 @@ const studios: Studio[] = [
     studioHead: "Vikramaditya Raju (Lead Architect)",
     phone: "+91 98765 43213",
     email: "hyd@vividinteriors.in",
-    hours: "Mon – Sat: 10:00 AM – 7:30 PM",
+    hours: "Mon – Sat: 10:00 AM – 7:00 PM",
     img: "/images/project_villa.jpg",
     amenities: ["Grand Villa Scale Mockups", "Hand-carved Stone Library", "Architectural Hardware Display", "Client Design Lounge"],
     area: "4,800 sq ft Atelier",
@@ -83,7 +84,7 @@ const studios: Studio[] = [
     studioHead: "Tanvi Deshmukh (Design Director)",
     phone: "+91 99701 80947 / +91 89999 23438",
     email: "design@vividinteriorspune.com",
-    hours: "Mon – Sat: 10:00 AM – 7:30 PM",
+    hours: "Mon – Sat: 10:00 AM – 7:00 PM",
     img: "/images/design_ideas.jpg",
     amenities: ["Japandi & Minimalist Mockups", "Modular Wardrobe Systems", "European Veneer Curations", "Private Consultation Pod"],
     area: "3,600 sq ft Atelier",
@@ -182,9 +183,31 @@ export default function LocationsPage() {
                 <MapPin size={18} color="#e8651c" style={{ flexShrink: 0, marginTop: "4px" }} />
                 <span>{activeStudio.address}</span>
               </div>
-              <div style={{ display: "flex", alignItems: "center", gap: "1rem", color: "#444", fontSize: "0.95rem" }}>
-                <Phone size={18} color="#e8651c" style={{ flexShrink: 0 }} />
-                <a href={`tel:${activeStudio.phone}`} style={{ color: "#111", fontWeight: 500 }}>{activeStudio.phone}</a>
+              <div style={{ display: "flex", alignItems: "flex-start", gap: "1rem", color: "#444", fontSize: "0.95rem" }}>
+                {activeStudio.id === "pune" ? (
+                  <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: "0.55rem", flexWrap: "wrap" }}>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                        <Phone size={16} color="#e8651c" />
+                        <WhatsAppIcon size={16} color="#25D366" />
+                      </span>
+                      <a href="tel:+919970180947" style={{ color: "#111", fontWeight: 600, textDecoration: "none" }}>+91 99701 80947</a>
+                      <span style={{ fontSize: "0.7rem", color: "#25D366", background: "rgba(37, 211, 102, 0.12)", padding: "1px 6px", borderRadius: "3px", fontWeight: 500 }}>Call &amp; WhatsApp</span>
+                    </div>
+                    <div style={{ display: "flex", alignItems: "center", gap: "0.55rem", flexWrap: "wrap" }}>
+                      <span style={{ display: "inline-flex", alignItems: "center" }}>
+                        <Phone size={16} color="#e8651c" />
+                      </span>
+                      <a href="tel:+918999923438" style={{ color: "#111", fontWeight: 600, textDecoration: "none" }}>+91 89999 23438</a>
+                      <span style={{ fontSize: "0.7rem", color: "#666", background: "rgba(0,0,0,0.06)", padding: "1px 6px", borderRadius: "3px", fontWeight: 500 }}>Call Only</span>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    <Phone size={18} color="#e8651c" style={{ flexShrink: 0, marginTop: "2px" }} />
+                    <a href={`tel:${activeStudio.phone}`} style={{ color: "#111", fontWeight: 500 }}>{activeStudio.phone}</a>
+                  </>
+                )}
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "1rem", color: "#444", fontSize: "0.95rem" }}>
                 <Mail size={18} color="#e8651c" style={{ flexShrink: 0 }} />

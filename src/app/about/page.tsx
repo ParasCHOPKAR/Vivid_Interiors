@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import ForgeScrollHero from "@/components/ForgeScrollHero";
 import { LetterRoll } from "@/components/SharedUI";
+import { Phone } from "lucide-react";
+import { WhatsAppIcon } from "@/components/SocialIcons";
 
 /* ═════════════════════════════════════════════════════════════════════════
    VIVID INTERIORS — ABOUT US PAGE
@@ -635,10 +637,23 @@ export default function AboutPage() {
               <span style={{ fontSize: "0.72rem", letterSpacing: "2px", textTransform: "uppercase", color: "#e8651c", fontWeight: 600, display: "block", marginBottom: "0.5rem" }}>
                 Direct Contact
               </span>
-              <p style={{ margin: 0, fontSize: "0.95rem", lineHeight: 1.6, color: "var(--text-primary, #111)" }}>
-                <a href="tel:+919970180947" style={{ color: "inherit", textDecoration: "none" }}>+91 99701 80947</a><br />
-                <a href="tel:+918999923438" style={{ color: "inherit", textDecoration: "none" }}>+91 89999 23438</a>
-              </p>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.45rem", fontSize: "0.95rem", color: "var(--text-primary, #111)" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                    <Phone size={14} color="#e8651c" />
+                    <WhatsAppIcon size={14} color="#25D366" />
+                  </span>
+                  <a href="tel:+919970180947" style={{ color: "inherit", textDecoration: "none", fontWeight: 600 }}>+91 99701 80947</a>
+                  <span style={{ fontSize: "0.68rem", color: "#25D366", background: "rgba(37, 211, 102, 0.12)", padding: "1px 6px", borderRadius: "3px", fontWeight: 500 }}>Call &amp; WhatsApp</span>
+                </div>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
+                  <span style={{ display: "inline-flex", alignItems: "center" }}>
+                    <Phone size={14} color="#e8651c" />
+                  </span>
+                  <a href="tel:+918999923438" style={{ color: "inherit", textDecoration: "none", fontWeight: 600 }}>+91 89999 23438</a>
+                  <span style={{ fontSize: "0.68rem", color: "var(--text-muted, #777)", background: "rgba(0, 0, 0, 0.06)", padding: "1px 6px", borderRadius: "3px", fontWeight: 500 }}>Call Only</span>
+                </div>
+              </div>
             </div>
 
             <div style={{ borderLeft: "3px solid #e8651c", paddingLeft: "1.5rem" }}>
@@ -657,7 +672,7 @@ export default function AboutPage() {
                 Office Hours
               </span>
               <p style={{ margin: 0, fontSize: "0.95rem", lineHeight: 1.6, color: "var(--text-primary, #111)" }}>
-                Monday – Saturday: 10:00 AM – 7:30 PM<br />
+                Monday – Saturday: 10:00 AM – 7:00 PM<br />
                 Sunday: By Prior Appointment
               </p>
             </div>

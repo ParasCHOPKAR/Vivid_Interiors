@@ -281,10 +281,29 @@ export default function ContactPage() {
                       <Phone size={18} color="#e8651c" />
                     </div>
                     <div>
-                      <span style={{ fontSize: "0.72rem", color: "#777", letterSpacing: "1.5px", textTransform: "uppercase", display: "block", marginBottom: "0.3rem" }}>General Inquiries</span>
-                      <a href="tel:+919970180947" style={{ color: "#fff", fontSize: "1.05rem", fontWeight: 500, display: "block" }}>+91 99701 80947</a>
-                      <a href="tel:+918999923438" style={{ color: "#fff", fontSize: "1.05rem", fontWeight: 500, display: "block", marginTop: "0.2rem" }}>+91 89999 23438</a>
-                      <p style={{ color: "#777", fontSize: "0.8rem", marginTop: "0.3rem" }}>Available Mon – Sat, 10:00 AM – 7:30 PM</p>
+                      <span style={{ fontSize: "0.72rem", color: "#777", letterSpacing: "1.5px", textTransform: "uppercase", display: "block", marginBottom: "0.5rem" }}>Direct Phone Lines</span>
+                      <div style={{ display: "flex", flexDirection: "column", gap: "0.55rem" }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", flexWrap: "wrap" }}>
+                          <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                            <Phone size={15} color="#e8651c" />
+                            <WhatsAppIcon size={15} color="#25D366" />
+                          </span>
+                          <a href="tel:+919970180947" style={{ color: "#fff", fontSize: "1.05rem", fontWeight: 500, display: "block", textDecoration: "none" }}>+91 99701 80947</a>
+                          <span style={{ fontSize: "0.7rem", color: "#25D366", background: "rgba(37, 211, 102, 0.14)", padding: "2px 7px", borderRadius: "3px", fontWeight: 500 }}>
+                            Call &amp; WhatsApp
+                          </span>
+                        </div>
+                        <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", flexWrap: "wrap" }}>
+                          <span style={{ display: "inline-flex", alignItems: "center" }}>
+                            <Phone size={15} color="#e8651c" />
+                          </span>
+                          <a href="tel:+918999923438" style={{ color: "#fff", fontSize: "1.05rem", fontWeight: 500, display: "block", textDecoration: "none" }}>+91 89999 23438</a>
+                          <span style={{ fontSize: "0.7rem", color: "#aaa", background: "rgba(255, 255, 255, 0.08)", padding: "2px 7px", borderRadius: "3px", fontWeight: 500 }}>
+                            Call Only
+                          </span>
+                        </div>
+                      </div>
+                      <p style={{ color: "#777", fontSize: "0.8rem", marginTop: "0.5rem" }}>Available Mon – Sat, 10:00 AM – 7:00 PM</p>
                     </div>
                   </div>
 
@@ -332,12 +351,8 @@ export default function ContactPage() {
                   Visiting Hours
                 </span>
                 <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid rgba(255,255,255,0.06)", paddingBottom: "1rem", marginBottom: "1rem" }}>
-                  <span style={{ color: "#aaa" }}>Monday – Friday</span>
-                  <strong style={{ color: "#fff" }}>10:00 AM – 7:30 PM</strong>
-                </div>
-                <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid rgba(255,255,255,0.06)", paddingBottom: "1rem", marginBottom: "1rem" }}>
-                  <span style={{ color: "#aaa" }}>Saturday</span>
-                  <strong style={{ color: "#fff" }}>10:30 AM – 6:30 PM</strong>
+                  <span style={{ color: "#aaa" }}>Monday – Saturday</span>
+                  <strong style={{ color: "#fff" }}>10:00 AM – 7:00 PM</strong>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
                   <span style={{ color: "#aaa" }}>Sunday</span>

@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X, ArrowRight, Phone } from "lucide-react";
+import { WhatsAppIcon } from "@/components/SocialIcons";
 import ThemeToggle from "@/components/ThemeToggle";
 
 const ConsultationModal = dynamic(() => import("@/components/ConsultationModal"), { ssr: false });
@@ -691,14 +692,31 @@ export default function Header() {
               Get an Estimate
             </a>
 
+            {/* 1st Number: Call & WhatsApp */}
             <a
               href="tel:+919970180947"
               className="btn-cta mnav-cta mnav-cta-ghost"
               style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px" }}
               onClick={() => setMobileOpen(false)}
             >
-              <Phone size={15} color="#e8651c" />
-              <span>Call: +91 99701 80947</span>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "3px" }}>
+                <Phone size={14} color="#e8651c" />
+                <WhatsAppIcon size={14} color="#25D366" />
+              </span>
+              <span>+91 99701 80947</span>
+              <span style={{ fontSize: "11px", color: "#25D366", opacity: 0.9 }}>(Call &amp; WhatsApp)</span>
+            </a>
+
+            {/* 2nd Number: Call Only */}
+            <a
+              href="tel:+918999923438"
+              className="btn-cta mnav-cta mnav-cta-ghost"
+              style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px" }}
+              onClick={() => setMobileOpen(false)}
+            >
+              <Phone size={14} color="#e8651c" />
+              <span>+91 89999 23438</span>
+              <span style={{ fontSize: "11px", color: "var(--nav-ink-3)" }}>(Call Only)</span>
             </a>
 
             {/* Mobile Footer Row */}
@@ -713,7 +731,7 @@ export default function Header() {
               }}
             >
               <span style={{ fontSize: "12px", color: "var(--nav-ink-3)" }}>
-                Erandwane, Pune · +91 99701 80947
+                Erandwane, Pune · 10:00 AM – 7:00 PM
               </span>
               <ThemeToggle variant="icon" />
             </div>

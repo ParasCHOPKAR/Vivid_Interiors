@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { MapPin, Navigation, Phone, Clock, ExternalLink } from "lucide-react";
+import { WhatsAppIcon } from "@/components/SocialIcons";
 
 interface GoogleMapEmbedProps {
   title?: string;
@@ -180,25 +181,41 @@ export default function GoogleMapEmbed({
                   <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", fontSize: "0.85rem" }}>
                     <Clock size={16} color="#e8651c" style={{ flexShrink: 0 }} />
                     <span style={{ color: "var(--text-secondary, #aaa)" }}>
-                      Mon – Sat: <strong style={{ color: "var(--text-primary, #fff)" }}>10:00 AM – 7:30 PM</strong>
+                      Mon – Sat: <strong style={{ color: "var(--text-primary, #fff)" }}>10:00 AM – 7:00 PM</strong>
                     </span>
                   </div>
 
                   <div style={{ display: "flex", alignItems: "flex-start", gap: "0.75rem", fontSize: "0.85rem" }}>
-                    <Phone size={16} color="#e8651c" style={{ flexShrink: 0, marginTop: "2px" }} />
-                    <div style={{ display: "flex", flexDirection: "column", gap: "0.2rem" }}>
-                      <a
-                        href="tel:+919970180947"
-                        style={{ color: "var(--text-primary, #fff)", textDecoration: "none" }}
-                      >
-                        +91 99701 80947
-                      </a>
-                      <a
-                        href="tel:+918999923438"
-                        style={{ color: "var(--text-primary, #fff)", textDecoration: "none" }}
-                      >
-                        +91 89999 23438
-                      </a>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "0.45rem", width: "100%" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                          <Phone size={13} color="#e8651c" />
+                          <WhatsAppIcon size={13} color="#25D366" />
+                        </span>
+                        <a
+                          href="tel:+919970180947"
+                          style={{ color: "var(--text-primary, #fff)", textDecoration: "none", fontWeight: 500 }}
+                        >
+                          +91 99701 80947
+                        </a>
+                        <span style={{ fontSize: "0.68rem", color: "#25D366", background: "rgba(37, 211, 102, 0.14)", padding: "1px 5px", borderRadius: "3px" }}>
+                          Call &amp; WhatsApp
+                        </span>
+                      </div>
+                      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
+                        <span style={{ display: "inline-flex", alignItems: "center" }}>
+                          <Phone size={13} color="#e8651c" />
+                        </span>
+                        <a
+                          href="tel:+918999923438"
+                          style={{ color: "var(--text-primary, #fff)", textDecoration: "none", fontWeight: 500 }}
+                        >
+                          +91 89999 23438
+                        </a>
+                        <span style={{ fontSize: "0.68rem", color: "#888", background: "rgba(255, 255, 255, 0.08)", padding: "1px 5px", borderRadius: "3px" }}>
+                          Call Only
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </div>

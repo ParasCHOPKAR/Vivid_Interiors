@@ -209,15 +209,42 @@ export default function Footer() {
                 <MapPin size={16} color="#e8651c" style={{ flexShrink: 0, marginTop: "3px" }} />
                 <span>B8, New Meenal Society, Nal stop chowk, Karve Road, Erandwane, Pune, Maharashtra 411004.</span>
               </div>
-              <div style={{ display: "flex", alignItems: "flex-start", gap: "0.85rem", color: "#777", fontSize: "0.88rem" }}>
-                <Phone size={16} color="#e8651c" style={{ flexShrink: 0, marginTop: "2px" }} />
-                <div style={{ display: "flex", flexDirection: "column", gap: "0.3rem" }}>
-                  <a href="tel:+919970180947" style={{ color: "#aaa", transition: "color 0.2s" }} onMouseEnter={(e) => (e.currentTarget.style.color = "#e8651c")} onMouseLeave={(e) => (e.currentTarget.style.color = "#aaa")}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem", color: "#777", fontSize: "0.88rem" }}>
+                {/* 1st Number: Call & WhatsApp */}
+                <div style={{ display: "flex", alignItems: "center", gap: "0.55rem", flexWrap: "wrap" }}>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                    <Phone size={14} color="#e8651c" />
+                    <WhatsAppIcon size={14} color="#25D366" />
+                  </span>
+                  <a
+                    href="tel:+919970180947"
+                    style={{ color: "#aaa", transition: "color 0.2s", textDecoration: "none", fontWeight: 500 }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "#e8651c")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "#aaa")}
+                  >
                     +91 99701 80947
                   </a>
-                  <a href="tel:+918999923438" style={{ color: "#aaa", transition: "color 0.2s" }} onMouseEnter={(e) => (e.currentTarget.style.color = "#e8651c")} onMouseLeave={(e) => (e.currentTarget.style.color = "#aaa")}>
+                  <span style={{ fontSize: "0.68rem", color: "#25D366", background: "rgba(37, 211, 102, 0.12)", padding: "2px 6px", borderRadius: "3px", letterSpacing: "0.5px" }}>
+                    Call &amp; WhatsApp
+                  </span>
+                </div>
+
+                {/* 2nd Number: Call Only */}
+                <div style={{ display: "flex", alignItems: "center", gap: "0.55rem", flexWrap: "wrap" }}>
+                  <span style={{ display: "inline-flex", alignItems: "center" }}>
+                    <Phone size={14} color="#e8651c" />
+                  </span>
+                  <a
+                    href="tel:+918999923438"
+                    style={{ color: "#aaa", transition: "color 0.2s", textDecoration: "none", fontWeight: 500 }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = "#e8651c")}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = "#aaa")}
+                  >
                     +91 89999 23438
                   </a>
+                  <span style={{ fontSize: "0.68rem", color: "#888", background: "rgba(255, 255, 255, 0.08)", padding: "2px 6px", borderRadius: "3px", letterSpacing: "0.5px" }}>
+                    Call Only
+                  </span>
                 </div>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "0.85rem", color: "#777", fontSize: "0.88rem" }}>
@@ -230,7 +257,7 @@ export default function Footer() {
                 <span style={{ fontSize: "0.7rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "#555", display: "block", marginBottom: "0.5rem" }}>
                   Studio Working Hours
                 </span>
-                <p style={{ color: "#888", fontSize: "0.82rem" }}>Mon – Sat: 10:00 AM – 7:30 PM</p>
+                <p style={{ color: "#888", fontSize: "0.82rem" }}>Mon – Sat: 10:00 AM – 7:00 PM</p>
                 <p style={{ color: "#666", fontSize: "0.82rem" }}>Sunday: By Appointment</p>
               </div>
             </div>
