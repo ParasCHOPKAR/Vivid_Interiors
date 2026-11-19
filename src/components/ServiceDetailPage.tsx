@@ -117,8 +117,8 @@ export default function ServiceDetailPage({ service }: { service: ServiceDetailC
                   style={{ padding: "0.9rem 1.8rem", fontSize: "0.8rem", cursor: "pointer" }}
                 >
                   <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
-                    <span>BOOK CONSULTATION</span>
-                    <ArrowRight size={14} />
+                    <Phone size={14} />
+                    <span>REQUEST A CALL</span>
                   </span>
                 </button>
                 <a

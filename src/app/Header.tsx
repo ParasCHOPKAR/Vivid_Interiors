@@ -502,13 +502,15 @@ export default function Header() {
           {/* 3. RIGHT CTAS (DESKTOP) */}
           <div className="nav-ctas cta-desktop">
             <ThemeToggle variant="icon" />
-            <button
-              type="button"
+            <a
+              href="tel:+919970180947"
               className="btn-cta"
-              onClick={() => setModalOpen(true)}
+              title="Call Vivid Interiors: +91 99701 80947"
+              style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
             >
-              Book a Consultation
-            </button>
+              <Phone size={13} color="#e8651c" />
+              <span>Call Us</span>
+            </a>
             <a
               className="btn-cta solid"
               href="https://wa.me/919970180947?text=Hi%20Vivid%20Interiors%20Team%2C%20I%20would%20like%20to%20get%20an%20interior%20design%20estimate%20for%20my%20property."
@@ -662,16 +664,15 @@ export default function Header() {
               Get an Estimate
             </a>
 
-            <button
-              type="button"
+            <a
+              href="tel:+919970180947"
               className="btn-cta mnav-cta mnav-cta-ghost"
-              onClick={() => {
-                setMobileOpen(false);
-                setModalOpen(true);
-              }}
+              style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px" }}
+              onClick={() => setMobileOpen(false)}
             >
-              Book a Consultation
-            </button>
+              <Phone size={15} color="#e8651c" />
+              <span>Call: +91 99701 80947</span>
+            </a>
 
             {/* Mobile Footer Row */}
             <div
