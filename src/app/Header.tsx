@@ -128,13 +128,24 @@ export default function Header() {
               setActiveDropdown(null);
             }}
           >
+            {/* White text logo for dark theme */}
             <Image
               alt="Vivid Interiors Logo"
               width={140}
               height={40}
               priority
-              className="brand-logo-img"
+              className="brand-logo-img logo-dark-theme"
               src="/images/logo.png"
+              style={{ filter: "none" }}
+            />
+            {/* Dark text logo for white/light background */}
+            <Image
+              alt="Vivid Interiors Logo"
+              width={140}
+              height={40}
+              priority
+              className="brand-logo-img logo-light-theme"
+              src="/images/logo-dark-text.png"
               style={{ filter: "none" }}
             />
           </Link>
