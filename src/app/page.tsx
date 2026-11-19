@@ -29,33 +29,45 @@ const projects = [
 const liveServices = [
   {
     num: "01",
-    title: "Consultation",
-    desc: "Design consultants suggest ideas that integrate form, functionality, and aesthetics, tailoring space plans to your practical needs and lifestyle.",
+    title: "Residential Interior Design",
+    desc: "Bespoke apartment interiors (1BHK, 2BHK, 3BHK), luxury villas, bungalows, living rooms, and complete home renovations across Pune.",
+    href: "/residential-interior-design-in-pune",
   },
   {
     num: "02",
-    title: "Design & Build",
-    desc: "Unified flow of work from initial concept through completion — includes architectural design, material procurement, site execution, and supervision.",
+    title: "Commercial Interior Design",
+    desc: "Corporate office spaces, retail & showroom interiors, restaurants, cafes, healthcare clinics, and modern business workspaces.",
+    href: "/commercial-interior-design-in-pune",
   },
   {
     num: "03",
-    title: "Furniture Selection & Procurement",
-    desc: "Taking into consideration design ideology, themes, and concepts, high-grade furniture, fittings, and fixtures are curated and procured.",
+    title: "Turnkey Interior Solutions",
+    desc: "End-to-end design & execution, factory material procurement, civil alterations, electrical & plumbing coordination, and white-glove handover.",
+    href: "/turnkey-interior-solutions-in-pune",
   },
   {
     num: "04",
-    title: "Architectural Services",
-    desc: "Comprehensive architectural design, preparation of construction documents, working drawings, civil supervision, and site administration.",
+    title: "Modular Kitchen & Furniture Design",
+    desc: "Precision German hardware modular kitchens, floor-to-ceiling wardrobes, custom modular furniture, TV consoles, and bespoke cabinets.",
+    href: "/modular-kitchen-furniture-in-pune",
   },
   {
     num: "05",
-    title: "Landscape Design",
-    desc: "Planning, designing, and managing open and green spaces to create serene environments balancing composition, proportion, and natural light.",
+    title: "Architectural & 3D Visualization",
+    desc: "Comprehensive architectural space planning, 2D working drawings, 4K photorealistic 3D interior renders, and virtual walkthroughs.",
+    href: "/architectural-3d-visualization-in-pune",
   },
   {
     num: "06",
-    title: "3D Visualization",
-    desc: "Collaborating project data to produce photorealistic 3D perspectives and virtual walkthroughs before civil construction commences.",
+    title: "Lighting & Ceiling Design",
+    desc: "Minimalist false ceiling designs, POP & gypsum ceilings, architectural cove illumination, magnetic tracks, and acoustic solutions.",
+    href: "/lighting-ceiling-design-in-pune",
+  },
+  {
+    num: "07",
+    title: "Landscape Design",
+    desc: "Residential landscape architecture, lush terrace gardens, outdoor patio space planning, and vertical biophilic living green walls.",
+    href: "/landscape-design-in-pune",
   },
 ];
 
@@ -263,32 +275,45 @@ export default function Home() {
         </Reveal>
         <div className="responsive-cards-grid">
           {liveServices.map((s, i) => (
-            <motion.div
+            <Link
               key={i}
-              className="forge-card"
-              initial={{ opacity: 0, y: 35 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.7, delay: i * 0.08, ease: [0.43, 0.195, 0.02, 1] as any }}
-              style={{ padding: "3rem 2.5rem", borderRadius: "6px" }}
+              href={s.href}
+              style={{ textDecoration: "none", color: "inherit", display: "block" }}
             >
-              <span style={{ fontSize: "0.72rem", letterSpacing: "2.5px", color: "#e8651c", display: "block", marginBottom: "1.8rem", fontWeight: 600 }}>
-                {s.num}
-              </span>
-              <h3 className="serif" style={{ fontSize: "1.7rem", color: "#fff", marginBottom: "1rem", fontWeight: 400 }}>
-                {s.title}
-              </h3>
-              <p style={{ color: "#888", lineHeight: 1.8, fontSize: "0.92rem" }}>
-                {s.desc}
-              </p>
-              <div style={{ marginTop: "2.5rem", width: "32px", height: "1px", background: "#e8651c" }} />
-            </motion.div>
+              <motion.div
+                className="forge-card"
+                initial={{ opacity: 0, y: 35 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.7, delay: i * 0.08, ease: [0.43, 0.195, 0.02, 1] as any }}
+                style={{ padding: "2.8rem 2.2rem", borderRadius: "8px", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between" }}
+              >
+                <div>
+                  <span style={{ fontSize: "0.72rem", letterSpacing: "2.5px", color: "#e8651c", display: "block", marginBottom: "1.5rem", fontWeight: 600 }}>
+                    {s.num}
+                  </span>
+                  <h3 className="serif" style={{ fontSize: "1.5rem", color: "#fff", marginBottom: "0.9rem", fontWeight: 400, lineHeight: 1.25 }}>
+                    {s.title}
+                  </h3>
+                  <p style={{ color: "#aaa", lineHeight: 1.8, fontSize: "0.92rem", margin: 0 }}>
+                    {s.desc}
+                  </p>
+                </div>
+                <div style={{ marginTop: "2rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div style={{ width: "32px", height: "1px", background: "#e8651c" }} />
+                  <span style={{ color: "#e8651c", fontSize: "0.75rem", letterSpacing: "1.5px", textTransform: "uppercase", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                    <span>EXPLORE</span>
+                    <span>→</span>
+                  </span>
+                </div>
+              </motion.div>
+            </Link>
           ))}
         </div>
         <div style={{ textAlign: "center", marginTop: "4.5rem" }}>
           <ForgeButton href="/services" variant="shimmer">
             <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
-              <LetterRoll text="EXPLORE ALL SERVICES &amp; PRICING" />
+              <LetterRoll text="EXPLORE ALL SERVICES" />
               <ArrowRight size={15} />
             </span>
           </ForgeButton>

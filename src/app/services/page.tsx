@@ -197,15 +197,15 @@ export default function ServicesPage() {
         }
         subtitle="From spatial discovery and 3D VR simulation to custom millwork fabrication and white-glove handover — experience unmatched perfection."
         bgImage="/images/service_kitchen.jpg"
-        primaryCta={{ label: "CALCULATE ESTIMATE", href: "#estimator" }}
-        secondaryCta={{ label: "BOOK A CONSULTATION", href: "/contact" }}
+        primaryCta={{ label: "EXPLORE SERVICES", href: "#services-list" }}
+        secondaryCta={{ label: "REQUEST A CALL", href: "/contact" }}
       />
 
       {/* ═══════════════ TICKER ═══════════════ */}
       <MarqueeTicker text="Residential Architecture ✦ Commercial Workplaces ✦ Turnkey Contracting ✦ Custom Millwork ✦ 3D VR Walkthroughs ✦" />
 
       {/* ═══════════════ SERVICES SHOWCASE ═══════════════ */}
-      <section className="responsive-section" style={{ background: "#faf9f6" }}>
+      <section id="services-list" className="responsive-section" style={{ background: "#faf9f6" }}>
         <Reveal>
           <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "1rem", textAlign: "center" }}>
             [ What We Deliver ]
