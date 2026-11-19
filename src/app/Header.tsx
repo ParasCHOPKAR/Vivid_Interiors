@@ -109,7 +109,7 @@ export default function Header() {
     pathname.includes("lighting-ceiling-design") ||
     pathname.includes("landscape-design");
   const isAboutActive = pathname === "/about" || pathname === "/how-it-work" || pathname === "/testimonials";
-  const isResourcesActive = pathname === "/design-ideas" || pathname === "/locations";
+  const isResourcesActive = pathname === "/blogs" || pathname === "/blog" || pathname === "/design-ideas" || pathname === "/locations";
   const isContactActive = pathname === "/contact";
 
   return (
@@ -469,7 +469,7 @@ export default function Header() {
                 onMouseLeave={handleMouseLeave}
               >
                 <Link
-                  href="/design-ideas"
+                  href="/blogs"
                   style={{ textDecoration: "none" }}
                   onClick={(e) => {
                     if (window.innerWidth > 900 && activeDropdown !== "resources") {
@@ -498,8 +498,8 @@ export default function Header() {
                   onMouseLeave={handleMouseLeave}
                 >
                   <div className="flyout-card">
-                    <Link className="dd-item" href="/design-ideas" onClick={() => setActiveDropdown(null)}>
-                      Design Ideas & Trends
+                    <Link className="dd-item" href="/blogs" onClick={() => setActiveDropdown(null)}>
+                      Blogs & Architecture Insights
                     </Link>
                     <Link className="dd-item" href="/projects" onClick={() => setActiveDropdown(null)}>
                       Case Studies & Gallery
@@ -662,8 +662,8 @@ export default function Header() {
               </button>
               <div className={`mnav-panel ${mobileAcc === "resources" ? "open" : ""}`}>
                 <div className="mnav-sub">
-                  <Link className="mnav-link sub" href="/design-ideas" onClick={() => setMobileOpen(false)}>
-                    Design Ideas & Trends
+                  <Link className="mnav-link sub" href="/blogs" onClick={() => setMobileOpen(false)}>
+                    Blogs & Architecture Insights
                   </Link>
                   <Link className="mnav-link sub" href="/projects" onClick={() => setMobileOpen(false)}>
                     Case Studies & Gallery

@@ -149,7 +149,7 @@ export default function Footer() {
                 { label: "Our Studios & Locations", href: "/locations" },
                 { label: "Client Testimonials", href: "/testimonials" },
                 { label: "Careers & Openings", href: "/careers" },
-                { label: "Design Ideas Journal", href: "/design-ideas" },
+                { label: "Blogs & Architecture Insights", href: "/blogs" },
                 { label: "Reach Us / Consultation", href: "/contact" },
               ].map((item, idx) => (
                 <Link
