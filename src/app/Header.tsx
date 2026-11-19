@@ -109,6 +109,7 @@ export default function Header() {
     pathname.includes("landscape-design");
   const isAboutActive = pathname === "/about" || pathname === "/how-it-work" || pathname === "/testimonials";
   const isResourcesActive = pathname === "/design-ideas" || pathname === "/locations";
+  const isContactActive = pathname === "/contact";
 
   return (
     <>
@@ -496,6 +497,11 @@ export default function Header() {
                   </div>
                 </div>
               </div>
+
+              {/* Contact Us */}
+              <Link style={{ textDecoration: "none" }} href="/contact">
+                <span className={`link ${isContactActive ? "on" : ""}`}>Contact Us</span>
+              </Link>
             </nav>
           </div>
 
@@ -652,6 +658,15 @@ export default function Header() {
                 </div>
               </div>
             </div>
+
+            {/* Mobile Contact Link */}
+            <Link
+              className={`mnav-link ${isContactActive ? "on" : ""}`}
+              href="/contact"
+              onClick={() => setMobileOpen(false)}
+            >
+              Contact Us
+            </Link>
 
             {/* Mobile Actions */}
             <a
