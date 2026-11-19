@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { useRef, useState } from "react";
-import { ArrowRight, ArrowDown, ChevronDown, ArrowUpRight, Compass, ShieldCheck, Sparkles, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ChevronDown, ArrowUpRight, Compass, ShieldCheck, Sparkles, CheckCircle2 } from "lucide-react";
 import {
   ForgeButton,
   ForgeTextReveal,
@@ -135,28 +135,19 @@ export default function Home() {
             filter: "drop-shadow(0 2px 14px rgba(0,0,0,0.7))",
           }}
         >
-          <ForgeTextReveal delay={0.1}>
-            <div style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "1.5rem" }}>
-              <div style={{ width: "36px", height: "2px", background: "#e8651c" }} />
-              <span style={{ fontSize: "0.74rem", letterSpacing: "3.5px", textTransform: "uppercase", color: "#e8651c", fontWeight: 600 }}>
-                Architecture &nbsp;|&nbsp; Interior &nbsp;|&nbsp; Contracting
-              </span>
-            </div>
-          </ForgeTextReveal>
-
-          <ForgeTextReveal delay={0.25}>
+          <ForgeTextReveal delay={0.15}>
             <h1 className="serif" style={{ fontSize: "clamp(3rem, 6.5vw, 6.2rem)", lineHeight: 1.05, marginBottom: "1.6rem", fontWeight: 400, color: "#fff" }}>
               Your Space,<br /><span style={{ fontStyle: "italic", color: "#e8651c" }}>Your Signature</span> Style
             </h1>
           </ForgeTextReveal>
 
-          <ForgeTextReveal delay={0.4}>
+          <ForgeTextReveal delay={0.35}>
             <p style={{ fontSize: "1.08rem", lineHeight: 1.85, marginBottom: "3rem", color: "#eee", maxWidth: "560px" }}>
               Located in Pune since 2018. We curate spatial ideas driven by design excellence, service efficiency, responsiveness, and turnkey execution.
             </p>
           </ForgeTextReveal>
 
-          <ForgeTextReveal delay={0.55}>
+          <ForgeTextReveal delay={0.5}>
             <div style={{ display: "flex", gap: "1.2rem", flexWrap: "wrap", alignItems: "center" }}>
               <button
                 type="button"
@@ -184,20 +175,6 @@ export default function Home() {
               </ForgeButton>
             </div>
           </ForgeTextReveal>
-        </motion.div>
-
-        <motion.div
-          className="hero-scroll-indicator"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.8, duration: 1 }}
-          style={{ position: "absolute", bottom: "40px", left: "8%", display: "flex", alignItems: "flex-end", gap: "0.75rem", zIndex: 5 }}
-        >
-          <motion.div animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }} style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-            <div style={{ width: "1px", height: "48px", background: "rgba(255,255,255,0.4)", marginBottom: "4px" }} />
-            <ArrowDown size={13} color="rgba(255,255,255,0.6)" />
-          </motion.div>
-          <span style={{ fontSize: "0.62rem", letterSpacing: "2.5px", textTransform: "uppercase", color: "rgba(255,255,255,0.6)", paddingBottom: "14px" }}>Scroll Down</span>
         </motion.div>
       </section>
 
