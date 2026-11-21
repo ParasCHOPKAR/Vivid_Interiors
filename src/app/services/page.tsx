@@ -23,7 +23,7 @@ const servicesList: ServiceItem[] = [
     num: "01",
     title: "Residential Interior Design",
     tagline: "Apartment interior design (1BHK, 2BHK, 3BHK), villas, bungalows, living rooms, and home renovations.",
-    img: "/images/project_villa.jpg",
+    img: "/drive-media/photos/1st-shoot/DSC05217.JPG",
     desc: "We approach each residence as a singular work of art. By understanding the cadence of your daily life, natural daylight cycles, and entertaining habits, we sculpt harmonious spaces with tailored millwork, noble stones, and timeless furnishings.",
     deliverables: [
       "Apartment Interior Design (1BHK, 2BHK, 3BHK)",
@@ -39,7 +39,7 @@ const servicesList: ServiceItem[] = [
     num: "02",
     title: "Commercial Interior Design",
     tagline: "High-performance office environments, retail boutiques, clinics, and educational academies.",
-    img: "/images/service_commercial.jpg",
+    img: "/drive-media/photos/1st-shoot/DSC05235.JPG",
     desc: "From private equity offices and boutique law chambers to luxury retail flagships, we craft spaces that balance productivity, acoustic privacy, compliance, and commanding brand presence.",
     deliverables: [
       "Corporate Office Interiors & Executive Boardrooms",
@@ -55,7 +55,7 @@ const servicesList: ServiceItem[] = [
     num: "03",
     title: "Turnkey Interior Solutions",
     tagline: "Single-point studio accountability from demolition to final handover.",
-    img: "/images/about_studio.jpg",
+    img: "/drive-media/photos/2nd-shoot/DSC07368.JPG",
     desc: "Never juggle multiple independent contractors again. Our in-house site engineers, architects, and quality supervisors manage civil work, plumbing, HVAC, electrical, and carpentry under unified studio oversight.",
     deliverables: [
       "Complete Design & Turnkey Execution",
@@ -71,7 +71,7 @@ const servicesList: ServiceItem[] = [
     num: "04",
     title: "Modular Kitchen & Furniture Design",
     tagline: "Precision German hardware married to handcrafted Italian aesthetics.",
-    img: "/images/service_kitchen.jpg",
+    img: "/drive-media/photos/2nd-shoot/DSC07372.JPG",
     desc: "The kitchen is the culinary heart of the home. We build bespoke modular systems featuring quartzite waterfall islands, anti-fingerprint surfaces, concealed pantries, and walk-in wardrobe suites.",
     deliverables: [
       "Modular Kitchen Design & Waterfall Islands",
@@ -87,7 +87,7 @@ const servicesList: ServiceItem[] = [
     num: "05",
     title: "Architectural & 3D Visualization",
     tagline: "Step inside your home with hyper-realistic realism before construction starts.",
-    img: "/images/project_penthouse.jpg",
+    img: "/drive-media/photos/1st-shoot/DSC05218.JPG",
     desc: "We eliminate guesswork. Our state-of-the-art 3D studio generates photorealistic renders matching exact sunlight angles, custom furniture proportions, and real stone slabs.",
     deliverables: [
       "Architectural Planning & Vastu Orientations",
@@ -103,7 +103,7 @@ const servicesList: ServiceItem[] = [
     num: "06",
     title: "Lighting & Ceiling Design",
     tagline: "Sculpting the invisible: mood lighting scenes and acoustic serenity.",
-    img: "/images/service_bedroom.jpg",
+    img: "/drive-media/photos/1st-shoot/DSC05231.JPG",
     desc: "Lighting can transform a room from cold to sublime. We design multi-layered illumination plans combining architectural cove uplights, magnetic track spotlights, and warm decorative pendants.",
     deliverables: [
       "False Ceiling Design (Perimeter drops, Floating islands)",
@@ -196,7 +196,7 @@ export default function ServicesPage() {
           </>
         }
         subtitle="From spatial discovery and 3D VR simulation to custom millwork fabrication and white-glove handover — experience unmatched perfection."
-        bgImage="/images/service_kitchen.jpg"
+        bgImage="/drive-media/photos/1st-shoot/DSC05217.JPG"
         primaryCta={{ label: "EXPLORE SERVICES", href: "#services-list" }}
         secondaryCta={{ label: "REQUEST A CALL", href: "/contact" }}
       />

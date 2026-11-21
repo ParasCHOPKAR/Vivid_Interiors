@@ -11,7 +11,7 @@ const serviceData: ServiceDetailConfig = {
   title: "Architectural & 3D Visualization",
   tagline: "Experience your future space with photorealistic accuracy, sunlight simulations, and interactive 3D walkthroughs.",
   url: "https://www.vividinteriorspune.com/architectural-3d-visualization-in-pune/",
-  heroImage: "/images/project_penthouse.jpg",
+  heroImage: "/drive-media/photos/1st-shoot/DSC05218.JPG",
   overview:
     "We eliminate uncertainty before construction starts. Our architectural visualization studio in Pune produces hyper-realistic 4K 3D perspectives matching exact natural lighting angles, true material textures, and millimeter furniture dimensions, allowing you to walk through your future home before spending on execution.",
   subServices: [
@@ -56,8 +56,8 @@ const serviceData: ServiceDetailConfig = {
   timeline: "10 – 20 Days",
   warranty: "Accuracy Guarantee",
   galleryImages: [
-    { src: "/images/project_penthouse.jpg", caption: "Penthouse 3D Architectural Simulation" },
-    { src: "/images/vivid_about_dsc07433.webp", caption: "Ceiling & Luminaire Visualization" },
+    { src: "/drive-media/photos/1st-shoot/DSC05221.JPG", caption: "Spatial Flow & Daylight Simulation" },
+    { src: "/drive-media/photos/2nd-shoot/DSC07384.JPG", caption: "3D to Reality Precision Handover" },
   ],
 };
 

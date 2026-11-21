@@ -11,7 +11,7 @@ const serviceData: ServiceDetailConfig = {
   title: "Turnkey Interior Solutions",
   tagline: "Single-point studio accountability from concept, procurement, and civil work to white-glove key handover.",
   url: "https://www.vividinteriorspune.com/turnkey-interior-solutions-in-pune/",
-  heroImage: "/images/about_studio.jpg",
+  heroImage: "/drive-media/photos/2nd-shoot/DSC07368.JPG",
   overview:
     "Never juggle multiple independent contractors again. Vivid Interiors provides complete end-to-end turnkey contracting in Pune. Our in-house site engineers, architects, and master craftsmen coordinate civil alterations, plumbing, electrical, carpentry, and finishing under unified accountability with fixed timelines and transparent budgets.",
   subServices: [
@@ -56,8 +56,8 @@ const serviceData: ServiceDetailConfig = {
   timeline: "60 – 120 Days",
   warranty: "10-Year Studio Warranty",
   galleryImages: [
-    { src: "/images/vivid_about_dsc07443.webp", caption: "Precision Joinery Execution" },
-    { src: "/images/vivid_process_chart.jpg", caption: "Vivid 4-Stage Turnkey Workflow" },
+    { src: "/drive-media/photos/1st-shoot/DSC05217.JPG", caption: "Completed Turnkey Living Sanctuary" },
+    { src: "/drive-media/photos/site-raw/20250910_150707.jpg", caption: "Millimetric Site Execution & Structural Framing" },
   ],
 };
 

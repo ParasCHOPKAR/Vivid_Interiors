@@ -10,12 +10,12 @@ interface VideoItem {
 
 const HERO_VIDEOS: VideoItem[] = [
   {
-    src: "/video/Make_manual_room_video_65319ef5_1080p_gwr_video_mvp.mp4",
-    label: "Manual Room Design",
+    src: "/drive-media/videos/20250910_120741.mp4",
+    label: "Pune Residence Walkthrough",
   },
   {
-    src: "/video/Create_non_AI_video_6edf5a02_1080p_gwr_video_mvp.mp4",
-    label: "Living & Architecture",
+    src: "/drive-media/videos/20250910_120910.mp4",
+    label: "Living & Architectural Details",
   },
 ];
 
@@ -24,7 +24,7 @@ interface HeroVideoPlayerProps {
 }
 
 export default function HeroVideoPlayer({
-  poster = "/images/hero_img_01.png",
+  poster = "/drive-media/photos/1st-shoot/DSC05217.JPG",
 }: HeroVideoPlayerProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [progress, setProgress] = useState(0);

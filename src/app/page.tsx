@@ -21,9 +21,9 @@ import InstagramFeed from "@/components/InstagramFeed";
 import GoogleMapEmbed from "@/components/GoogleMapEmbed";
 
 const projects = [
-  { title: "Villa Aurelia", location: "Bandra West, Mumbai", area: "450 m²", tag: "Residential", img: "/images/project_villa.jpg" },
-  { title: "The Obsidian Lounge", location: "Gurgaon, NCR", area: "280 m²", tag: "Commercial", img: "/images/service_commercial.jpg" },
-  { title: "The Heritage Bungalow", location: "Karve Road, Pune", area: "520 m²", tag: "Luxury Bungalow", img: "/images/project_penthouse.jpg" },
+  { title: "The Karve Estate", location: "Karve Road / Erandwane, Pune", area: "450 m²", tag: "Luxury Residential", img: "/drive-media/photos/1st-shoot/DSC05217.JPG" },
+  { title: "The Model Colony Residence", location: "Model Colony, Pune", area: "380 m²", tag: "Contemporary Living", img: "/drive-media/photos/2nd-shoot/DSC07368.JPG" },
+  { title: "The Kothrud Penthouse", location: "Kothrud, Pune", area: "520 m²", tag: "Luxury Penthouse", img: "/drive-media/photos/1st-shoot/DSC05225.JPG" },
 ];
 
 const liveServices = [
@@ -133,7 +133,7 @@ export default function Home() {
       {/* ═══════════════ HERO (DUAL VIDEO PLAYER) ═══════════════ */}
       <section ref={heroRef} className="hero" style={{ justifyContent: "flex-start", alignItems: "center", paddingLeft: "8%" }}>
         <motion.div className="hero-bg" style={{ y: heroBgY, scale: heroScale }}>
-          <HeroVideoPlayer poster="/images/hero_img_01.png" />
+          <HeroVideoPlayer poster="/drive-media/photos/1st-shoot/DSC05217.JPG" />
         </motion.div>
 
         <motion.div
@@ -230,7 +230,7 @@ export default function Home() {
           </div>
           <Reveal direction="right">
             <div style={{ position: "relative", height: "620px", borderRadius: "8px", overflow: "hidden", boxShadow: "0 25px 50px -15px rgba(0,0,0,0.15)" }}>
-              <ParallaxImg src="/images/about_studio.jpg" alt="Vivid Interiors Design Philosophy" speed={0.12} />
+              <ParallaxImg src="/drive-media/photos/1st-shoot/DSC05221.JPG" alt="Vivid Interiors Design Philosophy" speed={0.12} />
               <div
                 style={{
                   position: "absolute",

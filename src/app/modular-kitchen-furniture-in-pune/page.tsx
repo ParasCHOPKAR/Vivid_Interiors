@@ -11,7 +11,7 @@ const serviceData: ServiceDetailConfig = {
   title: "Modular Kitchen & Furniture Design",
   tagline: "Factory-precision modular kitchens, walk-in wardrobe suites, and handcrafted furniture built for longevity.",
   url: "https://www.vividinteriorspune.com/modular-kitchen-furniture-in-pune/",
-  heroImage: "/images/service_kitchen.jpg",
+  heroImage: "/drive-media/photos/2nd-shoot/DSC07372.JPG",
   overview:
     "The kitchen and modular cabinetry form the practical core of every luxury home. Vivid Interiors builds modular systems in state-of-the-art facilities utilizing BWP 710 marine ply, anti-scratch acrylic/PU finishes, and motorized German hardware (Blum, Hettich, Hafele) for quiet, effortless operation.",
   subServices: [
@@ -56,8 +56,8 @@ const serviceData: ServiceDetailConfig = {
   timeline: "25 – 40 Days",
   warranty: "12-Year Warranty",
   galleryImages: [
-    { src: "/images/service_kitchen.jpg", caption: "Bespoke Waterfall Kitchen" },
-    { src: "/images/vivid_about_dsc07477.webp", caption: "Custom Bronze Wardrobe Joinery" },
+    { src: "/drive-media/photos/2nd-shoot/DSC07369.JPG", caption: "Bespoke TV Unit & Modular Console" },
+    { src: "/drive-media/photos/1st-shoot/DSC05225.JPG", caption: "Precision Fluted Joinery & Wardrobes" },
   ],
 };
 

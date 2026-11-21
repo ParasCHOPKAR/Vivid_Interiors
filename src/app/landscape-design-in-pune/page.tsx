@@ -47,7 +47,7 @@ const serviceData: ServiceDetailConfig = {
   warranty: "3-Year Landscape & Decking Warranty",
   galleryImages: [
     { src: "/images/vivid_vertical_green_wall.webp", caption: "Vertical Biophilic Green Wall Pune" },
-    { src: "/images/vivid_about_dsc07460.webp", caption: "Indoor-Outdoor Natural Living" },
+    { src: "/drive-media/photos/1st-shoot/DSC05225.JPG", caption: "Indoor-Outdoor Natural Living" },
   ],
 };
 

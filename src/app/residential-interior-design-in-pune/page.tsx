@@ -11,7 +11,7 @@ const serviceData: ServiceDetailConfig = {
   title: "Residential Interior Design",
   tagline: "Tailored sanctums for modern apartments, luxury penthouses, and private villas across Pune.",
   url: "https://www.vividinteriorspune.com/residential-interior-design-in-pune/",
-  heroImage: "/images/project_villa.jpg",
+  heroImage: "/drive-media/photos/1st-shoot/DSC05217.JPG",
   overview:
     "We approach each residence as a singular work of art. By understanding the cadence of your daily life, natural daylight cycles, and entertaining habits, we sculpt harmonious spaces with tailored millwork, noble stones, and timeless furnishings across Pune and Maharashtra.",
   subServices: [
@@ -56,8 +56,8 @@ const serviceData: ServiceDetailConfig = {
   timeline: "75 – 120 Days",
   warranty: "10-Year Studio Warranty",
   galleryImages: [
-    { src: "/images/vivid_about_dsc07460.webp", caption: "Luxury Living Room Architecture" },
-    { src: "/images/vivid_about_dsc07453.webp", caption: "Master Bedroom & Fluted Joinery" },
+    { src: "/drive-media/photos/1st-shoot/DSC05221.JPG", caption: "Bespoke Living & Dining Architecture" },
+    { src: "/drive-media/photos/2nd-shoot/DSC07368.JPG", caption: "Contemporary Living Room & TV Wall" },
   ],
 };
 

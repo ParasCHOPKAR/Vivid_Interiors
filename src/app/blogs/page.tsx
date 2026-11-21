@@ -30,7 +30,7 @@ const articles: Article[] = [
     date: "November 2026",
     author: "Sarah Al-Mansoor",
     authorRole: "Head of Lighting & Materials",
-    img: "/images/service_bedroom.jpg",
+    img: "/drive-media/photos/1st-shoot/DSC05231.JPG",
     excerpt: "Light is not merely a utility to illuminate darkness; it is an emotional sculptress that defines how you feel inside a room from dawn to dusk.",
     content: [
       "In luxury interior architecture, the single greatest determinant of atmosphere is how light interacts with texture. Glaring 6000K overhead downlights strip surfaces of depth, flattening marble veining and creating visual fatigue.",
@@ -51,7 +51,7 @@ const articles: Article[] = [
     date: "October 2026",
     author: "Ananya Mehta",
     authorRole: "Principal Architect",
-    img: "/images/project_villa.jpg",
+    img: "/drive-media/photos/1st-shoot/DSC05217.JPG",
     excerpt: "A connoisseur's guide to selecting statement natural stones that age with dignity rather than fading into fleeting trends.",
     content: [
       "Natural stone is the geological soul of an interior. Each slab was formed over millions of years under tectonic pressure, making it an irreplaceable original piece of art.",
@@ -72,7 +72,7 @@ const articles: Article[] = [
     date: "October 2026",
     author: "Kabir Sengupta",
     authorRole: "Director of Technical & Fit-outs",
-    img: "/images/service_kitchen.jpg",
+    img: "/drive-media/photos/2nd-shoot/DSC07372.JPG",
     excerpt: "How modern architectural cabinetry lets a high-performance culinary workspace disappear during dinner parties.",
     content: [
       "The modern kitchen has decisively merged into the primary living and entertaining zone. However, nobody wants dirty pots or spice grinders marring the serenity of a dinner party.",
@@ -93,7 +93,7 @@ const articles: Article[] = [
     date: "September 2026",
     author: "Tanvi Deshmukh",
     authorRole: "Pune Studio Lead",
-    img: "/images/service_living.jpg",
+    img: "/drive-media/photos/2nd-shoot/DSC07368.JPG",
     excerpt: "Spatial luxury is not merely square footage; it is the deliberate orchestration of sightlines, circulation corridors, and uninterrupted natural light.",
     content: [
       "Whether designing a 1,200 sq.ft luxury apartment in Kothrud or a 6,000 sq.ft penthouse in Kalyani Nagar, spatial luxury begins with erasing dead hallways and redundant partitions.",
@@ -114,7 +114,7 @@ const articles: Article[] = [
     date: "August 2026",
     author: "Rohan Verghese",
     authorRole: "Director of Commercial Projects",
-    img: "/images/service_commercial.jpg",
+    img: "/drive-media/photos/1st-shoot/DSC05235.JPG",
     excerpt: "Balancing vibrant collaboration hubs with acoustic deep-work focus pods in modern Pune IT & enterprise headquarters.",
     content: [
       "The modern office is no longer a sea of cubicles; it is a destination designed to foster spontaneous collaboration, brand identity, and mental well-being.",
@@ -135,7 +135,7 @@ const articles: Article[] = [
     date: "July 2026",
     author: "Priya Kashyap",
     authorRole: "Senior Project Architect",
-    img: "/images/design_ideas.jpg",
+    img: "/drive-media/photos/site-raw/20250910_150707.jpg",
     excerpt: "Why single-window accountability is the cornerstone of stress-free, on-time, and within-budget luxury interior handovers.",
     content: [
       "The conventional interior design journey is often plagued by finger-pointing between independent architects, civil contractors, electricians, and carpenters.",
@@ -195,7 +195,7 @@ export default function BlogsPage() {
           </>
         }
         subtitle="Curated editorial essays, materiality guides, lighting philosophies, and architectural case analyses authored by our studio's senior architects."
-        bgImage="/images/design_ideas.jpg"
+        bgImage="/drive-media/photos/1st-shoot/DSC05221.JPG"
         primaryCta={{ label: "EXPLORE BLOGS", href: "#blogs-feed" }}
         secondaryCta={{ label: "BOOK A CONSULTATION", href: "/contact" }}
       />

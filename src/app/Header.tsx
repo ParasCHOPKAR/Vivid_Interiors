@@ -8,10 +8,12 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X, ArrowRight, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/SocialIcons";
 import ThemeToggle from "@/components/ThemeToggle";
+import { useTheme } from "@/context/ThemeContext";
 
 const ConsultationModal = dynamic(() => import("@/components/ConsultationModal"), { ssr: false });
 
 export default function Header() {
+  const { resolvedTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -116,12 +118,12 @@ export default function Header() {
     <>
       <header
         ref={headerRef}
-        className={`site-head ${scrolled ? "scrolled" : ""}`}
+        className={`site-head ${scrolled ? "scrolled" : ""} ${resolvedTheme === "light" ? "theme-light" : "theme-dark"}`}
       >
         <div className="wrap glass">
           {/* 1. BRAND LOGO */}
           <Link
-            className="brand"
+            className={`brand ${resolvedTheme === "light" ? "is-light" : "is-dark"}`}
             aria-label="Vivid Interiors, home"
             href="/"
             onClick={() => {

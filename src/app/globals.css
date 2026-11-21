@@ -354,7 +354,9 @@ a {
   transition: opacity 0.2s ease;
 }
 
-/* Theme-adaptive logo text: White text on dark theme, Black text on white/light background */
+/* Theme-adaptive logo text:
+   - Dark theme: Authentic orange icon + WHITE text (/images/logo.png)
+   - White / Light background: Authentic orange icon + BLACK text (/images/logo-dark-text.png) */
 .brand-logo-img.logo-dark-theme {
   display: block !important;
 }
@@ -362,20 +364,32 @@ a {
   display: none !important;
 }
 
-[data-theme="light"] .brand-logo-img.logo-dark-theme {
+/* Light background / Light theme: ALWAYS show the black-text logo */
+[data-theme="light"] .brand-logo-img.logo-dark-theme,
+:root:not([data-theme="dark"]) .brand-logo-img.logo-dark-theme,
+.theme-light .brand-logo-img.logo-dark-theme,
+.brand.is-light .brand-logo-img.logo-dark-theme {
   display: none !important;
 }
-[data-theme="light"] .brand-logo-img.logo-light-theme {
+
+[data-theme="light"] .brand-logo-img.logo-light-theme,
+:root:not([data-theme="dark"]) .brand-logo-img.logo-light-theme,
+.theme-light .brand-logo-img.logo-light-theme,
+.brand.is-light .brand-logo-img.logo-light-theme {
   display: block !important;
 }
 
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) .brand-logo-img.logo-dark-theme {
-    display: none !important;
-  }
-  :root:not([data-theme="dark"]) .brand-logo-img.logo-light-theme {
-    display: block !important;
-  }
+/* Dark background / Dark theme: ALWAYS show the white-text logo */
+[data-theme="dark"] .brand-logo-img.logo-dark-theme,
+.theme-dark .brand-logo-img.logo-dark-theme,
+.brand.is-dark .brand-logo-img.logo-dark-theme {
+  display: block !important;
+}
+
+[data-theme="dark"] .brand-logo-img.logo-light-theme,
+.theme-dark .brand-logo-img.logo-light-theme,
+.brand.is-dark .brand-logo-img.logo-light-theme {
+  display: none !important;
 }
 
 .nav-menu {

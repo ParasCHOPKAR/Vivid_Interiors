@@ -11,7 +11,7 @@ const serviceData: ServiceDetailConfig = {
   title: "Lighting & Ceiling Design",
   tagline: "Sculpting the atmosphere: multi-layered architectural illumination, minimalist false ceilings, and acoustic serenity.",
   url: "https://www.vividinteriorspune.com/lighting-ceiling-design-in-pune/",
-  heroImage: "/images/service_bedroom.jpg",
+  heroImage: "/drive-media/photos/1st-shoot/DSC05231.JPG",
   overview:
     "Ceiling and illumination design defines how a room feels throughout the day. Vivid Interiors engineers multi-tiered lighting systems combining concealed cove uplighting, anti-glare magnetic track spotlights, and warm decorative chandeliers with seamless gypsum and POP false ceiling contours.",
   subServices: [
@@ -51,8 +51,8 @@ const serviceData: ServiceDetailConfig = {
   timeline: "15 – 30 Days",
   warranty: "5-Year Ceiling Guarantee",
   galleryImages: [
-    { src: "/images/service_bedroom.jpg", caption: "Ambient Architectural Bedroom Lighting" },
-    { src: "/images/craft_macro_detail.jpg", caption: "Precision Fluted Ceiling Detailing" },
+    { src: "/drive-media/photos/2nd-shoot/DSC07375.JPG", caption: "Linear Track & Cove Lighting Flow" },
+    { src: "/drive-media/photos/2nd-shoot/DSC07380.JPG", caption: "Warm Circadian Bedroom Backlighting" },
   ],
 };
 

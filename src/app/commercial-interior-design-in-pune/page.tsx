@@ -11,7 +11,7 @@ const serviceData: ServiceDetailConfig = {
   title: "Commercial Interior Design",
   tagline: "High-performance office environments, retail boutiques, and commercial venues that elevate brand authority.",
   url: "https://www.vividinteriorspune.com/commercial-interior-design-in-pune/",
-  heroImage: "/images/service_commercial.jpg",
+  heroImage: "/drive-media/photos/1st-shoot/DSC05235.JPG",
   overview:
     "From corporate headquarters and boutique retail flagships to healthcare clinics and educational academies, Vivid Interiors designs commercial spaces that balance ergonomic productivity, acoustic serenity, compliance, and commanding brand prestige.",
   subServices: [
@@ -56,8 +56,8 @@ const serviceData: ServiceDetailConfig = {
   timeline: "45 – 90 Days",
   warranty: "5-Year Commercial Warranty",
   galleryImages: [
-    { src: "/images/service_commercial.jpg", caption: "Corporate Workspace Pune" },
-    { src: "/images/about_studio.jpg", caption: "Executive Studio Atmosphere" },
+    { src: "/drive-media/photos/1st-shoot/DSC05235.JPG", caption: "Corporate Workspace & Fluted Joinery" },
+    { src: "/drive-media/photos/2nd-shoot/DSC07372.JPG", caption: "Modular Executive Storage & Acoustics" },
   ],
 };
 
