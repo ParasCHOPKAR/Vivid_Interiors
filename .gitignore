@@ -42,3 +42,8 @@ next-env.d.ts
 
 # ide
 .vscode/
+
+# large raw videos from drive (exceeds GitHub push limits)
+public/drive-media/videos/*.mp4
+!public/drive-media/videos/.gitkeep
+
