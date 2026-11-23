@@ -172,7 +172,7 @@ export function ParallaxImg({
 }
 
 /* ─── Animated Number Counter ─── */
-export function AnimatedNumber({ target }: { target: number }) {
+export function AnimatedNumber({ target, suffix = "" }: { target: number; suffix?: string }) {
   const [val, setVal] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
 
@@ -184,7 +184,7 @@ export function AnimatedNumber({ target }: { target: number }) {
         if (!e.isIntersecting) return;
         observer.disconnect();
         let start = 0;
-        const step = Math.ceil(target / 60);
+        const step = Math.max(1, Math.ceil(target / 60));
         const timer = setInterval(() => {
           start = Math.min(start + step, target);
           setVal(start);
@@ -197,7 +197,7 @@ export function AnimatedNumber({ target }: { target: number }) {
     return () => observer.disconnect();
   }, [target]);
 
-  return <span ref={ref}>{val}</span>;
+  return <span ref={ref}>{val}{suffix}</span>;
 }
 
 /* ─── Forge Edge-Faded Marquee Ticker ─── */
