@@ -10,12 +10,12 @@ interface VideoItem {
 
 const HERO_VIDEOS: VideoItem[] = [
   {
-    src: "/drive-media/videos/20250910_120741.mp4",
-    label: "Pune Residence Walkthrough",
+    src: "/video/Create_non_AI_video_6edf5a02_1080p_gwr_video_mvp.mp4",
+    label: "Pune Turnkey Residence Walkthrough",
   },
   {
-    src: "/drive-media/videos/20250910_120910.mp4",
-    label: "Living & Architectural Details",
+    src: "/video/Make_manual_room_video_65319ef5_1080p_gwr_video_mvp.mp4",
+    label: "Master Suite & Room Execution",
   },
 ];
 
@@ -163,6 +163,28 @@ export default function HeroVideoPlayer({
           opacity: activeIndex === 1 ? 1 : 0,
           transition: "opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1)",
           willChange: "opacity",
+        }}
+      />
+
+      {/* ─── ARCHITECTURAL CINEMA OVERLAYS ─── */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background:
+            "linear-gradient(to right, rgba(10, 10, 10, 0.82) 0%, rgba(10, 10, 10, 0.48) 55%, rgba(10, 10, 10, 0.2) 100%)",
+          zIndex: 3,
+          pointerEvents: "none",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background:
+            "linear-gradient(to top, rgba(10, 10, 10, 0.88) 0%, rgba(10, 10, 10, 0.15) 30%, transparent 60%)",
+          zIndex: 3,
+          pointerEvents: "none",
         }}
       />
     </div>
