@@ -14,12 +14,12 @@ import { WhatsAppIcon } from "@/components/SocialIcons";
    ═════════════════════════════════════════════════════════════════════════ */
 
 const CLIENTS = [
-  { name: "POSCO", logo: "/images/client_posco.webp", category: "Global Enterprise" },
-  { name: "Symbiosis", logo: "/images/client_symbiosis.webp", category: "Educational Institution" },
-  { name: "Ami Polymer", logo: "/images/client_ami_polymer.webp", category: "Industrial Solutions" },
-  { name: "Bookavibe", logo: "/images/client_bookavibe.webp", category: "Commercial Hospitality" },
-  { name: "Public School", logo: "/images/client_public_school.webp", category: "Campus Infrastructure" },
-  { name: "Tots Preschool", logo: "/images/client_tots.webp", category: "Childcare Architecture" },
+  { name: "POSCO", logo: "/images/clients/posco.png", category: "Global Enterprise" },
+  { name: "Symbiosis", logo: "/images/clients/symbiosis.png", category: "Educational Institution" },
+  { name: "Ami Polymer", logo: "/images/clients/ami-polymer.jpg", category: "Industrial Solutions" },
+  { name: "Bookavibe", logo: "/images/clients/bookavibe.png", category: "Commercial Hospitality" },
+  { name: "Public School", logo: "/images/clients/public-school.jpg", category: "Campus Infrastructure" },
+  { name: "Tiny Tots Preschool", logo: "/images/clients/tiny-tots.jpg", category: "Childcare Architecture" },
 ];
 
 const WHY_CHOOSE_US = [
@@ -468,40 +468,42 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="responsive-logo-grid">
-            {CLIENTS.map((client, idx) => (
-              <div
-                key={idx}
-                style={{
-                  background: "rgba(255, 255, 255, 0.03)",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
-                  borderRadius: "8px",
-                  padding: "2rem 1.5rem",
-                  textAlign: "center",
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  minHeight: "160px",
-                  transition: "all 0.3s ease",
-                }}
-              >
-                <div style={{ position: "relative", width: "120px", height: "55px", marginBottom: "1rem", filter: "brightness(0) invert(1)", opacity: 0.85 }}>
-                  <Image
-                    src={client.logo}
-                    alt={`${client.name} - Vivid Interiors Client`}
-                    fill
-                    style={{ objectFit: "contain" }}
-                  />
+          <div className="forge-marquee-mask" style={{ padding: "0.75rem 0" }}>
+            <div className="clients-marquee-track">
+              {[...CLIENTS, ...CLIENTS].map((client, idx) => (
+                <div key={`${client.name}-${idx}`} className="client-marquee-card">
+                  <div
+                    style={{
+                      width: "100%",
+                      height: "96px",
+                      background: "#ffffff",
+                      borderRadius: "8px",
+                      padding: "0.75rem 1rem",
+                      marginBottom: "1.1rem",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <div style={{ position: "relative", width: "100%", height: "100%" }}>
+                      <Image
+                        src={client.logo}
+                        alt={`${client.name} - Vivid Interiors Client`}
+                        fill
+                        sizes="200px"
+                        style={{ objectFit: "contain" }}
+                      />
+                    </div>
+                  </div>
+                  <span style={{ fontSize: "0.9rem", fontWeight: 600, color: "#fff", display: "block" }}>
+                    {client.name}
+                  </span>
+                  <span style={{ fontSize: "0.74rem", color: "#e8651c", display: "block", marginTop: "0.25rem" }}>
+                    {client.category}
+                  </span>
                 </div>
-                <span style={{ fontSize: "0.85rem", fontWeight: 600, color: "#fff", display: "block" }}>
-                  {client.name}
-                </span>
-                <span style={{ fontSize: "0.72rem", color: "#e8651c", display: "block", marginTop: "0.2rem" }}>
-                  {client.category}
-                </span>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -742,7 +744,7 @@ export default function AboutPage() {
               lineHeight: 1.8,
             }}
           >
-            Do not hesitate to say Hello. Whether an expansive 4 BHK apartment, luxury villa, or commercial workplace — our team is ready to curate your vision.
+            Do not hesitate to say Hello. Whether it's a luxury apartment, a stunning villa, or a modern commercial workplace — our team is ready to bring your vision to life.
           </p>
           <div
             style={{
