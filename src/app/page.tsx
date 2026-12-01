@@ -30,7 +30,7 @@ const liveServices = [
   {
     num: "01",
     title: "Residential Interior Design",
-    desc: "Bespoke apartment interiors (1BHK, 2BHK, 3BHK), luxury villas, bungalows, terrace gardens & landscape design, living rooms, and complete home renovations across Pune.",
+    desc: "Bespoke apartment interiors (2BHK, 3BHK & Duplexes), luxury villas, bungalows, terrace gardens & landscape design, dining suites, and complete home renovations across Pune.",
     href: "/residential-interior-design-in-pune",
   },
   {
@@ -42,7 +42,7 @@ const liveServices = [
   {
     num: "03",
     title: "Turnkey Interior Solutions",
-    desc: "End-to-end design & execution, factory material procurement, civil alterations, electrical & plumbing coordination, and white-glove handover.",
+    desc: "End-to-end design & execution, curated material procurement, civil alterations, electrical & plumbing coordination, and white-glove handover.",
     href: "/turnkey-interior-solutions-in-pune",
   },
   {

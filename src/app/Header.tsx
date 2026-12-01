@@ -211,13 +211,13 @@ export default function Header() {
                             1. Residential Interior Design
                           </Link>
                           <Link className="dd-item" href="/residential-interior-design-in-pune" onClick={() => setActiveDropdown(null)}>
-                            Apartment Design (1BHK, 2BHK, 3BHK)
+                            Apartment Design (2BHK, 3BHK &amp; Duplex)
                           </Link>
                           <Link className="dd-item" href="/residential-interior-design-in-pune" onClick={() => setActiveDropdown(null)}>
                             Villa & Bungalow Interiors
                           </Link>
                           <Link className="dd-item" href="/residential-interior-design-in-pune" onClick={() => setActiveDropdown(null)}>
-                            Living Room & Dining Design
+                            Dining &amp; Lounge Design
                           </Link>
                           <Link className="dd-item" href="/residential-interior-design-in-pune" onClick={() => setActiveDropdown(null)}>
                             Bedroom & Wardrobe Design

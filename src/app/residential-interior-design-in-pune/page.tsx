@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Residential Interior Design in Pune | Vivid Interiors",
   description:
-    "Expert residential interior designers in Pune for 1BHK, 2BHK, 3BHK apartments, luxury villas, bungalows, living rooms, and complete home renovations.",
+    "Expert residential interior designers in Pune for 2BHK & 3BHK apartments, luxury villas, bungalows, dining spaces, and complete home renovations.",
 };
 
 const serviceData: ServiceDetailConfig = {
@@ -16,17 +16,17 @@ const serviceData: ServiceDetailConfig = {
     "We approach each residence as a singular work of art. By understanding the cadence of your daily life, natural daylight cycles, and entertaining habits, we sculpt harmonious spaces with tailored millwork, noble stones, and timeless furnishings across Pune and Maharashtra.",
   subServices: [
     {
-      title: "Apartment Interior Design (1BHK, 2BHK, 3BHK)",
+      title: "Apartment Interior Design (2BHK, 3BHK & Duplexes)",
       description:
         "Smart spatial optimization, bespoke storage, false ceiling layouts, and modern aesthetics tailored for urban apartments.",
     },
     {
       title: "Villa & Bungalow Interiors",
       description:
-        "Grand double-height living areas, private elevator claddings, sweeping master suites, and seamless indoor-outdoor transitions.",
+        "Grand double-height spatial suites, private elevator claddings, sweeping master bedrooms, and seamless indoor-outdoor transitions.",
     },
     {
-      title: "Living Room Design",
+      title: "Family Lounge & Spatial Styling",
       description:
         "Signature TV console wall fluting, conversational seating layouts, ambient architectural lighting, and bespoke statement furniture.",
     },

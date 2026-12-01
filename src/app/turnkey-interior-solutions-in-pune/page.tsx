@@ -13,7 +13,7 @@ const serviceData: ServiceDetailConfig = {
   url: "https://www.vividinteriorspune.com/turnkey-interior-solutions-in-pune/",
   heroImage: "/drive-media/photos/2nd-shoot/DSC07368.JPG",
   overview:
-    "Never juggle multiple independent contractors again. Vivid Interiors provides complete end-to-end turnkey contracting in Pune. Our in-house site engineers, architects, and master craftsmen coordinate civil alterations, plumbing, electrical, carpentry, and finishing under unified accountability with fixed timelines and transparent budgets.",
+    "Never juggle multiple independent contractors again. Vivid Interiors provides complete end-to-end turnkey contracting in Pune. Our site engineers, architects, and master craftsmen coordinate civil alterations, plumbing, electrical, carpentry, and finishing under unified accountability with fixed timelines and transparent budgets.",
   subServices: [
     {
       title: "Complete Design & Execution",
@@ -23,7 +23,7 @@ const serviceData: ServiceDetailConfig = {
     {
       title: "Material Procurement",
       description:
-        "Direct factory sourcing of certified marine ply, Italian marble, German hardware (Blum, Hettich), and authentic architectural veneers.",
+        "Direct sourcing of certified marine ply, Italian marble, German hardware (Blum, Hettich), and authentic architectural veneers.",
     },
     {
       title: "Civil & Interior Work",
