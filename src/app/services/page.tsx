@@ -79,7 +79,6 @@ const servicesList: ServiceItem[] = [
       "Custom Floor-to-Ceiling Wardrobes & Walk-ins",
       "Modular Furniture & Floating TV Units",
       "Concealed Foyer Storage & Custom Cabinets",
-      "12-Year Water-Resistant & Anti-Termite Warranty",
     ],
     duration: "25 – 40 Days",
     href: "/modular-kitchen-furniture-in-pune",
@@ -126,14 +125,6 @@ const serviceFaqs = [
   {
     q: "Can I customize the material finishes after 3D approvals?",
     a: "Yes. Before procurement begins, you visit our material atelier to physically touch the physical stone slabs, wood veneer flutes, and fabric swatches that appeared in your 3D renders.",
-  },
-  {
-    q: "Do you offer warranty on executed projects?",
-    a: "Yes. Every turnkey residential and commercial project comes with our comprehensive 10-Year Studio Warranty on modular systems and custom millwork, plus 1-year complimentary on-call maintenance.",
-  },
-  {
-    q: "What is the typical payment structure?",
-    a: "We work on milestone-based payments tied directly to verifiable site progress (e.g. Design Approval, Civil Completion, Millwork Dispatch, Final Handover). You only pay as your space materializes.",
   },
 ];
 
@@ -410,7 +401,7 @@ export default function ServicesPage() {
             { step: "Phase 01", title: "Discovery & Spatial Study", desc: "Detailed on-site laser measurements, lifestyle interview, mood imagery, and preliminary 2D spatial layouts." },
             { step: "Phase 02", title: "3D Visualization & Finishes", desc: "Photorealistic 4K renders, VR walk, physical material sample box review, and itemized transparent BOQ." },
             { step: "Phase 03", title: "Off-Site Joinery & On-Site Civil", desc: "Precision factory millwork cutting while on-site civil, plumbing, electrical, and HVAC progresses seamlessly." },
-            { step: "Phase 04", title: "Assembly, Styling & Handover", desc: "White-glove installation of cabinetry, lighting, custom furnishings, deep cleaning, and 10-year warranty delivery." },
+            { step: "Phase 04", title: "Assembly, Styling & Handover", desc: "White-glove installation of cabinetry, lighting, custom furnishings, deep cleaning, and final handover." },
           ].map((item, idx) => (
             <motion.div
               key={idx}
@@ -445,7 +436,7 @@ export default function ServicesPage() {
               Questions About<br />Our Process & Build
             </h2>
             <p style={{ color: "#777", lineHeight: 1.8, marginBottom: "2.5rem" }}>
-              Have questions about contracts, timelines, or our 10-year studio warranty? Connect directly with our Senior Architect.
+              Have questions about contracts, execution, or project timelines? Connect directly with our Senior Architect.
             </p>
             <ForgeButton href="/contact" variant="dark">
               <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>

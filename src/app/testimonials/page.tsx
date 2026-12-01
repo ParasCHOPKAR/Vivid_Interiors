@@ -95,7 +95,7 @@ const reviews: Review[] = [
     rating: 5,
     date: "February 2026",
     headline: "Unrivaled tactile luxury and acoustic serenity.",
-    body: "The custom velvet fluted headboard and the glass walk-in wardrobe with automated recessed lighting feel like a presidential suite in Milan. The 10-year warranty and the professionalism of their on-site team is something rare in India.",
+    body: "The custom velvet fluted headboard and the glass walk-in wardrobe with automated recessed lighting feel like a presidential suite in Milan. The professionalism of their on-site team is something rare in India.",
     img: "/images/service_bedroom.jpg",
   },
   {

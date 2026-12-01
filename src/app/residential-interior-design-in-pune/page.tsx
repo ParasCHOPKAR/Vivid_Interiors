@@ -54,7 +54,6 @@ const serviceData: ServiceDetailConfig = {
     "Complete soft styling, art curation, and accessory dressing",
   ],
   timeline: "75 – 120 Days",
-  warranty: "10-Year Studio Warranty",
   galleryImages: [
     { src: "/drive-media/photos/1st-shoot/DSC05221.JPG", caption: "Bespoke Living & Dining Architecture" },
     { src: "/drive-media/photos/2nd-shoot/DSC07368.JPG", caption: "Contemporary Living Room & TV Wall" },

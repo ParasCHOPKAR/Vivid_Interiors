@@ -54,7 +54,6 @@ const serviceData: ServiceDetailConfig = {
     "Compliance with commercial fire, safety, and green building norms",
   ],
   timeline: "45 – 90 Days",
-  warranty: "5-Year Commercial Warranty",
   galleryImages: [
     { src: "/drive-media/photos/1st-shoot/DSC05235.JPG", caption: "Corporate Workspace & Fluted Joinery" },
     { src: "/drive-media/photos/2nd-shoot/DSC07372.JPG", caption: "Modular Executive Storage & Acoustics" },

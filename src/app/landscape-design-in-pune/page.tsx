@@ -39,12 +39,11 @@ const serviceData: ServiceDetailConfig = {
   deliverables: [
     "Comprehensive drainage, waterproofing, and load-bearing terrace audits",
     "Automated timer-based drip irrigation and misting systems",
-    "Weather-resistant composite wood decking with 10-year outdoor warranty",
+    "Weather-resistant composite wood decking and outdoor pergola finishes",
     "Curated indigenous and air-purifying botanical selection for Pune weather",
     "Low-voltage waterproof garden spotlights and ambient uplighting",
   ],
   timeline: "20 – 35 Days",
-  warranty: "3-Year Landscape & Decking Warranty",
   galleryImages: [
     { src: "/images/vivid_vertical_green_wall.webp", caption: "Vertical Biophilic Green Wall Pune" },
     { src: "/drive-media/photos/1st-shoot/DSC05225.JPG", caption: "Indoor-Outdoor Natural Living" },

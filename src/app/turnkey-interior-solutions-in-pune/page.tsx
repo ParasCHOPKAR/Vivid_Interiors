@@ -43,7 +43,7 @@ const serviceData: ServiceDetailConfig = {
     {
       title: "Final Installation & Handover",
       description:
-        "Deep site cleaning, fine touch-up dressing, appliance testing, digital handover docket, and 10-Year Studio Warranty certification.",
+        "Deep site cleaning, fine touch-up dressing, appliance testing, and digital handover docket.",
     },
   ],
   deliverables: [
@@ -51,10 +51,8 @@ const serviceData: ServiceDetailConfig = {
     "Real-time digital project tracker with weekly photo updates",
     "Comprehensive MEP (Mechanical, Electrical, Plumbing) drawings",
     "Millimetric quality audits before every stage sign-off",
-    "10-Year Studio Warranty on structural and custom millwork",
   ],
   timeline: "60 – 120 Days",
-  warranty: "10-Year Studio Warranty",
   galleryImages: [
     { src: "/drive-media/photos/1st-shoot/DSC05217.JPG", caption: "Completed Turnkey Living Sanctuary" },
     { src: "/drive-media/photos/site-raw/20250910_150707.jpg", caption: "Millimetric Site Execution & Structural Framing" },

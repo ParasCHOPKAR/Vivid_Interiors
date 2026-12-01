@@ -49,7 +49,6 @@ const serviceData: ServiceDetailConfig = {
     "Comprehensive electrical load calculations and circuit diagrams",
   ],
   timeline: "15 – 30 Days",
-  warranty: "5-Year Ceiling Guarantee",
   galleryImages: [
     { src: "/drive-media/photos/2nd-shoot/DSC07375.JPG", caption: "Linear Track & Cove Lighting Flow" },
     { src: "/drive-media/photos/2nd-shoot/DSC07380.JPG", caption: "Warm Circadian Bedroom Backlighting" },

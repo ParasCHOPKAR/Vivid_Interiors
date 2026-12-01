@@ -382,25 +382,6 @@ export default function CareersPage() {
                   End-to-end turnkey civil, carpentry, and MEP management.
                 </p>
               </div>
-
-              <div
-                style={{
-                  background: "var(--bg-card, #f2efe9)",
-                  padding: "2rem 1.8rem",
-                  borderRadius: "8px",
-                  border: "1px solid var(--border-subtle, rgba(0,0,0,0.06))",
-                }}
-              >
-                <span className="serif" style={{ fontSize: "2.8rem", color: "#e8651c", display: "block", lineHeight: 1 }}>
-                  10-Yr
-                </span>
-                <span style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--text-primary, #111)", marginTop: "0.6rem", display: "block" }}>
-                  Warranty Standard
-                </span>
-                <p style={{ fontSize: "0.78rem", color: "var(--text-muted, #777)", margin: "0.4rem 0 0", lineHeight: 1.5 }}>
-                  Uncompromising structural, hardware, and woodwork integrity.
-                </p>
-              </div>
             </div>
           </div>
 

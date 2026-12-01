@@ -51,10 +51,8 @@ const serviceData: ServiceDetailConfig = {
     "BWP marine grade boiling waterproof ply with anti-termite guarantee",
     "Top-tier Blum & Hettich soft-close hinges and drawer runners",
     "Complete appliance integration (hob, chimney, dishwasher, microwave)",
-    "12-Year Material & Hardware Warranty",
   ],
   timeline: "25 – 40 Days",
-  warranty: "12-Year Warranty",
   galleryImages: [
     { src: "/drive-media/photos/2nd-shoot/DSC07369.JPG", caption: "Bespoke TV Unit & Modular Console" },
     { src: "/drive-media/photos/1st-shoot/DSC05225.JPG", caption: "Precision Fluted Joinery & Wardrobes" },

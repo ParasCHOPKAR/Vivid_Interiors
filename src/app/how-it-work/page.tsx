@@ -272,7 +272,7 @@ const stepsData: ProcessStepItem[] = [
     num: 24,
     phase: "Handover & Styling",
     phaseColor: "#e8651c",
-    office: "Fixture warranty packet collation",
+    office: "Fixture & hardware documentation collation",
     onSite: "SANITARY & TOILET ACCESSORIES",
     market: "Towel warmers, mirrors & vanity accessories",
     summary: "Mounting of backlit defogger mirrors, rain showers, diverters, health faucets, and robe hooks with zero scratches.",
@@ -292,10 +292,10 @@ const stepsData: ProcessStepItem[] = [
     num: 26,
     phase: "Handover & Styling",
     phaseColor: "#e8651c",
-    office: "Final BOQ reconciliation, warranty & keys handover",
+    office: "Final BOQ reconciliation & keys handover",
     onSite: "SITE COMPLETION",
     market: "Deep commercial cleaning & celebration",
-    summary: "Deep industrial steam cleaning, final snag-list clearance, 10-year warranty document handover, and housewarming key ceremony!",
+    summary: "Deep industrial steam cleaning, final snag-list clearance, complete handover docket, and housewarming key ceremony!",
   },
 ];
 
@@ -431,7 +431,7 @@ export default function HowItWorkPage() {
                 Dedicated site supervisors and master craftsmen manage laser site surveys, plumbing pressure tests, electrical wiring, gypsum framing, precision joinery, luxury painting, and deep industrial handover cleaning.
               </p>
               <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "0.6rem" }}>
-                {["Laser-guided framing & level checks", "In-house site engineers & quality audits", "10-Year Studio Structural Warranty"].map((item, idx) => (
+                {["Laser-guided framing & level checks", "In-house site engineers & quality audits"].map((item, idx) => (
                   <li key={idx} style={{ display: "flex", alignItems: "center", gap: "0.6rem", color: "var(--text-muted, #555)", fontSize: "0.85rem" }}>
                     <CheckCircle2 size={14} color="#e8651c" />
                     <span>{item}</span>

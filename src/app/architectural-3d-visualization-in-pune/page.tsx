@@ -43,7 +43,7 @@ const serviceData: ServiceDetailConfig = {
     {
       title: "Technical Drawings",
       description:
-        "Comprehensive MEP layouts, electrical conduit routing, plumbing elevations, false ceiling sections, and carpenter joinery details.",
+        "Comprehensive MEP layouts, electrical conduit routing, plumbing elevations, false ceiling sections, and carpenter carpentry finishing.",
     },
   ],
   deliverables: [
@@ -54,7 +54,6 @@ const serviceData: ServiceDetailConfig = {
     "Full digital blueprint twin before procurement starts",
   ],
   timeline: "10 – 20 Days",
-  warranty: "Accuracy Guarantee",
   galleryImages: [
     { src: "/drive-media/photos/1st-shoot/DSC05221.JPG", caption: "Spatial Flow & Daylight Simulation" },
     { src: "/drive-media/photos/2nd-shoot/DSC07384.JPG", caption: "3D to Reality Precision Handover" },

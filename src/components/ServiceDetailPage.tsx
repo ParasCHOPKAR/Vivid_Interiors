@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Phone, Calendar, ShieldCheck, Sparkles, Clock, MapPin } from "lucide-react";
+import { ArrowRight, CheckCircle2, Phone, Calendar, Sparkles, Clock, MapPin } from "lucide-react";
 import { PageHero, Reveal, MarqueeTicker } from "@/components/SharedUI";
 import { WhatsAppIcon } from "@/components/SocialIcons";
 
@@ -19,7 +19,6 @@ export interface ServiceDetailConfig {
   }[];
   deliverables: string[];
   timeline: string;
-  warranty: string;
   galleryImages: { src: string; caption: string }[];
 }
 
@@ -48,7 +47,7 @@ export default function ServiceDetailPage({ service }: { service: ServiceDetailC
       />
 
       {/* 2. TICKER */}
-      <MarqueeTicker text={`${service.title} ✦ Pune & Maharashtra ✦ Turnkey Execution ✦ 10-Yr Warranty ✦ Since 2018 ✦`} />
+      <MarqueeTicker text={`${service.title} ✦ Pune & Maharashtra ✦ Turnkey Execution ✦ Since 2018 ✦`} />
 
       {/* 3. OVERVIEW SECTION */}
       <section className="responsive-section" style={{ background: "var(--bg-page, #faf9f6)" }}>
@@ -99,14 +98,6 @@ export default function ServiceDetailPage({ service }: { service: ServiceDetailC
                     <span style={{ fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "1px", fontWeight: 600 }}>Typical Timeline</span>
                   </div>
                   <span style={{ fontSize: "1.1rem", fontWeight: 600, color: "var(--text-primary, #111)" }}>{service.timeline}</span>
-                </div>
-
-                <div style={{ padding: "1.2rem", background: "var(--bg-card, #fff)", border: "1px solid var(--border-subtle, rgba(0,0,0,0.08))", borderRadius: "8px" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#e8651c", marginBottom: "0.4rem" }}>
-                    <ShieldCheck size={16} />
-                    <span style={{ fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "1px", fontWeight: 600 }}>Studio Warranty</span>
-                  </div>
-                  <span style={{ fontSize: "1.1rem", fontWeight: 600, color: "var(--text-primary, #111)" }}>{service.warranty}</span>
                 </div>
               </div>
 

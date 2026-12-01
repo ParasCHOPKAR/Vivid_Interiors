@@ -50,7 +50,7 @@ const WHY_CHOOSE_US = [
   },
   {
     num: "06",
-    title: "Post-Handover Support & 10-Yr Warranty",
+    title: "Dedicated Post-Handover Support",
     desc: "Experience the difference with dedicated customer care, proactive maintenance schedules, and unwavering responsiveness.",
   },
 ];
