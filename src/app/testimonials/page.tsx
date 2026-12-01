@@ -1,11 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Star, Quote, CheckCircle, ArrowRight, ArrowUpRight, Award, Newspaper } from "lucide-react";
-import { PageHero, Reveal, ParallaxImg, AnimatedNumber, MarqueeTicker, ForgeButton, LetterRoll } from "@/components/SharedUI";
+import { motion } from "framer-motion";
+import { Star, CheckCircle, ArrowRight } from "lucide-react";
+import { PageHero, Reveal, ParallaxImg, MarqueeTicker, ForgeButton, LetterRoll } from "@/components/SharedUI";
 
 interface Review {
   id: string;
@@ -141,14 +139,7 @@ const reviews: Review[] = [
   },
 ];
 
-const categories = ["All", "Villa", "Penthouse", "Apartment", "Commercial"];
-
 export default function TestimonialsPage() {
-  const [filter, setFilter] = useState("All");
-
-  const filteredReviews =
-    filter === "All" ? reviews : reviews.filter((r) => r.category === filter);
-
   return (
     <main style={{ overflowX: "hidden" }}>
       {/* ═══════════════ PAGE HERO ═══════════════ */}
@@ -197,125 +188,68 @@ export default function TestimonialsPage() {
 
       {/* ═══════════════ TESTIMONIALS LIST ═══════════════ */}
       <section className="responsive-section" style={{ background: "#fff" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "4rem", flexWrap: "wrap", gap: "1.5rem" }}>
-          <div>
-            <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "0.5rem" }}>
-              [ Verified Client Reviews ]
-            </span>
-            <h2 className="serif" style={{ fontSize: "clamp(2.2rem, 3.5vw, 3.4rem)", fontWeight: 400 }}>
-              What Our Clients Say
-            </h2>
-          </div>
-
-          <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap" }}>
-            {categories.map((c) => (
-              <button
-                key={c}
-                className={`filter-pill ${filter === c ? "active" : ""}`}
-                onClick={() => setFilter(c)}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
+        <div style={{ marginBottom: "4rem" }}>
+          <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "0.5rem" }}>
+            [ Verified Client Reviews ]
+          </span>
+          <h2 className="serif" style={{ fontSize: "clamp(2.2rem, 3.5vw, 3.4rem)", fontWeight: 400 }}>
+            What Our Clients Say
+          </h2>
         </div>
 
-        <motion.div
-          layout
-          className="responsive-cards-grid"
-        >
-          <AnimatePresence>
-            {filteredReviews.map((r, idx) => (
-              <motion.div
-                layout
-                key={r.id}
-                className="forge-card"
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
-                style={{
-                  background: "#faf9f6",
-                  borderColor: "rgba(0,0,0,0.06)",
-                  padding: "3rem 2.5rem",
-                  borderRadius: "4px",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                }}
-              >
-                <div>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" }}>
-                    <div style={{ display: "flex", gap: "3px" }}>
-                      {[...Array(r.rating)].map((_, si) => (
-                        <Star key={si} size={15} fill="#e8651c" color="#e8651c" />
-                      ))}
-                    </div>
-                    <div style={{ display: "flex", alignItems: "center", gap: "0.4rem", color: "#2e7d32", fontSize: "0.72rem", letterSpacing: "1px", textTransform: "uppercase" }}>
-                      <CheckCircle size={14} />
-                      <span>Verified Client</span>
-                    </div>
-                  </div>
-
-                  <h3 className="serif" style={{ fontSize: "1.45rem", lineHeight: 1.35, marginBottom: "1.2rem", fontWeight: 400, color: "#111" }}>
-                    "{r.headline}"
-                  </h3>
-
-                  <p style={{ color: "#666", lineHeight: 1.85, fontSize: "0.95rem", marginBottom: "2rem" }}>
-                    {r.body}
-                  </p>
-                </div>
-
-                <div style={{ borderTop: "1px solid rgba(0,0,0,0.08)", paddingTop: "1.5rem", display: "flex", alignItems: "center", gap: "1.2rem" }}>
-                  <div style={{ position: "relative", width: "54px", height: "54px", borderRadius: "50%", overflow: "hidden", flexShrink: 0 }}>
-                    <Image src={r.img} alt={r.name} fill style={{ objectFit: "cover" }} />
-                  </div>
-                  <div>
-                    <h4 style={{ fontSize: "0.95rem", fontWeight: 600, color: "#111" }}>{r.name}</h4>
-                    <p style={{ color: "#888", fontSize: "0.8rem", marginBottom: "0.2rem" }}>{r.role}</p>
-                    <span style={{ fontSize: "0.72rem", letterSpacing: "1px", color: "#e8651c", textTransform: "uppercase" }}>
-                      {r.project} · {r.location}
-                    </span>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-      </section>
-
-      {/* ═══════════════ PRESS & RECOGNITION ═══════════════ */}
-      <section style={{ padding: "7rem 8%", background: "#0d0d0d", color: "#fff", textAlign: "center" }}>
-        <Reveal>
-          <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "1.5rem" }}>
-            [ Editorial Features & Accolades ]
-          </span>
-          <h2 className="serif" style={{ fontSize: "clamp(2.2rem, 3.8vw, 3.6rem)", fontWeight: 400, marginBottom: "4rem" }}>
-            Featured In Premier Architectural Publications
-          </h2>
-        </Reveal>
-
-        <div className="responsive-logo-grid">
-          {[
-            { name: "Architectural Digest", note: "Top 50 Indian Interior Practices 2025" },
-            { name: "Elle Decor India", note: "Best Residential Duplex Architecture" },
-            { name: "GoodHomes Award", note: "Excellence in Turnkey Execution" },
-            { name: "Design Today Magazine", note: "Cover Feature: The Villa Aurelia" },
-          ].map((press, idx) => (
+        <div className="responsive-cards-grid">
+          {reviews.map((r, idx) => (
             <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 20 }}
+              key={r.id}
+              className="forge-card"
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: idx * 0.1 }}
-              style={{ padding: "2.5rem 1.5rem", border: "1px solid rgba(255,255,255,0.08)", background: "#141414", borderRadius: "4px" }}
+              transition={{ duration: 0.5, delay: idx * 0.08 }}
+              style={{
+                background: "#faf9f6",
+                borderColor: "rgba(0,0,0,0.06)",
+                padding: "3rem 2.5rem",
+                borderRadius: "4px",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
             >
-              <h3 className="serif" style={{ fontSize: "1.5rem", color: "#fff", fontStyle: "italic", marginBottom: "0.8rem" }}>
-                {press.name}
-              </h3>
-              <p style={{ color: "#e8651c", fontSize: "0.8rem", letterSpacing: "1px", textTransform: "uppercase" }}>
-                {press.note}
-              </p>
+              <div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.5rem" }}>
+                  <div style={{ display: "flex", gap: "3px" }}>
+                    {[...Array(r.rating)].map((_, si) => (
+                      <Star key={si} size={15} fill="#e8651c" color="#e8651c" />
+                    ))}
+                  </div>
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.4rem", color: "#2e7d32", fontSize: "0.72rem", letterSpacing: "1px", textTransform: "uppercase" }}>
+                    <CheckCircle size={14} />
+                    <span>Verified Client</span>
+                  </div>
+                </div>
+
+                <h3 className="serif" style={{ fontSize: "1.45rem", lineHeight: 1.35, marginBottom: "1.2rem", fontWeight: 400, color: "#111" }}>
+                  "{r.headline}"
+                </h3>
+
+                <p style={{ color: "#666", lineHeight: 1.85, fontSize: "0.95rem", marginBottom: "2rem" }}>
+                  {r.body}
+                </p>
+              </div>
+
+              <div style={{ borderTop: "1px solid rgba(0,0,0,0.08)", paddingTop: "1.5rem", display: "flex", alignItems: "center", gap: "1.2rem" }}>
+                <div style={{ position: "relative", width: "54px", height: "54px", borderRadius: "50%", overflow: "hidden", flexShrink: 0 }}>
+                  <Image src={r.img} alt={r.name} fill style={{ objectFit: "cover" }} />
+                </div>
+                <div>
+                  <h4 style={{ fontSize: "0.95rem", fontWeight: 600, color: "#111" }}>{r.name}</h4>
+                  <p style={{ color: "#888", fontSize: "0.8rem", marginBottom: "0.2rem" }}>{r.role}</p>
+                  <span style={{ fontSize: "0.72rem", letterSpacing: "1px", color: "#e8651c", textTransform: "uppercase" }}>
+                    {r.project} · {r.location}
+                  </span>
+                </div>
+              </div>
             </motion.div>
           ))}
         </div>
