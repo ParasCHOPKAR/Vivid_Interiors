@@ -528,19 +528,19 @@ export default function ProjectsPage() {
 
           <div>
             <span style={{ fontSize: "clamp(2.5rem, 4vw, 3.8rem)", fontWeight: 300, color: "#e8651c", display: "block" }}>
-              <AnimatedNumber target={43} suffix="+" />
+              <AnimatedNumber target={480} suffix="k+" />
             </span>
             <span style={{ fontSize: "0.78rem", letterSpacing: "2px", textTransform: "uppercase", color: "var(--text-muted)" }}>
-              Recorded Site Walkthrough Reels
+              Square Feet Delivered
             </span>
           </div>
 
           <div>
             <span style={{ fontSize: "clamp(2.5rem, 4vw, 3.8rem)", fontWeight: 300, color: "#e8651c", display: "block" }}>
-              <AnimatedNumber target={100} suffix="%" />
+              <AnimatedNumber target={98} suffix="%" />
             </span>
             <span style={{ fontSize: "0.78rem", letterSpacing: "2px", textTransform: "uppercase", color: "var(--text-muted)" }}>
-              Turnkey In-House Execution
+              On-Time Handover Precision
             </span>
           </div>
 
