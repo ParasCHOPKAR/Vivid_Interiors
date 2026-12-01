@@ -4,8 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, ArrowRight, BookOpen, Clock, X, Check, Mail, Sparkles, Search } from "lucide-react";
+import { ArrowUpRight, ArrowRight, BookOpen, Clock, X, Check, Phone, Sparkles, Search } from "lucide-react";
 import { PageHero, Reveal, MarqueeTicker, ForgeButton, LetterRoll } from "@/components/SharedUI";
+import { WhatsAppIcon } from "@/components/SocialIcons";
 
 interface Article {
   id: string;
@@ -164,8 +165,6 @@ export default function BlogsPage() {
   const [filter, setFilter] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
-  const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
 
   const filteredArticles = articles.filter((a) => {
     const matchesCategory = filter === "All" || a.category === filter;
@@ -175,14 +174,6 @@ export default function BlogsPage() {
       a.category.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (newsletterEmail) {
-      setSubscribed(true);
-      setNewsletterEmail("");
-    }
-  };
 
   return (
     <main style={{ overflowX: "hidden" }}>
@@ -340,45 +331,78 @@ export default function BlogsPage() {
         )}
       </section>
 
-      {/* ═══════════════ NEWSLETTER SIGNUP ═══════════════ */}
+      {/* ═══════════════ GET IN TOUCH & WHATSAPP ═══════════════ */}
       <section style={{ padding: "7rem 8%", background: "#111", color: "#fff" }}>
-        <div style={{ maxWidth: "680px", margin: "0 auto", textAlign: "center" }}>
+        <div style={{ maxWidth: "740px", margin: "0 auto", textAlign: "center" }}>
           <Reveal>
-            <div style={{ width: "48px", height: "48px", borderRadius: "50%", background: "rgba(232,101,28,0.15)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 1.5rem", color: "#e8651c" }}>
-              <Mail size={22} />
+            <div style={{ width: "52px", height: "52px", borderRadius: "50%", background: "rgba(37,211,102,0.12)", border: "1px solid rgba(37,211,102,0.3)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 1.5rem" }}>
+              <WhatsAppIcon size={24} color="#25D366" />
             </div>
-            <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "1rem" }}>
-              [ Atelier Gazette ]
+            <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "1rem", fontWeight: 600 }}>
+              [ Get In Touch ]
             </span>
             <h2 className="serif" style={{ fontSize: "clamp(2.2rem, 3.8vw, 3.4rem)", fontWeight: 400, marginBottom: "1.2rem" }}>
-              Receive Our Monthly Design & Architecture Digest
+              Discuss Your Project With Our Pune Studio
             </h2>
             <p style={{ color: "#aaa", fontSize: "0.98rem", lineHeight: 1.8, marginBottom: "2.5rem" }}>
-              A curated dispatch of interior architectural layouts, emerging stone trends, Pune real estate interior insights, and private studio previews. No spam, ever.
+              Have a residence, villa, or commercial space in mind? Reach out to our architectural team directly via WhatsApp or schedule a private consultation during office hours (10:00 AM – 7:00 PM).
             </p>
 
-            {subscribed ? (
-              <div style={{ background: "rgba(232,101,28,0.15)", border: "1px solid #e8651c", padding: "1.5rem", borderRadius: "4px", color: "#fff" }}>
-                <Check size={20} color="#e8651c" style={{ display: "inline-block", marginRight: "0.5rem" }} />
-                <span>Thank you! You are now subscribed to the Vivid Atelier Gazette.</span>
+            <div style={{ display: "flex", gap: "1.1rem", justifyContent: "center", flexWrap: "wrap", alignItems: "center", marginBottom: "2.4rem" }}>
+              <Link
+                href="/contact"
+                className="forge-shimmer-btn"
+                style={{ padding: "1.05rem 2.2rem", display: "inline-flex", alignItems: "center", gap: "0.55rem", textDecoration: "none" }}
+              >
+                <LetterRoll text="GET IN TOUCH" />
+                <ArrowRight size={15} />
+              </Link>
+
+              <a
+                href="https://wa.me/919970180947?text=Hello%20Vivid%20Interiors%2C%20I%20would%20like%20to%20discuss%20an%20interior%20design%20project."
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.6rem",
+                  padding: "1.05rem 2.2rem",
+                  background: "#25D366",
+                  color: "#0b1a10",
+                  fontWeight: 600,
+                  fontSize: "0.78rem",
+                  letterSpacing: "1.5px",
+                  textTransform: "uppercase",
+                  borderRadius: "4px",
+                  textDecoration: "none",
+                  transition: "transform 0.25s ease, box-shadow 0.25s ease",
+                }}
+              >
+                <WhatsAppIcon size={17} color="#0b1a10" />
+                <LetterRoll text="CHAT ON WHATSAPP" />
+              </a>
+            </div>
+
+            <div style={{ display: "flex", justifyContent: "center", gap: "2rem", flexWrap: "wrap", paddingTop: "1.6rem", borderTop: "1px solid rgba(255,255,255,0.08)", fontSize: "0.9rem" }}>
+              <div style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem" }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                  <Phone size={14} color="#e8651c" />
+                  <WhatsAppIcon size={14} color="#25D366" />
+                </span>
+                <a href="tel:+919970180947" style={{ color: "#fff", textDecoration: "none", fontWeight: 500 }}>
+                  +91 99701 80947
+                </a>
+                <span style={{ fontSize: "0.72rem", color: "#25D366" }}>(Call &amp; WhatsApp)</span>
               </div>
-            ) : (
-              <form onSubmit={handleSubscribe} style={{ display: "flex", gap: "0.8rem", maxWidth: "520px", margin: "0 auto", flexWrap: "wrap" }}>
-                <input
-                  type="email"
-                  required
-                  placeholder="Enter your email address..."
-                  className="luxury-input"
-                  style={{ flex: 1, minWidth: "240px" }}
-                  value={newsletterEmail}
-                  onChange={(e) => setNewsletterEmail(e.target.value)}
-                />
-                <button type="submit" className="forge-shimmer-btn" style={{ padding: "1rem 2.2rem" }}>
-                  <LetterRoll text="JOIN GAZETTE" />
-                  <span style={{ fontSize: "0.9rem", marginLeft: "4px" }}>→</span>
-                </button>
-              </form>
-            )}
+
+              <div style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem" }}>
+                <Phone size={14} color="#e8651c" />
+                <a href="tel:+918999923438" style={{ color: "#fff", textDecoration: "none", fontWeight: 500 }}>
+                  +91 89999 23438
+                </a>
+                <span style={{ fontSize: "0.72rem", color: "#aaa" }}>(Call Only)</span>
+              </div>
+            </div>
           </Reveal>
         </div>
       </section>
