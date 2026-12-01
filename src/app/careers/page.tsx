@@ -517,7 +517,7 @@ export default function CareersPage() {
 
             {/* Department Filter Pills */}
             <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap" }}>
-              {["All", "Interior Design", "Architecture & Execution", "3D & Visualization", "Project Management"].map((dept) => (
+              {["All"].map((dept) => (
                 <button
                   key={dept}
                   type="button"

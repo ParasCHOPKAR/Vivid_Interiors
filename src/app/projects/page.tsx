@@ -149,7 +149,7 @@ const allProjects: Project[] = [
   },
 ];
 
-const categories = ["All", "Residential", "Bungalow", "Commercial", "Villa"];
+const categories = ["All"];
 
 // Curated Instagram Project Reels
 interface ProjectReel {
@@ -659,11 +659,6 @@ export default function ProjectsPage() {
           <div style={{ display: "flex", justifyContent: "center", gap: "0.6rem", flexWrap: "wrap", marginBottom: "3.5rem" }}>
             {[
               { id: "all", label: `All Reels (${projectReels.length})` },
-              { id: "living", label: "Living & Halls" },
-              { id: "bedroom", label: "Master Bedrooms" },
-              { id: "kitchen", label: "Modular Kitchens" },
-              { id: "kids", label: "Kids & Family" },
-              { id: "site", label: "On-Site Execution" },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -800,10 +795,6 @@ export default function ProjectsPage() {
           <div style={{ display: "flex", justifyContent: "center", gap: "0.8rem", flexWrap: "wrap", marginBottom: "3.5rem" }}>
             {[
               { id: "all", label: "All Media", icon: Layers },
-              { id: "shoot1", label: "Shoot 1: Architectural Living", icon: Camera },
-              { id: "shoot2", label: "Shoot 2: Contemporary Modern", icon: Camera },
-              { id: "videos", label: "Walkthrough Videos", icon: Film },
-              { id: "site", label: "On-Site Execution", icon: Layers },
             ].map((tab) => {
               const Icon = tab.icon;
               return (

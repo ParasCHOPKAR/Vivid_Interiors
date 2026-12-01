@@ -151,15 +151,7 @@ const articles: Article[] = [
   },
 ];
 
-const categories = [
-  "All",
-  "Residential Interiors",
-  "Commercial Spaces",
-  "Modular Kitchens",
-  "Lighting & Mood",
-  "Materiality & Stone",
-  "Turnkey Solutions",
-];
+const categories = ["All"];
 
 export default function BlogsPage() {
   const [filter, setFilter] = useState("All");
