@@ -30,7 +30,7 @@ const liveServices = [
   {
     num: "01",
     title: "Residential Interior Design",
-    desc: "Bespoke apartment interiors (1BHK, 2BHK, 3BHK), luxury villas, bungalows, living rooms, and complete home renovations across Pune.",
+    desc: "Bespoke apartment interiors (1BHK, 2BHK, 3BHK), luxury villas, bungalows, terrace gardens & landscape design, living rooms, and complete home renovations across Pune.",
     href: "/residential-interior-design-in-pune",
   },
   {
@@ -62,12 +62,6 @@ const liveServices = [
     title: "Lighting & Ceiling Design",
     desc: "Minimalist false ceiling designs, POP & gypsum ceilings, architectural cove illumination, magnetic tracks, and acoustic solutions.",
     href: "/lighting-ceiling-design-in-pune",
-  },
-  {
-    num: "07",
-    title: "Landscape Design",
-    desc: "Residential landscape architecture, lush terrace gardens, outdoor patio space planning, and vertical biophilic living green walls.",
-    href: "/landscape-design-in-pune",
   },
 ];
 

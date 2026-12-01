@@ -30,6 +30,7 @@ const servicesList: ServiceItem[] = [
       "Villa & Bungalow Interiors",
       "Living Room & Dining Room Design",
       "Bedroom & Custom Wardrobe Design",
+      "Terrace Garden, Residential Landscape & Outdoor Spaces",
       "Complete Home Renovation & Structural Redesign",
     ],
     duration: "75 – 120 Days",
@@ -114,22 +115,6 @@ const servicesList: ServiceItem[] = [
     ],
     duration: "15 – 30 Days",
     href: "/lighting-ceiling-design-in-pune",
-  },
-  {
-    num: "07",
-    title: "Landscape Design",
-    tagline: "Biophilic outdoor sanctuaries: lush terrace gardens, vertical living walls, and exterior leisure areas.",
-    img: "/images/vivid_vertical_green_wall.webp",
-    desc: "Bring natural vitality into your residence. We design bespoke terrace gardens, balcony retreats, and vertical living walls with automated drip-irrigation and weather-resistant timber decking.",
-    deliverables: [
-      "Residential Landscape Architecture & Greenery",
-      "Terrace Garden Design & Shaded Pergolas",
-      "Outdoor Space Planning & Weatherproof Balcony Suites",
-      "Vertical Living Walls & Automated Drip Irrigation",
-      "Outdoor Garden Illumination & Composite Decking",
-    ],
-    duration: "20 – 35 Days",
-    href: "/landscape-design-in-pune",
   },
 ];
 

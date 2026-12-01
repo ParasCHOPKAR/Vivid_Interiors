@@ -225,6 +225,9 @@ export default function Header() {
                           <Link className="dd-item" href="/residential-interior-design-in-pune" onClick={() => setActiveDropdown(null)}>
                             Home Renovation
                           </Link>
+                          <Link className="dd-item" href="/landscape-design-in-pune" onClick={() => setActiveDropdown(null)}>
+                            Terrace Garden &amp; Landscape Design
+                          </Link>
                         </div>
 
                         <div className="mega-group">
@@ -303,7 +306,7 @@ export default function Header() {
                         </div>
                       </div>
 
-                      {/* Column 3: Services 5, 6 & 7 */}
+                      {/* Column 3: Services 5 & 6 */}
                       <div className="mega-col">
                         <div className="mega-group">
                           <Link
@@ -342,23 +345,6 @@ export default function Header() {
                           </Link>
                           <Link className="dd-item" href="/lighting-ceiling-design-in-pune" onClick={() => setActiveDropdown(null)}>
                             Acoustic Ceiling Solutions
-                          </Link>
-                        </div>
-
-                        <div className="mega-group">
-                          <Link
-                            href="/landscape-design-in-pune"
-                            className="mega-h"
-                            style={{ textDecoration: "none", display: "block" }}
-                            onClick={() => setActiveDropdown(null)}
-                          >
-                            7. Landscape Design
-                          </Link>
-                          <Link className="dd-item" href="/landscape-design-in-pune" onClick={() => setActiveDropdown(null)}>
-                            Residential Landscape & Greenery
-                          </Link>
-                          <Link className="dd-item" href="/landscape-design-in-pune" onClick={() => setActiveDropdown(null)}>
-                            Terrace Garden & Outdoor Spaces
                           </Link>
                         </div>
                       </div>
@@ -602,9 +588,6 @@ export default function Header() {
                   </Link>
                   <Link className="mnav-link sub" href="/lighting-ceiling-design-in-pune" onClick={() => setMobileOpen(false)}>
                     6. Lighting &amp; Ceiling Design
-                  </Link>
-                  <Link className="mnav-link sub" href="/landscape-design-in-pune" onClick={() => setMobileOpen(false)}>
-                    7. Landscape Design
                   </Link>
                   <Link
                     className="mnav-link sub"
