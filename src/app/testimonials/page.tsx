@@ -166,7 +166,7 @@ export default function TestimonialsPage() {
       />
 
       {/* ═══════════════ TICKER ═══════════════ */}
-      <MarqueeTicker text="4.9 ★ Rating on Google & Houzz ✦ 98% Referral Rate ✦ 450+ Homes Handed Over ✦ 100% On-Time Turnkey Delivery ✦" />
+      <MarqueeTicker text="4.9 ★ Rating on Google & Houzz ✦ 98% Referral Rate ✦ 253+ Clients Delivered ✦ 480k+ Sq. Ft. Delivered ✦ 100% On-Time Turnkey Delivery ✦" />
 
       {/* ═══════════════ METRICS ═══════════════ */}
       <section className="responsive-section" style={{ background: "#faf9f6" }}>
@@ -174,8 +174,8 @@ export default function TestimonialsPage() {
           {[
             { num: 4.9, suffix: " ★", label: "Average Client Rating" },
             { num: 98, suffix: "%", label: "Client Referral Rate" },
-            { num: 450, suffix: "+", label: "Homes & Suites Delivered" },
-            { num: 10, suffix: " Yrs", label: "Structural Studio Warranty" },
+            { num: 253, suffix: "+", label: "Clients Delivered" },
+            { num: 480, suffix: "k+", label: "Square Feet Delivered" },
           ].map((item, i) => (
             <motion.div
               key={i}
