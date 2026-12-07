@@ -55,39 +55,6 @@ const WHY_CHOOSE_US = [
   },
 ];
 
-const GALLERY_SHOWCASE = [
-  {
-    title: "Luxury Living Room & Spatial Architecture",
-    category: "Residential Architecture",
-    image: "/images/vivid_about_dsc07460.webp",
-  },
-  {
-    title: "Bespoke Master Suite & Fluted Wall Joinery",
-    category: "Master Bedroom",
-    image: "/images/vivid_about_dsc07453.webp",
-  },
-  {
-    title: "Architectural Ceiling & Ambient Luminaire",
-    category: "Dining & Social Suite",
-    image: "/images/vivid_about_dsc07433.webp",
-  },
-  {
-    title: "Factory-Crafted Millwork & Precision Joinery",
-    category: "Modular Craftsmanship",
-    image: "/images/vivid_about_dsc07443.webp",
-  },
-  {
-    title: "Biophilic Vertical Living Wall Architecture",
-    category: "Landscape & Interior Greenery",
-    image: "/images/vivid_vertical_green_wall.webp",
-  },
-  {
-    title: "Custom Wardrobes & Bronze Accent Finishes",
-    category: "Storage Architecture",
-    image: "/images/vivid_about_dsc07477.webp",
-  },
-];
-
 export default function AboutPage() {
   const handleOpenConsultation = () => {
     if (typeof window !== "undefined") {
@@ -107,7 +74,7 @@ export default function AboutPage() {
         stage2Line1={["Where", "Imagination"]}
         stage2Line2={["Meets", "Interiors"]}
         leftImage="/images/vivid_about_dsc07443.webp"
-        centerImage="/images/vivid_about_dsc07460.webp"
+        centerImage="/images/project_villa.jpg"
         rightImage="/images/vivid_about_dsc07477.webp"
         interiorImage="/images/vivid_about_dsc07453.webp"
         portalImage="/images/vivid_about_dsc07376.webp"
@@ -289,8 +256,8 @@ export default function AboutPage() {
                 }}
               >
                 <Image
-                  src="/images/vivid_about_dsc07460.webp"
-                  alt="Vivid Interiors Living Architecture in Pune"
+                  src="/images/about_studio.jpg"
+                  alt="Vivid Interiors Architectural Studio & Material Atelier in Pune"
                   fill
                   style={{ objectFit: "cover" }}
                   priority
@@ -509,119 +476,7 @@ export default function AboutPage() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────────
-          5. REAL PROJECT PHOTOGRAPHY SHOWCASE
-          High-res real photography from vividinteriorspune.com/about/
-          ───────────────────────────────────────────────────────────── */}
-      <section style={{ padding: "7.5rem 8%", background: "var(--bg-page, #faf9f6)" }}>
-        <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "2rem", marginBottom: "3.5rem" }}>
-            <div>
-              <span
-                style={{
-                  fontSize: "0.72rem",
-                  letterSpacing: "3px",
-                  textTransform: "uppercase",
-                  color: "#e8651c",
-                  display: "block",
-                  marginBottom: "0.8rem",
-                  fontWeight: 600,
-                }}
-              >
-                [ Realized Transformations ]
-              </span>
-              <h2
-                className="serif"
-                style={{
-                  fontSize: "clamp(2.2rem, 3.6vw, 3.2rem)",
-                  lineHeight: 1.15,
-                  fontWeight: 400,
-                  color: "var(--text-primary, #111)",
-                  margin: 0,
-                }}
-              >
-                Crafted Spaces, Authentic Standards
-              </h2>
-            </div>
-            <Link
-              href="/projects"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.5rem",
-                color: "#e8651c",
-                fontSize: "0.82rem",
-                letterSpacing: "1.5px",
-                textTransform: "uppercase",
-                textDecoration: "none",
-                fontWeight: 600,
-              }}
-            >
-              <span>EXPLORE ALL PROJECTS</span>
-              <span>→</span>
-            </Link>
-          </div>
-
-          <div className="responsive-cards-grid">
-            {GALLERY_SHOWCASE.map((item, idx) => (
-              <div
-                key={idx}
-                style={{
-                  borderRadius: "8px",
-                  overflow: "hidden",
-                  background: "var(--bg-card, #f4f2ee)",
-                  border: "1px solid var(--border-subtle, rgba(0,0,0,0.08))",
-                  boxShadow: "0 10px 30px rgba(0,0,0,0.04)",
-                  transition: "transform 0.3s ease, box-shadow 0.3s ease",
-                }}
-              >
-                <div style={{ position: "relative", height: "270px", width: "100%", overflow: "hidden" }}>
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    style={{ objectFit: "cover", transition: "transform 0.5s ease" }}
-                  />
-                  <div
-                    style={{
-                      position: "absolute",
-                      top: "1rem",
-                      left: "1rem",
-                      background: "rgba(0,0,0,0.7)",
-                      backdropFilter: "blur(4px)",
-                      color: "#fff",
-                      padding: "0.3rem 0.8rem",
-                      borderRadius: "3px",
-                      fontSize: "0.68rem",
-                      letterSpacing: "1px",
-                      textTransform: "uppercase",
-                    }}
-                  >
-                    {item.category}
-                  </div>
-                </div>
-                <div style={{ padding: "1.4rem 1.6rem" }}>
-                  <h4
-                    style={{
-                      fontSize: "1.02rem",
-                      fontWeight: 600,
-                      color: "var(--text-primary, #111)",
-                      marginBottom: "0.4rem",
-                    }}
-                  >
-                    {item.title}
-                  </h4>
-                  <span style={{ fontSize: "0.8rem", color: "var(--text-muted, #777)" }}>
-                    Executed by Vivid Interiors Pune
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────────
-          6. STUDIO LOCATION & CONTACT DETAILS (FROM VIVID SITE)
+          5. STUDIO LOCATION & CONTACT DETAILS (FROM VIVID SITE)
           ───────────────────────────────────────────────────────────── */}
       <section className="responsive-section" style={{ background: "var(--bg-card, #f4f2ee)", borderTop: "1px solid var(--border-subtle, rgba(0,0,0,0.06))" }}>
         <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
