@@ -19,12 +19,7 @@ import BeforeAfterSection from "@/components/BeforeAfterSection";
 import LiveSiteTestimonials from "@/components/LiveSiteTestimonials";
 import InstagramFeed from "@/components/InstagramFeed";
 import GoogleMapEmbed from "@/components/GoogleMapEmbed";
-
-const projects = [
-  { title: "The Karve Estate", location: "Karve Road / Erandwane, Pune", area: "450 m²", tag: "Luxury Residential", img: "/drive-media/photos/1st-shoot/DSC05217.JPG" },
-  { title: "The Model Colony Residence", location: "Model Colony, Pune", area: "380 m²", tag: "Contemporary Living", img: "/drive-media/photos/2nd-shoot/DSC07368.JPG" },
-  { title: "The Kothrud Penthouse", location: "Kothrud, Pune", area: "520 m²", tag: "Luxury Penthouse", img: "/drive-media/photos/1st-shoot/DSC05225.JPG" },
-];
+import { featuredHomeProjects } from "@/data/projects";
 
 const liveServices = [
   {
@@ -224,7 +219,7 @@ export default function Home() {
           </div>
           <Reveal direction="right">
             <div style={{ position: "relative", height: "620px", borderRadius: "8px", overflow: "hidden", boxShadow: "0 25px 50px -15px rgba(0,0,0,0.15)" }}>
-              <ParallaxImg src="/drive-media/photos/1st-shoot/DSC05221.JPG" alt="Vivid Interiors Design Philosophy" speed={0.12} />
+              <ParallaxImg src="/images/home/bedroom-design.jpg" alt="Luxury Bedroom Design by Vivid Interiors" speed={0.12} />
               <div
                 style={{
                   position: "absolute",
@@ -338,9 +333,9 @@ export default function Home() {
           </div>
         </Reveal>
         <div className="responsive-cards-grid">
-          {projects.map((p, i) => (
+          {featuredHomeProjects.map((p, i) => (
             <motion.div
-              key={i}
+              key={p.id}
               className="forge-card"
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -348,21 +343,49 @@ export default function Home() {
               transition={{ duration: 0.75, delay: i * 0.12, ease: [0.43, 0.195, 0.02, 1] as any }}
               style={{ borderRadius: "6px", padding: "1.2rem", background: "var(--bg-card, #fff)", borderColor: "var(--border-subtle, rgba(0,0,0,0.08))" }}
             >
-              <Link href="/projects" style={{ textDecoration: "none", color: "inherit", display: "block" }}>
-                <div style={{ position: "relative", height: i === 1 ? "460px" : "400px", overflow: "hidden", marginBottom: "1.5rem", borderRadius: "4px" }}>
+              <Link href={`/projects?project=${p.id}`} style={{ textDecoration: "none", color: "inherit", display: "block" }}>
+                <div style={{ position: "relative", height: i === 1 ? "460px" : "400px", overflow: "hidden", marginBottom: "1.4rem", borderRadius: "4px" }}>
                   <div className="forge-card-img" style={{ width: "100%", height: "100%", position: "relative" }}>
-                    <ParallaxImg src={p.img} alt={p.title} speed={0.08} />
+                    <ParallaxImg src={p.img} alt={`${p.title} — ${p.spaceFocus}`} speed={0.08} />
                   </div>
-                  <span style={{ position: "absolute", top: "1.2rem", left: "1.2rem", background: "#e8651c", color: "#fff", fontSize: "0.65rem", letterSpacing: "2px", textTransform: "uppercase", padding: "0.4rem 1rem", zIndex: 3, fontWeight: 600 }}>
+                  <span style={{ position: "absolute", top: "1.2rem", left: "1.2rem", background: "#e8651c", color: "#fff", fontSize: "0.65rem", letterSpacing: "2px", textTransform: "uppercase", padding: "0.4rem 0.95rem", zIndex: 3, fontWeight: 600 }}>
                     {p.tag}
                   </span>
+                  <span style={{ position: "absolute", top: "1.2rem", right: "1.2rem", background: "rgba(15,15,15,0.82)", backdropFilter: "blur(8px)", color: "#fff", fontSize: "0.65rem", letterSpacing: "2px", textTransform: "uppercase", padding: "0.4rem 0.8rem", zIndex: 3, fontWeight: 600, border: "1px solid rgba(255,255,255,0.18)" }}>
+                    Project {p.projectCode}
+                  </span>
                 </div>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", padding: "0 0.5rem 0.5rem" }}>
-                  <div>
-                    <h3 className="serif" style={{ fontSize: "1.5rem", fontWeight: 400, marginBottom: "0.3rem", color: "var(--text-primary, inherit)" }}>{p.title}</h3>
-                    <p style={{ fontSize: "0.82rem", color: "var(--text-muted, #888)", letterSpacing: "1px" }}>{p.location} · {p.area}</p>
+                <div style={{ padding: "0 0.5rem 0.5rem" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "0.75rem" }}>
+                    <div>
+                      <span style={{ fontSize: "0.68rem", letterSpacing: "1.8px", textTransform: "uppercase", color: "#e8651c", fontWeight: 600, display: "block", marginBottom: "0.3rem" }}>
+                        {p.spaceFocus} · {p.year}
+                      </span>
+                      <h3 className="serif" style={{ fontSize: "1.5rem", fontWeight: 400, marginBottom: "0.3rem", color: "var(--text-primary, inherit)" }}>{p.title}</h3>
+                      <p style={{ fontSize: "0.82rem", color: "var(--text-muted, #888)", letterSpacing: "0.6px", marginBottom: "0.6rem" }}>{p.location} · {p.compactArea}</p>
+                    </div>
+                    <ArrowUpRight size={20} style={{ color: "#e8651c", marginTop: "0.3rem", flexShrink: 0 }} />
                   </div>
-                  <ArrowUpRight size={20} style={{ color: "#e8651c", marginTop: "0.3rem" }} />
+                  <p style={{ fontSize: "0.84rem", color: "var(--text-secondary, #555)", lineHeight: 1.55, marginBottom: "0.8rem" }}>
+                    {p.tagline}
+                  </p>
+                  <div style={{ display: "flex", gap: "0.45rem", flexWrap: "wrap" }}>
+                    {p.materials.slice(0, 2).map((mat) => (
+                      <span
+                        key={mat}
+                        style={{
+                          fontSize: "0.68rem",
+                          padding: "0.24rem 0.65rem",
+                          borderRadius: "999px",
+                          background: "var(--bg-surface, rgba(0,0,0,0.03))",
+                          border: "1px solid var(--border-subtle, rgba(0,0,0,0.08))",
+                          color: "var(--text-secondary, #555)",
+                        }}
+                      >
+                        {mat}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </Link>
             </motion.div>
@@ -397,20 +420,23 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ═══════════════ FULL-WIDTH PARALLAX BANNER ═══════════════ */}
-      <section style={{ position: "relative", height: "70vh", overflow: "hidden" }}>
-        <ParallaxImg src="/images/service_kitchen.jpg" alt="Interior craftsmanship" speed={0.2} />
-        <div style={{ position: "absolute", inset: 0, background: "rgba(10,10,10,0.72)", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", textAlign: "center", padding: "2rem" }}>
+      {/* ═══════════════ FULL-WIDTH PARALLAX BANNER (EXPENSIVE VILLA) ═══════════════ */}
+      <section style={{ position: "relative", height: "72vh", overflow: "hidden" }}>
+        <ParallaxImg src="/images/home/expensive-villa-banner.jpg" alt="Expensive Villa Architecture by Vivid Interiors" speed={0.2} />
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(10,10,10,0.68), rgba(10,10,10,0.78))", display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", textAlign: "center", padding: "2rem" }}>
           <Reveal>
-            <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "1.2rem", fontWeight: 600 }}>
-              [ Architectural Commitment ]
+            <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "1rem", fontWeight: 600 }}>
+              [ Expensive Villa Architecture ]
             </span>
-            <p className="serif" style={{ fontSize: "clamp(2rem, 4vw, 3.8rem)", color: "#fff", fontStyle: "italic", maxWidth: "760px", lineHeight: 1.25, marginBottom: "2.2rem", fontWeight: 400 }}>
-              &ldquo;Good design feels inevitable — driven not only by beauty of form, but value in function.&rdquo;
+            <p className="serif" style={{ fontSize: "clamp(2rem, 4vw, 3.6rem)", color: "#fff", fontStyle: "italic", maxWidth: "820px", lineHeight: 1.22, marginBottom: "1.1rem", fontWeight: 400 }}>
+              &ldquo;Expensive Villa Living — Double-Height Volumes, Bookmatched Marble &amp; Bespoke Estate Craftsmanship.&rdquo;
+            </p>
+            <p style={{ fontSize: "0.95rem", color: "rgba(255,255,255,0.82)", maxWidth: "640px", margin: "0 auto 2.1rem", lineHeight: 1.65 }}>
+              Architectural turnkey execution for luxury villas, bungalows, and private estates across Koregaon Park, Model Colony, Baner, and Kothrud.
             </p>
             <ForgeButton href="/contact" variant="shimmer">
               <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
-                <LetterRoll text="START YOUR PROJECT IN PUNE" />
+                <LetterRoll text="COMMISSION YOUR VILLA IN PUNE" />
                 <ArrowRight size={15} />
               </span>
             </ForgeButton>

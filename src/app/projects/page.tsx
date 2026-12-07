@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowUpRight,
@@ -32,122 +32,7 @@ import {
   ForgeButton,
   LetterRoll,
 } from "@/components/SharedUI";
-
-interface Project {
-  id: string;
-  title: string;
-  location: string;
-  category: "Residential" | "Bungalow" | "Commercial" | "Villa";
-  area: string;
-  year: string;
-  img: string;
-  tagline: string;
-  desc: string;
-  materials: string[];
-  scope: string[];
-  walkthroughVideo?: string;
-  walkthroughPoster?: string;
-  instaUrl?: string;
-}
-
-const allProjects: Project[] = [
-  {
-    id: "karve-estate",
-    title: "The Karve Estate",
-    location: "Karve Road / Erandwane, Pune",
-    category: "Villa",
-    area: "450 m² (4,850 sq ft)",
-    year: "2025",
-    img: "/drive-media/photos/1st-shoot/DSC05217.JPG",
-    tagline: "Statement double-height living sanctuary with bookmatched marble & timber louvers.",
-    desc: "A bespoke private residence designed for an art collector family in Pune. The architecture maximizes natural daylight through floor-to-ceiling double-glazed apertures while maintaining complete acoustic serenity.",
-    materials: ["Italian Calacatta Viola", "Smoked Walnut Slats", "Patinated Brass", "Hand-cast Terrazzo"],
-    scope: ["Complete Architectural Remodel", "Turnkey Interior Fit-out", "Bespoke Millwork & Joinery", "Smart Home Automation"],
-    walkthroughVideo: "/instagram-media/videos/instagram_23_October__2026_De12uhtITuv.mp4",
-    walkthroughPoster: "/instagram-media/thumbnails/instagram_23_October__2026_De12uhtITuv.jpg",
-    instaUrl: "https://www.instagram.com/reel/De12uhtITuv/",
-  },
-  {
-    id: "model-colony-residence",
-    title: "The Model Colony Residence",
-    location: "Model Colony, Pune",
-    category: "Bungalow",
-    area: "520 m² (5,600 sq ft)",
-    year: "2025",
-    img: "/drive-media/photos/2nd-shoot/DSC07368.JPG",
-    tagline: "Sprawling private bungalow residence with courtyard living & bespoke timber craftsmanship.",
-    desc: "Nestled in Model Colony, this expansive bungalow balances indoor-outdoor living with noble materiality. Custom acoustic walnut paneling conceals home entertainment systems while double-height glass volumes accentuate natural daylight.",
-    materials: ["Smoked Oak Flooring", "Nero Marquina Marble", "Hand-brushed Bronze", "Italian Bouclé Upholstery"],
-    scope: ["Spatial Re-planning", "3D VR Pre-visualization", "Acoustic Engineering", "Custom Modular Wardrobes"],
-    walkthroughVideo: "/instagram-media/videos/instagram_30_June__2026_DaNnOomMvbD.mp4",
-    walkthroughPoster: "/instagram-media/thumbnails/instagram_30_June__2026_DaNnOomMvbD.jpg",
-    instaUrl: "https://www.instagram.com/reel/DaNnOomMvbD/",
-  },
-  {
-    id: "baner-executive-suite",
-    title: "The Baner Executive Suite",
-    location: "Baner / Balewadi High Street, Pune",
-    category: "Commercial",
-    area: "280 m² (3,000 sq ft)",
-    year: "2025",
-    img: "/drive-media/photos/1st-shoot/DSC05235.JPG",
-    tagline: "Ultra-luxury corporate headquarters with acoustic timber fluting & smoked glass.",
-    desc: "An executive office and private salon designed for a high-growth tech enterprise in Baner. The space reflects quiet authority through precision timber fluting, brass linear illumination, and acoustic sound-dampening wall systems.",
-    materials: ["Fluted Teak Paneling", "Acoustic Smoked Glass", "Saddle Leather", "Statuary Marble Accents"],
-    scope: ["Workplace Interior Architecture", "Executive Boardroom Fit-out", "Turnkey MEP & HVAC", "Architectural Lighting"],
-    walkthroughVideo: "/instagram-media/videos/instagram_10_June__2026_DZaSSP-skLz.mp4",
-    walkthroughPoster: "/instagram-media/thumbnails/instagram_10_June__2026_DZaSSP-skLz.jpg",
-    instaUrl: "https://www.instagram.com/reel/DZaSSP-skLz/",
-  },
-  {
-    id: "kothrud-modular-atelier",
-    title: "The Kothrud Modular Atelier",
-    location: "Kothrud, Pune",
-    category: "Residential",
-    area: "190 m² (2,050 sq ft)",
-    year: "2024",
-    img: "/drive-media/photos/2nd-shoot/DSC07372.JPG",
-    tagline: "German-engineered matte black kitchen with quartzite cantilever island.",
-    desc: "A statement open-concept culinary living suite in Kothrud. Features handleless soft-touch cabinetry, integrated appliances concealed behind pocket doors, and a dramatic waterfall quartzite island that doubles as a dining bar.",
-    materials: ["Matte Charcoal Fenix", "Belgian Dark Quartzite", "Solid Fluted Oak", "Integrated Brass Fixtures"],
-    scope: ["Kitchen Architecture", "Bespoke Island Engineering", "Concealed Appliance Joinery", "Ambient Cove Lighting"],
-    walkthroughVideo: "/instagram-media/videos/instagram_16_November__2025_DRHoJSUjPZU.mp4",
-    walkthroughPoster: "/instagram-media/thumbnails/instagram_16_November__2025_DRHoJSUjPZU.jpg",
-    instaUrl: "https://www.instagram.com/reel/DRHoJSUjPZU/",
-  },
-  {
-    id: "koregaon-park-villa",
-    title: "Koregaon Park Biophilic Villa",
-    location: "North Main Road, Koregaon Park, Pune",
-    category: "Villa",
-    area: "380 m² (4,100 sq ft)",
-    year: "2025",
-    img: "/drive-media/photos/1st-shoot/DSC05225.JPG",
-    tagline: "Tranquil biophilic sanctuary combining Scandinavian warmth with Zen minimalism.",
-    desc: "Designed around private courtyard greenery, this Koregaon Park residence uses light oak battens, linen sheer drapery, and low-profile seating to establish a restorative, meditative rhythm.",
-    materials: ["White Nordic Oak", "Woven Hemp & Jute", "Micro-cement Flooring", "Hand-thrown Clay Ceramics"],
-    scope: ["Biophilic Space Planning", "Courtyard Landscaping Integration", "Custom Low Furniture", "Daylight Optimization"],
-    walkthroughVideo: "/instagram-media/videos/instagram_1_June__2026_DZDEFUxyRPy.mp4",
-    walkthroughPoster: "/instagram-media/thumbnails/instagram_1_June__2026_DZDEFUxyRPy.jpg",
-    instaUrl: "https://www.instagram.com/reel/DZDEFUxyRPy/",
-  },
-  {
-    id: "kalyani-nagar-suite",
-    title: "The Kalyani Nagar Master Suite",
-    location: "Central Avenue, Kalyani Nagar, Pune",
-    category: "Residential",
-    area: "310 m² (3,350 sq ft)",
-    year: "2025",
-    img: "/drive-media/photos/2nd-shoot/DSC07380.JPG",
-    tagline: "Terracotta fluted headboard sanctuary with walk-in smoked glass dressing suite.",
-    desc: "An opulent master retreat overlooking private landscaped greenery. A full-height upholstered wall acts as both acoustic dampener and architectural anchor, accompanied by custom walk-in wardrobe modules with automated sensor lighting.",
-    materials: ["Rust Terracotta Velvet", "Smoked Glass Wardrobe Profiles", "Herringbone Walnut Flooring", "Antiqued Brass Sconces"],
-    scope: ["Master Suite Architecture", "Walk-in Dressing Room Build", "Custom Bed Architecture", "Motorized Blackout Controls"],
-    walkthroughVideo: "/instagram-media/videos/instagram_15_June__2026_DZnDzQ2StA8.mp4",
-    walkthroughPoster: "/instagram-media/thumbnails/instagram_15_June__2026_DZnDzQ2StA8.jpg",
-    instaUrl: "https://www.instagram.com/reel/DZnDzQ2StA8/",
-  },
-];
+import { allProjects, Project } from "@/data/projects";
 
 const categories = ["All"];
 
@@ -409,7 +294,7 @@ const liveMediaItems: MediaItem[] = [
   { id: "s1-1", type: "image", src: "/drive-media/photos/1st-shoot/DSC05217.JPG", title: "Living Room Architecture & Fluting", category: "shoot1" },
   { id: "s1-2", type: "image", src: "/drive-media/photos/1st-shoot/DSC05218.JPG", title: "Bespoke TV Unit & Lighting", category: "shoot1" },
   { id: "s1-3", type: "image", src: "/drive-media/photos/1st-shoot/DSC05221.JPG", title: "Dining Suite & Natural Daylight", category: "shoot1" },
-  { id: "s1-4", type: "image", src: "/drive-media/photos/1st-shoot/DSC05225.JPG", title: "Sculptural Joinery Details", category: "shoot1" },
+  { id: "s1-4", type: "image", src: "/drive-media/photos/1st-shoot/DSC05225.JPG", title: "Sculptural carpentry finishing", category: "shoot1" },
   { id: "s1-5", type: "image", src: "/drive-media/photos/1st-shoot/DSC05231.JPG", title: "False Ceiling & Ambient Coves", category: "shoot1" },
   { id: "s1-6", type: "image", src: "/drive-media/photos/1st-shoot/DSC05235.JPG", title: "Executive Dining & Fluting", category: "shoot1" },
   { id: "s1-7", type: "image", src: "/drive-media/photos/1st-shoot/DSC05244.JPG", title: "Bedroom Wardrobe Perspective", category: "shoot1" },
@@ -443,6 +328,16 @@ const liveMediaItems: MediaItem[] = [
 export default function ProjectsPage() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const projectId = new URLSearchParams(window.location.search).get("project");
+      if (projectId) {
+        const match = allProjects.find((item) => item.id === projectId);
+        if (match) setSelectedProject(match);
+      }
+    }
+  }, []);
 
   // Project Reels category filter and modal
   const [activeReelCategory, setActiveReelCategory] = useState<"all" | "living" | "bedroom" | "kitchen" | "kids" | "site">("all");
@@ -482,7 +377,7 @@ export default function ProjectsPage() {
         reelModalVideoRef.current.pause();
         setIsReelPlaying(false);
       } else {
-        reelModalVideoRef.current.play().catch(() => {});
+        reelModalVideoRef.current.play().catch(() => { });
         setIsReelPlaying(true);
       }
     }
@@ -603,7 +498,7 @@ export default function ProjectsPage() {
                   <span style={{ position: "absolute", top: "1.2rem", left: "1.2rem", background: "#e8651c", color: "#fff", fontSize: "0.65rem", letterSpacing: "2px", textTransform: "uppercase", padding: "0.4rem 1rem", zIndex: 3, fontWeight: 600, borderRadius: "2px" }}>
                     {p.category}
                   </span>
-                  
+
                   {p.walkthroughVideo && (
                     <span style={{ position: "absolute", top: "1.2rem", right: "1.2rem", background: "rgba(10,10,10,0.85)", backdropFilter: "blur(8px)", color: "#fff", fontSize: "0.62rem", letterSpacing: "1px", textTransform: "uppercase", padding: "0.35rem 0.75rem", zIndex: 3, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: "5px", border: "1px solid rgba(255,255,255,0.15)", borderRadius: "999px" }}>
                       <Play size={10} fill="#e8651c" color="#e8651c" /> REEL AVAILABLE
@@ -617,6 +512,9 @@ export default function ProjectsPage() {
 
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                   <div>
+                    <span style={{ fontSize: "0.68rem", letterSpacing: "1.8px", textTransform: "uppercase", color: "#e8651c", fontWeight: 600, display: "block", marginBottom: "0.3rem" }}>
+                      Project {p.projectCode} · {p.spaceFocus}
+                    </span>
                     <h3 className="serif" style={{ fontSize: "1.6rem", fontWeight: 400, marginBottom: "0.3rem" }}>
                       {p.title}
                     </h3>
@@ -697,7 +595,7 @@ export default function ProjectsPage() {
                     loop
                     playsInline
                     className="project-reel-video"
-                    onMouseEnter={(e) => (e.currentTarget as HTMLVideoElement).play().catch(() => {})}
+                    onMouseEnter={(e) => (e.currentTarget as HTMLVideoElement).play().catch(() => { })}
                     onMouseLeave={(e) => {
                       const v = e.currentTarget as HTMLVideoElement;
                       v.pause();
@@ -786,7 +684,7 @@ export default function ProjectsPage() {
                 Real Shoot Archives &amp; Walkthroughs
               </h2>
               <p style={{ color: "var(--text-secondary)", fontSize: "1rem", lineHeight: 1.8 }}>
-                Authentic high-resolution camera captures and on-site video walkthroughs from our latest luxury residential handovers across Pune.
+                Authentic high-resolution camera captures and on-site video walkthroughs from our latest luxury.
               </p>
             </div>
           </Reveal>
@@ -846,7 +744,7 @@ export default function ProjectsPage() {
                           muted
                           loop
                           playsInline
-                          onMouseEnter={(e) => (e.currentTarget as HTMLVideoElement).play().catch(() => {})}
+                          onMouseEnter={(e) => (e.currentTarget as HTMLVideoElement).play().catch(() => { })}
                           onMouseLeave={(e) => (e.currentTarget as HTMLVideoElement).pause()}
                           poster={m.poster}
                           style={{ width: "100%", height: "100%", objectFit: "cover" }}
