@@ -559,7 +559,7 @@ export default function CareersPage() {
                           fontSize: "0.68rem",
                           letterSpacing: "1px",
                           textTransform: "uppercase",
-                          color: "#666",
+                          color: "var(--text-secondary, #666)",
                           background: "var(--bg-card, #f0eee9)",
                           padding: "3px 10px",
                           borderRadius: "4px",
@@ -1100,7 +1100,7 @@ export default function CareersPage() {
                     <button
                       type="button"
                       onClick={() => setApplicationModalOpen(false)}
-                      className="btn-ghost"
+                      className="btn-ghost-theme"
                       style={{
                         padding: "0.85rem 1.6rem",
                         fontSize: "0.82rem",

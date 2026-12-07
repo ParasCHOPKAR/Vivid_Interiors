@@ -501,13 +501,13 @@ export default function ContactPage() {
       />
 
       {/* ═══════════════ FREQUENTLY ASKED QUESTIONS ═══════════════ */}
-      <section style={{ padding: "8rem 8%", background: "#faf9f6" }}>
+      <section style={{ padding: "8rem 8%", background: "var(--bg-page)" }}>
         <div style={{ maxWidth: "860px", margin: "0 auto" }}>
           <Reveal>
             <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "1rem", textAlign: "center" }}>
               [ Frequently Asked Questions ]
             </span>
-            <h2 className="serif" style={{ fontSize: "clamp(2.2rem, 3.5vw, 3.4rem)", textAlign: "center", marginBottom: "4rem", fontWeight: 400 }}>
+            <h2 className="serif" style={{ fontSize: "clamp(2.2rem, 3.5vw, 3.4rem)", textAlign: "center", marginBottom: "4rem", fontWeight: 400, color: "var(--text-primary)" }}>
               Before Your Consultation
             </h2>
           </Reveal>
@@ -520,7 +520,7 @@ export default function ContactPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                style={{ borderBottom: "1px solid rgba(0,0,0,0.1)" }}
+                style={{ borderBottom: "1px solid var(--border-subtle)" }}
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
@@ -534,9 +534,10 @@ export default function ContactPage() {
                     border: "none",
                     cursor: "pointer",
                     textAlign: "left",
+                    color: "var(--text-primary)",
                   }}
                 >
-                  <span className="serif" style={{ fontSize: "1.25rem", fontWeight: 400 }}>
+                  <span className="serif" style={{ fontSize: "1.25rem", fontWeight: 400, color: "var(--text-primary)" }}>
                     {faq.q}
                   </span>
                   <motion.div animate={{ rotate: openFaq === idx ? 180 : 0 }} transition={{ duration: 0.3 }}>
@@ -550,7 +551,7 @@ export default function ContactPage() {
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.35 }}
-                      style={{ overflow: "hidden", color: "#666", fontSize: "0.95rem", lineHeight: 1.8, paddingBottom: "1.5rem" }}
+                      style={{ overflow: "hidden", color: "var(--text-secondary)", fontSize: "0.95rem", lineHeight: 1.8, paddingBottom: "1.5rem" }}
                     >
                       {faq.a}
                     </motion.p>

@@ -160,7 +160,7 @@ export default function TestimonialsPage() {
       <MarqueeTicker text="4.9 ★ Rating on Google & Houzz ✦ 98% Referral Rate ✦ 253+ Clients Delivered ✦ 480k+ Sq. Ft. Delivered ✦ 100% On-Time Turnkey Delivery ✦" />
 
       {/* ═══════════════ METRICS ═══════════════ */}
-      <section className="responsive-section" style={{ background: "#faf9f6" }}>
+      <section className="responsive-section" style={{ background: "var(--bg-page)" }}>
         <div className="responsive-compact-grid" style={{ textAlign: "center" }}>
           {[
             { num: 4.9, suffix: " ★", label: "Average Client Rating" },
@@ -178,7 +178,7 @@ export default function TestimonialsPage() {
               <div className="serif" style={{ fontSize: "4.5rem", fontWeight: 400, lineHeight: 1, color: "#e8651c" }}>
                 {item.num}{item.suffix}
               </div>
-              <p style={{ fontSize: "0.78rem", textTransform: "uppercase", letterSpacing: "2px", color: "#777", marginTop: "1rem" }}>
+              <p style={{ fontSize: "0.78rem", textTransform: "uppercase", letterSpacing: "2px", color: "var(--text-muted)", marginTop: "1rem" }}>
                 {item.label}
               </p>
             </motion.div>
@@ -187,12 +187,12 @@ export default function TestimonialsPage() {
       </section>
 
       {/* ═══════════════ TESTIMONIALS LIST ═══════════════ */}
-      <section className="responsive-section" style={{ background: "#fff" }}>
+      <section className="responsive-section" style={{ background: "var(--bg-page-alt)" }}>
         <div style={{ marginBottom: "4rem" }}>
           <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "0.5rem" }}>
             [ Verified Client Reviews ]
           </span>
-          <h2 className="serif" style={{ fontSize: "clamp(2.2rem, 3.5vw, 3.4rem)", fontWeight: 400 }}>
+          <h2 className="serif" style={{ fontSize: "clamp(2.2rem, 3.5vw, 3.4rem)", fontWeight: 400, color: "var(--text-primary)" }}>
             What Our Clients Say
           </h2>
         </div>
@@ -207,8 +207,8 @@ export default function TestimonialsPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.08 }}
               style={{
-                background: "#faf9f6",
-                borderColor: "rgba(0,0,0,0.06)",
+                background: "var(--bg-card)",
+                borderColor: "var(--border-subtle)",
                 padding: "3rem 2.5rem",
                 borderRadius: "4px",
                 display: "flex",
@@ -223,28 +223,28 @@ export default function TestimonialsPage() {
                       <Star key={si} size={15} fill="#e8651c" color="#e8651c" />
                     ))}
                   </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "0.4rem", color: "#2e7d32", fontSize: "0.72rem", letterSpacing: "1px", textTransform: "uppercase" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.4rem", color: "#22c55e", fontSize: "0.72rem", letterSpacing: "1px", textTransform: "uppercase" }}>
                     <CheckCircle size={14} />
                     <span>Verified Client</span>
                   </div>
                 </div>
 
-                <h3 className="serif" style={{ fontSize: "1.45rem", lineHeight: 1.35, marginBottom: "1.2rem", fontWeight: 400, color: "#111" }}>
+                <h3 className="serif" style={{ fontSize: "1.45rem", lineHeight: 1.35, marginBottom: "1.2rem", fontWeight: 400, color: "var(--text-primary)" }}>
                   "{r.headline}"
                 </h3>
 
-                <p style={{ color: "#666", lineHeight: 1.85, fontSize: "0.95rem", marginBottom: "2rem" }}>
+                <p style={{ color: "var(--text-secondary)", lineHeight: 1.85, fontSize: "0.95rem", marginBottom: "2rem" }}>
                   {r.body}
                 </p>
               </div>
 
-              <div style={{ borderTop: "1px solid rgba(0,0,0,0.08)", paddingTop: "1.5rem", display: "flex", alignItems: "center", gap: "1.2rem" }}>
+              <div style={{ borderTop: "1px solid var(--border-subtle)", paddingTop: "1.5rem", display: "flex", alignItems: "center", gap: "1.2rem" }}>
                 <div style={{ position: "relative", width: "54px", height: "54px", borderRadius: "50%", overflow: "hidden", flexShrink: 0 }}>
                   <Image src={r.img} alt={r.name} fill style={{ objectFit: "cover" }} />
                 </div>
                 <div>
-                  <h4 style={{ fontSize: "0.95rem", fontWeight: 600, color: "#111" }}>{r.name}</h4>
-                  <p style={{ color: "#888", fontSize: "0.8rem", marginBottom: "0.2rem" }}>{r.role}</p>
+                  <h4 style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--text-primary)" }}>{r.name}</h4>
+                  <p style={{ color: "var(--text-muted)", fontSize: "0.8rem", marginBottom: "0.2rem" }}>{r.role}</p>
                   <span style={{ fontSize: "0.72rem", letterSpacing: "1px", color: "#e8651c", textTransform: "uppercase" }}>
                     {r.project} · {r.location}
                   </span>

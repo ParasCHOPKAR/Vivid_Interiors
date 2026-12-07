@@ -187,21 +187,21 @@ export default function BlogsPage() {
       <MarqueeTicker text="Architecture & Design Blogs ✦ Noble Materiality Guides ✦ Circadian Lighting ✦ Bespoke Joinery ✦ Turnkey Execution ✦" />
 
       {/* ═══════════════ BLOGS FEED ═══════════════ */}
-      <section id="blogs-feed" style={{ padding: "8rem 8%", background: "#faf9f6" }}>
+      <section id="blogs-feed" style={{ padding: "8rem 8%", background: "var(--bg-page)" }}>
         {/* Header and Filter Controls */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: "3rem", flexWrap: "wrap", gap: "2rem" }}>
           <div>
             <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "0.5rem" }}>
               [ Editorial & Case Notes ]
             </span>
-            <h2 className="serif" style={{ fontSize: "clamp(2.2rem, 3.5vw, 3.2rem)", fontWeight: 400, color: "#111" }}>
+            <h2 className="serif" style={{ fontSize: "clamp(2.2rem, 3.5vw, 3.2rem)", fontWeight: 400, color: "var(--text-primary)" }}>
               Articles & Guides ({filteredArticles.length})
             </h2>
           </div>
 
           {/* Search Bar */}
           <div style={{ position: "relative", minWidth: "260px", maxWidth: "340px", width: "100%" }}>
-            <Search size={16} style={{ position: "absolute", left: "1rem", top: "50%", transform: "translateY(-50%)", color: "#999" }} />
+            <Search size={16} style={{ position: "absolute", left: "1rem", top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)" }} />
             <input
               type="text"
               placeholder="Search blogs & topics..."
@@ -211,10 +211,10 @@ export default function BlogsPage() {
                 width: "100%",
                 padding: "0.75rem 1rem 0.75rem 2.6rem",
                 borderRadius: "30px",
-                border: "1px solid rgba(0,0,0,0.12)",
-                background: "#fff",
+                border: "1px solid var(--border-medium)",
+                background: "var(--bg-card)",
                 fontSize: "0.88rem",
-                color: "#111",
+                color: "var(--text-primary)",
                 outline: "none",
                 boxShadow: "0 2px 10px rgba(0,0,0,0.03)",
               }}
@@ -222,7 +222,7 @@ export default function BlogsPage() {
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
-                style={{ position: "absolute", right: "1rem", top: "50%", transform: "translateY(-50%)", background: "none", border: "none", color: "#888", cursor: "pointer" }}
+                style={{ position: "absolute", right: "1rem", top: "50%", transform: "translateY(-50%)", background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer" }}
               >
                 ✕
               </button>
@@ -245,8 +245,8 @@ export default function BlogsPage() {
 
         {/* Articles Grid */}
         {filteredArticles.length === 0 ? (
-          <div style={{ textAlign: "center", padding: "5rem 2rem", background: "#fff", borderRadius: "8px", border: "1px dashed #ddd" }}>
-            <p style={{ color: "#777", fontSize: "1.1rem", marginBottom: "1rem" }}>No blog articles found matching "{searchQuery}".</p>
+          <div style={{ textAlign: "center", padding: "5rem 2rem", background: "var(--bg-card)", borderRadius: "8px", border: "1px dashed var(--border-medium)" }}>
+            <p style={{ color: "var(--text-secondary)", fontSize: "1.1rem", marginBottom: "1rem" }}>No blog articles found matching "{searchQuery}".</p>
             <button
               onClick={() => { setFilter("All"); setSearchQuery(""); }}
               className="forge-shimmer-btn"
@@ -269,8 +269,8 @@ export default function BlogsPage() {
                   transition={{ duration: 0.5, delay: idx * 0.08 }}
                   onClick={() => setSelectedArticle(article)}
                   style={{
-                    background: "#fff",
-                    borderColor: "rgba(0,0,0,0.06)",
+                    background: "var(--bg-card)",
+                    borderColor: "var(--border-subtle)",
                     borderRadius: "4px",
                     overflow: "hidden",
                     cursor: "pointer",
@@ -288,7 +288,7 @@ export default function BlogsPage() {
                     </div>
 
                     <div style={{ padding: "2rem 2rem 1.5rem" }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: "1rem", color: "#888", fontSize: "0.78rem", marginBottom: "0.8rem" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "1rem", color: "var(--text-muted)", fontSize: "0.78rem", marginBottom: "0.8rem" }}>
                         <span>{article.date}</span>
                         <span>·</span>
                         <div style={{ display: "flex", alignItems: "center", gap: "0.3rem" }}>
@@ -297,20 +297,20 @@ export default function BlogsPage() {
                         </div>
                       </div>
 
-                      <h3 className="serif" style={{ fontSize: "1.45rem", lineHeight: 1.35, marginBottom: "1rem", fontWeight: 400, color: "#111" }}>
+                      <h3 className="serif" style={{ fontSize: "1.45rem", lineHeight: 1.35, marginBottom: "1rem", fontWeight: 400, color: "var(--text-primary)" }}>
                         {article.title}
                       </h3>
 
-                      <p style={{ color: "#666", fontSize: "0.92rem", lineHeight: 1.7, marginBottom: "1.5rem" }}>
+                      <p style={{ color: "var(--text-secondary)", fontSize: "0.92rem", lineHeight: 1.7, marginBottom: "1.5rem" }}>
                         {article.excerpt}
                       </p>
                     </div>
                   </div>
 
-                  <div style={{ padding: "0 2rem 2rem", borderTop: "1px solid rgba(0,0,0,0.06)", paddingTop: "1.2rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div style={{ padding: "0 2rem 2rem", borderTop: "1px solid var(--border-subtle)", paddingTop: "1.2rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <div>
-                      <span style={{ fontSize: "0.85rem", fontWeight: 600, color: "#222", display: "block" }}>{article.author}</span>
-                      <span style={{ fontSize: "0.75rem", color: "#888" }}>{article.authorRole}</span>
+                      <span style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--text-primary)", display: "block" }}>{article.author}</span>
+                      <span style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>{article.authorRole}</span>
                     </div>
                     <span style={{ color: "#e8651c", fontSize: "0.8rem", letterSpacing: "1px", textTransform: "uppercase", fontWeight: 600, display: "flex", alignItems: "center", gap: "0.3rem" }}>
                       READ &nbsp;→

@@ -834,7 +834,7 @@ export default function HowItWorkPage() {
 
                   {/* Market Track */}
                   <div>
-                    <p style={{ margin: 0, fontSize: "0.85rem", fontWeight: item.market ? 600 : 400, color: item.market ? "#15803d" : "var(--text-muted, #999)", lineHeight: 1.5 }}>
+                    <p style={{ margin: 0, fontSize: "0.85rem", fontWeight: item.market ? 600 : 400, color: item.market ? "#10b981" : "var(--text-muted, #999)", lineHeight: 1.5 }}>
                       {item.market || "—"}
                     </p>
                   </div>

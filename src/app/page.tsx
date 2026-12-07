@@ -216,7 +216,7 @@ export default function Home() {
                     <ArrowUpRight size={15} />
                   </span>
                 </ForgeButton>
-                <ForgeButton href="/contact" variant="ghost">
+                <ForgeButton href="/contact" variant="dark" style={{ background: "transparent", color: "var(--text-primary)", border: "1px solid var(--border-medium)" }}>
                   <LetterRoll text="GET QUOTATION" />
                 </ForgeButton>
               </div>
@@ -461,7 +461,7 @@ export default function Home() {
               <ArrowRight size={15} />
             </span>
           </ForgeButton>
-          <ForgeButton href="/contact" variant="ghost">
+          <ForgeButton href="/contact" variant="dark" style={{ background: "transparent", color: "var(--text-primary)", border: "1px solid var(--border-medium)" }}>
             <LetterRoll text="REGISTER YOUR PROJECT" />
           </ForgeButton>
         </div>

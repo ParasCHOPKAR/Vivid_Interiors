@@ -653,7 +653,7 @@ export default function AboutPage() {
                     <Phone size={14} color="#e8651c" />
                   </span>
                   <a href="tel:+918999923438" style={{ color: "inherit", textDecoration: "none", fontWeight: 600 }}>+91 89999 23438</a>
-                  <span style={{ fontSize: "0.68rem", color: "var(--text-muted, #777)", background: "rgba(0, 0, 0, 0.06)", padding: "1px 6px", borderRadius: "3px", fontWeight: 500 }}>Call Only</span>
+                  <span style={{ fontSize: "0.68rem", color: "var(--text-secondary, #666)", background: "var(--bg-surface-elevated, rgba(0, 0, 0, 0.06))", padding: "1px 6px", borderRadius: "3px", fontWeight: 500 }}>Call Only</span>
                 </div>
               </div>
             </div>

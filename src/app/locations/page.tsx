@@ -78,16 +78,16 @@ export default function LocationsPage() {
       <MarqueeTicker text="Pune Flagship Atelier ✦ Erandwane Nal Stop Chowk ✦ Office Hours: 10:00 AM – 7:00 PM ✦ Kothrud ✦ Koregaon Park ✦ Baner ✦ Kalyani Nagar ✦ Hinjawadi ✦" />
 
       {/* ═══════════════ FEATURED PUNE STUDIO SHOWCASE ═══════════════ */}
-      <section style={{ padding: "8rem 8%", background: "#faf9f6" }}>
+      <section style={{ padding: "8rem 8%", background: "var(--bg-page)" }}>
         <Reveal>
           <div style={{ textAlign: "center", maxWidth: "720px", margin: "0 auto 4.5rem" }}>
             <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "1rem" }}>
               [ Touch, Feel & Experience ]
             </span>
-            <h2 className="serif" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: "#111", fontWeight: 400, marginBottom: "1.2rem" }}>
+            <h2 className="serif" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: "var(--text-primary)", fontWeight: 400, marginBottom: "1.2rem" }}>
               Our Pune Design Atelier
             </h2>
-            <p style={{ color: "#666", fontSize: "1.02rem", lineHeight: 1.8 }}>
+            <p style={{ color: "var(--text-secondary)", fontSize: "1.02rem", lineHeight: 1.8 }}>
               Step inside our 3,600 sq ft experiential atelier at Erandwane. Sample imported Italian marble slabs, walk through full-scale modular kitchens with German Blum hardware, test circadian lighting simulations, and visualize your residence in immersive 3D VR.
             </p>
           </div>
@@ -100,10 +100,10 @@ export default function LocationsPage() {
           transition={{ duration: 0.6 }}
           className="responsive-two-col"
           style={{
-            background: "#fff",
-            border: "1px solid rgba(0,0,0,0.08)",
+            background: "var(--bg-card)",
+            border: "1px solid var(--border-subtle)",
             padding: "clamp(1.5rem, 4vw, 3.5rem)",
-            boxShadow: "0 25px 60px -20px rgba(0,0,0,0.08)",
+            boxShadow: "var(--card-shadow)",
             borderRadius: "4px",
             alignItems: "center",
             marginBottom: "6rem",
@@ -114,12 +114,12 @@ export default function LocationsPage() {
               <span style={{ background: "#e8651c", color: "#fff", fontSize: "0.65rem", letterSpacing: "2px", textTransform: "uppercase", padding: "0.35rem 0.9rem" }}>
                 Flagship 3,600 sq ft Experience Center
               </span>
-              <span style={{ fontSize: "0.75rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "#888" }}>
+              <span style={{ fontSize: "0.75rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--text-muted)" }}>
                 Erandwane, Karve Road
               </span>
             </div>
 
-            <h3 className="serif" style={{ fontSize: "2.6rem", fontWeight: 400, marginBottom: "0.5rem" }}>
+            <h3 className="serif" style={{ fontSize: "2.6rem", fontWeight: 400, marginBottom: "0.5rem", color: "var(--text-primary)" }}>
               Pune Studio &amp; Experience Center
             </h3>
             <p style={{ color: "#e8651c", fontSize: "0.85rem", letterSpacing: "1px", textTransform: "uppercase", marginBottom: "2rem" }}>
@@ -128,30 +128,30 @@ export default function LocationsPage() {
 
             <div style={{ display: "flex", flexDirection: "column", gap: "1.3rem", marginBottom: "2.5rem" }}>
               {/* Address */}
-              <div style={{ display: "flex", alignItems: "flex-start", gap: "1rem", color: "#444", fontSize: "0.95rem" }}>
+              <div style={{ display: "flex", alignItems: "flex-start", gap: "1rem", color: "var(--text-secondary)", fontSize: "0.95rem" }}>
                 <MapPin size={18} color="#e8651c" style={{ flexShrink: 0, marginTop: "4px" }} />
                 <span>
-                  <strong>B8, New Meenal Society</strong>, Nal stop chowk, Karve Road, Erandwane, Pune, Maharashtra 411004.
+                  <strong style={{ color: "var(--text-primary)" }}>B8, New Meenal Society</strong>, Nal stop chowk, Karve Road, Erandwane, Pune, Maharashtra 411004.
                 </span>
               </div>
 
               {/* Office Hours */}
-              <div style={{ display: "flex", alignItems: "center", gap: "1rem", color: "#444", fontSize: "0.95rem" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "1rem", color: "var(--text-secondary)", fontSize: "0.95rem" }}>
                 <Clock size={18} color="#e8651c" style={{ flexShrink: 0 }} />
                 <span>
-                  Office Hours: <strong style={{ color: "#111" }}>Monday – Saturday: 10:00 AM – 7:00 PM</strong> (Sunday by prior appointment)
+                  Office Hours: <strong style={{ color: "var(--text-primary)" }}>Monday – Saturday: 10:00 AM – 7:00 PM</strong> (Sunday by prior appointment)
                 </span>
               </div>
 
               {/* Direct Phones */}
-              <div style={{ display: "flex", alignItems: "flex-start", gap: "1rem", color: "#444", fontSize: "0.95rem" }}>
+              <div style={{ display: "flex", alignItems: "flex-start", gap: "1rem", color: "var(--text-secondary)", fontSize: "0.95rem" }}>
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.55rem", width: "100%" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", flexWrap: "wrap" }}>
                     <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
                       <Phone size={16} color="#e8651c" />
                       <WhatsAppIcon size={16} color="#25D366" />
                     </span>
-                    <a href="tel:+919970180947" style={{ color: "#111", fontWeight: 600, textDecoration: "none" }}>
+                    <a href="tel:+919970180947" style={{ color: "var(--text-primary)", fontWeight: 600, textDecoration: "none" }}>
                       +91 99701 80947
                     </a>
                     <span style={{ fontSize: "0.7rem", color: "#25D366", background: "rgba(37, 211, 102, 0.12)", padding: "2px 7px", borderRadius: "3px", fontWeight: 500 }}>
@@ -163,10 +163,10 @@ export default function LocationsPage() {
                     <span style={{ display: "inline-flex", alignItems: "center" }}>
                       <Phone size={16} color="#e8651c" />
                     </span>
-                    <a href="tel:+918999923438" style={{ color: "#111", fontWeight: 600, textDecoration: "none" }}>
+                    <a href="tel:+918999923438" style={{ color: "var(--text-primary)", fontWeight: 600, textDecoration: "none" }}>
                       +91 89999 23438
                     </a>
-                    <span style={{ fontSize: "0.7rem", color: "#666", background: "rgba(0,0,0,0.06)", padding: "2px 7px", borderRadius: "3px", fontWeight: 500 }}>
+                    <span style={{ fontSize: "0.7rem", color: "var(--text-secondary)", background: "var(--bg-surface-elevated)", padding: "2px 7px", borderRadius: "3px", fontWeight: 500 }}>
                       Call Only
                     </span>
                   </div>
@@ -174,9 +174,9 @@ export default function LocationsPage() {
               </div>
 
               {/* Email */}
-              <div style={{ display: "flex", alignItems: "center", gap: "1rem", color: "#444", fontSize: "0.95rem" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "1rem", color: "var(--text-secondary)", fontSize: "0.95rem" }}>
                 <Mail size={18} color="#e8651c" style={{ flexShrink: 0 }} />
-                <a href="mailto:design@vividinteriorspune.com" style={{ color: "#111", textDecoration: "none" }}>
+                <a href="mailto:design@vividinteriorspune.com" style={{ color: "var(--text-primary)", textDecoration: "none" }}>
                   design@vividinteriorspune.com
                 </a>
               </div>
@@ -184,7 +184,7 @@ export default function LocationsPage() {
 
             {/* Atelier Amenities */}
             <div style={{ marginBottom: "2.5rem" }}>
-              <span style={{ fontSize: "0.72rem", letterSpacing: "2px", textTransform: "uppercase", color: "#111", fontWeight: 600, display: "block", marginBottom: "1rem" }}>
+              <span style={{ fontSize: "0.72rem", letterSpacing: "2px", textTransform: "uppercase", color: "var(--text-primary)", fontWeight: 600, display: "block", marginBottom: "1rem" }}>
                 Pune Experience Center Highlights:
               </span>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "0.75rem" }}>
@@ -196,7 +196,7 @@ export default function LocationsPage() {
                   "Circadian 2400K–4000K Lighting Lab",
                   "Private Consultation Pod & Coffee Bar",
                 ].map((am, i) => (
-                  <div key={i} style={{ display: "flex", alignItems: "center", gap: "0.6rem", color: "#555", fontSize: "0.86rem" }}>
+                  <div key={i} style={{ display: "flex", alignItems: "center", gap: "0.6rem", color: "var(--text-secondary)", fontSize: "0.86rem" }}>
                     <Check size={14} color="#e8651c" style={{ flexShrink: 0 }} />
                     <span>{am}</span>
                   </div>
@@ -216,8 +216,7 @@ export default function LocationsPage() {
                 href="https://www.google.com/maps/dir//Vivid+Interiors+-+Interior+Designers+in+Kothrud+Pune,+Residential,+Commercial,+Industrial+Interior,+B8,+New+Meenal+Society,+Nal+stop+chowk,+Karve+Rd,+Erandwane,+Pune,+Maharashtra+411004/@18.5085376,73.8299881,15z"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-ghost"
-                style={{ borderColor: "#111", color: "#111" }}
+                className="btn-ghost-theme"
               >
                 <LetterRoll text="GET DIRECTIONS" />
               </a>
@@ -232,7 +231,7 @@ export default function LocationsPage() {
               <span style={{ fontSize: "0.72rem", letterSpacing: "2px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "0.3rem" }}>
                 Vivid Experience Center
               </span>
-              <h4 className="serif" style={{ fontSize: "1.5rem", fontWeight: 400 }}>
+              <h4 className="serif" style={{ fontSize: "1.5rem", fontWeight: 400, color: "#fff" }}>
                 Erandwane, Karve Road · Pune
               </h4>
             </div>
@@ -246,10 +245,10 @@ export default function LocationsPage() {
               <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "0.8rem" }}>
                 [ Prime Localities We Serve ]
               </span>
-              <h3 className="serif" style={{ fontSize: "clamp(2rem, 3.2vw, 2.8rem)", color: "#111", fontWeight: 400, marginBottom: "1rem" }}>
+              <h3 className="serif" style={{ fontSize: "clamp(2rem, 3.2vw, 2.8rem)", color: "var(--text-primary)", fontWeight: 400, marginBottom: "1rem" }}>
                 Luxury Interiors Across Pune
               </h3>
-              <p style={{ color: "#666", fontSize: "0.96rem", lineHeight: 1.7 }}>
+              <p style={{ color: "var(--text-secondary)", fontSize: "0.96rem", lineHeight: 1.7 }}>
                 Our turnkey architecture, interior design, and site supervision teams actively execute luxury residential homes, penthouses, villas, and corporate offices across every major Pune neighborhood.
               </p>
             </div>
@@ -265,8 +264,8 @@ export default function LocationsPage() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
                 style={{
-                  background: "#fff",
-                  borderColor: "rgba(0,0,0,0.08)",
+                  background: "var(--bg-card)",
+                  borderColor: "var(--border-subtle)",
                   padding: "2.2rem",
                   borderRadius: "4px",
                   display: "flex",
@@ -277,7 +276,7 @@ export default function LocationsPage() {
                 <div>
                   <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.6rem" }}>
                     <MapPin size={16} color="#e8651c" />
-                    <h4 className="serif" style={{ fontSize: "1.45rem", fontWeight: 400, color: "#111" }}>
+                    <h4 className="serif" style={{ fontSize: "1.45rem", fontWeight: 400, color: "var(--text-primary)" }}>
                       {loc.name}
                     </h4>
                   </div>
@@ -286,16 +285,16 @@ export default function LocationsPage() {
                     {loc.scope}
                   </span>
 
-                  <p style={{ color: "#666", fontSize: "0.9rem", lineHeight: 1.65, marginBottom: "1rem" }}>
+                  <p style={{ color: "var(--text-secondary)", fontSize: "0.9rem", lineHeight: 1.65, marginBottom: "1rem" }}>
                     {loc.highlight}
                   </p>
                 </div>
 
-                <div style={{ borderTop: "1px solid rgba(0,0,0,0.06)", paddingTop: "1rem" }}>
-                  <span style={{ fontSize: "0.72rem", color: "#999", textTransform: "uppercase", letterSpacing: "1px", display: "block", marginBottom: "0.2rem" }}>
+                <div style={{ borderTop: "1px solid var(--border-subtle)", paddingTop: "1rem" }}>
+                  <span style={{ fontSize: "0.72rem", color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "1px", display: "block", marginBottom: "0.2rem" }}>
                     Key Areas / Landmarks:
                   </span>
-                  <p style={{ fontSize: "0.82rem", color: "#444", margin: 0, lineHeight: 1.5 }}>
+                  <p style={{ fontSize: "0.82rem", color: "var(--text-secondary)", margin: 0, lineHeight: 1.5 }}>
                     {loc.landmarks}
                   </p>
                 </div>

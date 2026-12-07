@@ -181,12 +181,12 @@ export default function ServicesPage() {
       <MarqueeTicker text="Residential Architecture ✦ Commercial Workplaces ✦ Turnkey Contracting ✦ Custom Millwork ✦ 3D VR Walkthroughs ✦" />
 
       {/* ═══════════════ SERVICES SHOWCASE ═══════════════ */}
-      <section id="services-list" className="responsive-section" style={{ background: "#faf9f6" }}>
+      <section id="services-list" className="responsive-section" style={{ background: "var(--bg-page)" }}>
         <Reveal>
           <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "1rem", textAlign: "center" }}>
             [ What We Deliver ]
           </span>
-          <h2 className="serif" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: "#111", textAlign: "center", marginBottom: "5rem", fontWeight: 400 }}>
+          <h2 className="serif" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: "var(--text-primary)", textAlign: "center", marginBottom: "5rem", fontWeight: 400 }}>
             Our Service Offerings
           </h2>
         </Reveal>
@@ -206,29 +206,29 @@ export default function ServicesPage() {
                       <span className="serif" style={{ fontSize: "2.5rem", color: "#e8651c", fontWeight: 400 }}>
                         {service.num}
                       </span>
-                      <div style={{ width: "30px", height: "1px", background: "rgba(0,0,0,0.15)" }} />
-                      <span style={{ fontSize: "0.75rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "#888" }}>
+                      <div style={{ width: "30px", height: "1px", background: "var(--border-medium)" }} />
+                      <span style={{ fontSize: "0.75rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--text-muted)" }}>
                         Timeline: {service.duration}
                       </span>
                     </div>
 
-                    <h3 className="serif" style={{ fontSize: "clamp(2rem, 3vw, 2.8rem)", lineHeight: 1.15, marginBottom: "1rem", fontWeight: 400 }}>
+                    <h3 className="serif" style={{ fontSize: "clamp(2rem, 3vw, 2.8rem)", lineHeight: 1.15, marginBottom: "1rem", fontWeight: 400, color: "var(--text-primary)" }}>
                       {service.title}
                     </h3>
                     <p style={{ color: "#e8651c", fontSize: "0.95rem", marginBottom: "1.5rem", fontWeight: 500 }}>
                       {service.tagline}
                     </p>
-                    <p style={{ color: "#555", lineHeight: 1.85, fontSize: "1.02rem", marginBottom: "2rem" }}>
+                    <p style={{ color: "var(--text-secondary)", lineHeight: 1.85, fontSize: "1.02rem", marginBottom: "2rem" }}>
                       {service.desc}
                     </p>
 
                     <div style={{ marginBottom: "2.5rem" }}>
-                      <span style={{ fontSize: "0.72rem", letterSpacing: "2px", textTransform: "uppercase", color: "#111", fontWeight: 600, display: "block", marginBottom: "1rem" }}>
+                      <span style={{ fontSize: "0.72rem", letterSpacing: "2px", textTransform: "uppercase", color: "var(--text-primary)", fontWeight: 600, display: "block", marginBottom: "1rem" }}>
                         Key Deliverables:
                       </span>
                       <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
                         {service.deliverables.map((del, dIdx) => (
-                          <div key={dIdx} style={{ display: "flex", alignItems: "flex-start", gap: "0.75rem", color: "#666", fontSize: "0.92rem", lineHeight: 1.6 }}>
+                          <div key={dIdx} style={{ display: "flex", alignItems: "flex-start", gap: "0.75rem", color: "var(--text-secondary)", fontSize: "0.92rem", lineHeight: 1.6 }}>
                             <CheckCircle2 size={16} color="#e8651c" style={{ flexShrink: 0, marginTop: "3px" }} />
                             <span>{del}</span>
                           </div>
@@ -282,7 +282,7 @@ export default function ServicesPage() {
             <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "1rem" }}>
               [ Interactive Planning ]
             </span>
-            <h2 className="serif" style={{ fontSize: "clamp(2.4rem, 4vw, 3.6rem)", fontWeight: 400, marginBottom: "1.2rem" }}>
+            <h2 className="serif" style={{ fontSize: "clamp(2.4rem, 4vw, 3.6rem)", fontWeight: 400, marginBottom: "1.2rem", color: "#fff" }}>
               Scope & Timeline Estimator
             </h2>
             <p style={{ color: "#aaa", fontSize: "0.98rem", lineHeight: 1.8 }}>
@@ -386,12 +386,12 @@ export default function ServicesPage() {
       </section>
 
       {/* ═══════════════ PROCESS WORKFLOW ═══════════════ */}
-      <section style={{ padding: "8rem 8%", background: "#fff" }}>
+      <section style={{ padding: "8rem 8%", background: "var(--bg-page-alt)" }}>
         <Reveal>
           <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "1rem", textAlign: "center" }}>
             [ How We Work ]
           </span>
-          <h2 className="serif" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: "#111", textAlign: "center", marginBottom: "5rem", fontWeight: 400 }}>
+          <h2 className="serif" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", color: "var(--text-primary)", textAlign: "center", marginBottom: "5rem", fontWeight: 400 }}>
             Four Phases of Turnkey Delivery
           </h2>
         </Reveal>
@@ -409,15 +409,15 @@ export default function ServicesPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: idx * 0.12 }}
-              style={{ padding: "2.5rem 2rem", background: "#faf9f6", border: "1px solid rgba(0,0,0,0.06)", borderRadius: "4px" }}
+              style={{ padding: "2.5rem 2rem", background: "var(--bg-card)", border: "1px solid var(--border-subtle)", borderRadius: "4px" }}
             >
               <span style={{ fontSize: "0.72rem", letterSpacing: "2px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "1rem" }}>
                 {item.step}
               </span>
-              <h3 className="serif" style={{ fontSize: "1.45rem", marginBottom: "1rem", color: "#111", fontWeight: 400 }}>
+              <h3 className="serif" style={{ fontSize: "1.45rem", marginBottom: "1rem", color: "var(--text-primary)", fontWeight: 400 }}>
                 {item.title}
               </h3>
-              <p style={{ color: "#666", lineHeight: 1.8, fontSize: "0.92rem" }}>
+              <p style={{ color: "var(--text-secondary)", lineHeight: 1.8, fontSize: "0.92rem" }}>
                 {item.desc}
               </p>
             </motion.div>
@@ -426,16 +426,16 @@ export default function ServicesPage() {
       </section>
 
       {/* ═══════════════ SERVICE FAQ ═══════════════ */}
-      <section className="responsive-section" style={{ background: "#faf9f6" }}>
+      <section className="responsive-section" style={{ background: "var(--bg-page)" }}>
         <div className="responsive-equal-two-col site-max-width">
           <Reveal direction="left">
             <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "1rem" }}>
               [ Clarifications ]
             </span>
-            <h2 className="serif" style={{ fontSize: "clamp(2rem, 3.2vw, 3.4rem)", fontWeight: 400, lineHeight: 1.15, marginBottom: "1.8rem" }}>
+            <h2 className="serif" style={{ fontSize: "clamp(2rem, 3.2vw, 3.4rem)", fontWeight: 400, lineHeight: 1.15, marginBottom: "1.8rem", color: "var(--text-primary)" }}>
               Questions About<br />Our Process & Build
             </h2>
-            <p style={{ color: "#777", lineHeight: 1.8, marginBottom: "2.5rem" }}>
+            <p style={{ color: "var(--text-muted)", lineHeight: 1.8, marginBottom: "2.5rem" }}>
               Have questions about contracts, execution, or project timelines? Connect directly with our Senior Architect.
             </p>
             <ForgeButton href="/contact" variant="dark">
@@ -454,7 +454,7 @@ export default function ServicesPage() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                style={{ borderBottom: "1px solid rgba(0,0,0,0.1)" }}
+                style={{ borderBottom: "1px solid var(--border-subtle)" }}
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
@@ -468,9 +468,10 @@ export default function ServicesPage() {
                     border: "none",
                     cursor: "pointer",
                     textAlign: "left",
+                    color: "var(--text-primary)",
                   }}
                 >
-                  <span className="serif" style={{ fontSize: "1.2rem", fontWeight: 400 }}>
+                  <span className="serif" style={{ fontSize: "1.2rem", fontWeight: 400, color: "var(--text-primary)" }}>
                     {faq.q}
                   </span>
                   <motion.div animate={{ rotate: openFaq === idx ? 180 : 0 }} transition={{ duration: 0.3 }}>
@@ -484,7 +485,7 @@ export default function ServicesPage() {
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.35 }}
-                      style={{ overflow: "hidden", color: "#666", fontSize: "0.95rem", lineHeight: 1.8, paddingBottom: "1.5rem" }}
+                      style={{ overflow: "hidden", color: "var(--text-secondary)", fontSize: "0.95rem", lineHeight: 1.8, paddingBottom: "1.5rem" }}
                     >
                       {faq.a}
                     </motion.p>
