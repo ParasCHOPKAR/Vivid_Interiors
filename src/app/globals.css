@@ -52,9 +52,9 @@
   --nav-line-strong: #d8cfc0;
   --nav-paper-2: #f2ebe0;
   --nav-flyout-bg: #fbf8f1;
-  --nav-glass-bg: linear-gradient(rgba(255, 253, 248, 0.88), rgba(248, 244, 235, 0.82));
-  --nav-glass-border: rgba(255, 255, 255, 0.75);
-  --nav-glass-shadow: 0 12px 38px rgba(40, 40, 38, 0.12), inset 0 1px rgba(255, 255, 255, 0.9);
+  --nav-glass-bg: linear-gradient(rgba(255, 253, 248, 0.42), rgba(248, 244, 235, 0.34));
+  --nav-glass-border: rgba(255, 255, 255, 0.48);
+  --nav-glass-shadow: 0 12px 36px rgba(40, 40, 38, 0.1), inset 0 1px rgba(255, 255, 255, 0.65);
   --nav-mobile-bg: linear-gradient(rgba(255, 253, 248, 0.98), rgba(248, 244, 235, 0.97));
   --nav-mobile-border: rgba(255, 255, 255, 0.85);
 
@@ -122,9 +122,9 @@
   --nav-line-strong: rgba(255, 255, 255, 0.16);
   --nav-paper-2: rgba(232, 101, 28, 0.14);
   --nav-flyout-bg: #151515;
-  --nav-glass-bg: linear-gradient(rgba(20, 19, 18, 0.88), rgba(12, 12, 12, 0.92));
+  --nav-glass-bg: linear-gradient(rgba(20, 19, 18, 0.38), rgba(12, 12, 12, 0.44));
   --nav-glass-border: rgba(255, 255, 255, 0.14);
-  --nav-glass-shadow: 0 16px 45px rgba(0, 0, 0, 0.55), inset 0 1px rgba(255, 255, 255, 0.12);
+  --nav-glass-shadow: 0 14px 40px rgba(0, 0, 0, 0.42), inset 0 1px rgba(255, 255, 255, 0.12);
   --nav-mobile-bg: linear-gradient(rgba(18, 17, 16, 0.98), rgba(10, 10, 10, 0.98));
   --nav-mobile-border: rgba(255, 255, 255, 0.12);
 
@@ -347,18 +347,18 @@ a {
 
 .site-head .wrap {
   pointer-events: auto;
-  -webkit-backdrop-filter: blur(16px) saturate(155%);
-  backdrop-filter: blur(16px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  backdrop-filter: blur(20px) saturate(175%);
   background: var(--nav-glass-bg);
   border: 1px solid var(--nav-glass-border);
   border-radius: 999px;
   justify-content: space-between;
   align-items: center;
-  gap: 18px;
+  gap: 28px;
   max-width: 1200px;
   height: 62px;
   margin: 0 auto;
-  padding: 0 14px 0 24px;
+  padding: 0 16px 0 26px;
   display: flex;
   box-shadow: var(--nav-glass-shadow);
   transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease, -webkit-backdrop-filter 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -367,18 +367,18 @@ a {
 .site-head.scrolled .wrap {
   -webkit-backdrop-filter: blur(26px) saturate(190%);
   backdrop-filter: blur(26px) saturate(190%);
-  background: rgba(250, 248, 244, 0.64);
+  background: rgba(250, 248, 244, 0.44);
   border-color: rgba(0, 0, 0, 0.1);
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.14), inset 0 1px rgba(255, 255, 255, 0.78);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.12), inset 0 1px rgba(255, 255, 255, 0.55);
 }
 
 [data-theme="dark"] .site-head.scrolled .wrap,
 .site-head.theme-dark.scrolled .wrap {
   -webkit-backdrop-filter: blur(26px) saturate(190%);
   backdrop-filter: blur(26px) saturate(190%);
-  background: rgba(14, 14, 14, 0.62);
+  background: rgba(14, 14, 14, 0.42);
   border-color: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58), inset 0 1px rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.48), inset 0 1px rgba(255, 255, 255, 0.14);
 }
 
 .brand {
@@ -387,6 +387,7 @@ a {
   text-decoration: none;
   height: 100%;
   flex-shrink: 0;
+  padding-right: 10px;
   transition: transform 0.2s ease;
 }
 
@@ -2400,7 +2401,7 @@ video {
 .client-marquee-card {
   width: 240px;
   flex-shrink: 0;
-  margin-right: 1.5rem;
+  margin-right: 2.25rem;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 10px;
