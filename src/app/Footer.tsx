@@ -72,7 +72,7 @@ export default function Footer() {
             transition={{ duration: 0.7 }}
           >
             <Link href="/" style={{ display: "inline-block", width: "160px", marginBottom: "1.8rem" }}>
-              <Image src="/images/logo.png" alt="Yugora Tech Pvt Ltd" width={160} height={80} style={{ objectFit: "contain", filter: "none" }} />
+              <Image src="/images/logo.png" alt="Yugora Tech Pvt Ltd" width={180} height={106} style={{ objectFit: "contain", filter: "none" }} />
             </Link>
             <p style={{ color: "#777", fontSize: "0.88rem", lineHeight: 1.9, maxWidth: "300px", marginBottom: "2rem" }}>
               Architectural, interior, and contracting company located in Pune since 2018. Driven by design excellence, service efficiency, and end-to-end turnkey execution.
