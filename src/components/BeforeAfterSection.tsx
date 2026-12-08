@@ -52,8 +52,8 @@ const transformations: Transformation[] = [
     duration: "70 Days",
     beforeDesc: "Base dining shell staging, recessed lighting grid & sideboard foundation.",
     afterDesc: "6-seater Statuario marble dining suite, sculptural brass chandelier & smoked glass bar.",
-    beforeImg: "/drive-media/photos/site-raw/20250910_150707.jpg",
-    afterImg: "/images/projects/kothrud-dining-residence/dining-area.webp",
+    beforeImg: "/drive-media/photos/site-raw/20250910_150049.jpg",
+    afterImg: "/drive-media/photos/site-raw/20250910_150707.jpg",
     tags: ["Dining Area", "Statuario Marble", "Bespoke Joinery"],
   },
   {
