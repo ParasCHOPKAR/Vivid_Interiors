@@ -36,7 +36,7 @@ export default function ContactPage() {
     phone: "",
     city: "Pune - Kothrud / Erandwane / Karve Road",
     propertyType: "Luxury Apartment",
-    budget: "₹60L – ₹1.2 Cr",
+    budget: "",
     meetingType: "In-Person Studio Visit",
     message: "",
   });
@@ -198,18 +198,15 @@ export default function ContactPage() {
 
                   <div>
                     <label style={{ fontSize: "0.72rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "#888", display: "block", marginBottom: "0.6rem" }}>
-                      Estimated Interior Budget
+                      Your Interior Budget
                     </label>
-                    <select
-                      className="luxury-select"
+                    <input
+                      type="text"
+                      placeholder="Enter your budget amount (e.g. ₹25 Lakhs)"
+                      className="luxury-input"
                       value={formData.budget}
                       onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                    >
-                      <option value="₹35L – ₹60L">₹35 Lakhs – ₹60 Lakhs</option>
-                      <option value="₹60L – ₹1.2 Cr">₹60 Lakhs – ₹1.2 Crore</option>
-                      <option value="₹1.2 Cr – ₹2.5 Cr">₹1.2 Crore – ₹2.5 Crore</option>
-                      <option value="₹2.5 Cr+">₹2.5 Crore+ (Ultra Luxury)</option>
-                    </select>
+                    />
                   </div>
                 </div>
 
