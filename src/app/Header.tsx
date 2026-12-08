@@ -133,9 +133,9 @@ export default function Header() {
           >
             {/* White text logo for dark theme */}
             <Image
-              alt="Vivid Interiors Logo"
-              width={140}
-              height={40}
+              alt="Yugora Tech Pvt Ltd Logo"
+              width={120}
+              height={60}
               priority
               className="brand-logo-img logo-dark-theme"
               src="/images/logo.png"
@@ -143,9 +143,9 @@ export default function Header() {
             />
             {/* Dark text logo for white/light background */}
             <Image
-              alt="Vivid Interiors Logo"
-              width={140}
-              height={40}
+              alt="Yugora Tech Pvt Ltd Logo"
+              width={120}
+              height={60}
               priority
               className="brand-logo-img logo-light-theme"
               src="/images/logo-dark-text.png"
