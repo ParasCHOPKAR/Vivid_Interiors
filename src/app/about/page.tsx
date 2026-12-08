@@ -74,7 +74,7 @@ export default function AboutPage() {
         stage2Line1={["Where", "Imagination"]}
         stage2Line2={["Meets", "Interiors"]}
         leftImage="/images/vivid_about_dsc07443.webp"
-        centerImage="/images/project_villa.jpg"
+        centerImage="/images/about-hero-center.jpg"
         rightImage="/images/vivid_about_dsc07477.webp"
         interiorImage="/images/vivid_about_dsc07453.webp"
         portalImage="/images/vivid_about_dsc07376.webp"
