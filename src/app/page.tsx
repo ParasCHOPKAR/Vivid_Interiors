@@ -351,9 +351,6 @@ export default function Home() {
                   <span style={{ position: "absolute", top: "1.2rem", left: "1.2rem", background: "#e8651c", color: "#fff", fontSize: "0.65rem", letterSpacing: "2px", textTransform: "uppercase", padding: "0.4rem 0.95rem", zIndex: 3, fontWeight: 600 }}>
                     {p.tag}
                   </span>
-                  <span style={{ position: "absolute", top: "1.2rem", right: "1.2rem", background: "rgba(15,15,15,0.82)", backdropFilter: "blur(8px)", color: "#fff", fontSize: "0.65rem", letterSpacing: "2px", textTransform: "uppercase", padding: "0.4rem 0.8rem", zIndex: 3, fontWeight: 600, border: "1px solid rgba(255,255,255,0.18)" }}>
-                    Project {p.projectCode}
-                  </span>
                 </div>
                 <div style={{ padding: "0 0.5rem 0.5rem" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "0.75rem" }}>
