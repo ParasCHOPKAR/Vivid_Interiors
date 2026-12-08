@@ -807,7 +807,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                           }}
                         >
                           <option value="Luxury Villa / Bungalow">Luxury Villa / Bungalow</option>
-                          <option value="3BHK / 4BHK Apartment">3BHK / 4BHK Apartment</option>
+                          <option value="2BHK / 3BHK / 4BHK Apartment">2BHK / 3BHK / 4BHK Apartment</option>
                           <option value="Penthouse Renovation">Penthouse Renovation</option>
                           <option value="Commercial Workplace / Office">Commercial Workplace / Office</option>
                           <option value="Kitchen & Living Architecture">Kitchen &amp; Living Architecture</option>

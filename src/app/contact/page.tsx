@@ -188,7 +188,7 @@ export default function ContactPage() {
                       value={formData.propertyType}
                       onChange={(e) => setFormData({ ...formData, propertyType: e.target.value })}
                     >
-                      <option value="Luxury Apartment">Luxury Apartment (3BHK / 4BHK)</option>
+                      <option value="Luxury Apartment">Luxury Apartment (2BHK / 3BHK / 4BHK)</option>
                       <option value="Sky Penthouse">Sky Penthouse / Duplex</option>
                       <option value="Independent Villa">Independent Villa / Bungalow</option>
                       <option value="Commercial Office">Executive Corporate Office</option>
