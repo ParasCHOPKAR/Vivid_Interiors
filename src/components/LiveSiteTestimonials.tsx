@@ -132,7 +132,7 @@ export default function LiveSiteTestimonials() {
               lineHeight: 1.7,
             }}
           >
-            Over 165+ families and businesses across Pune have trusted Vivid Interiors for honest, turnkey design and build execution since 2018.
+            Over 195+ families and businesses across Pune have trusted Vivid Interiors for honest, turnkey design and build execution since 2018.
           </p>
         </div>
 

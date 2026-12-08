@@ -335,7 +335,7 @@ export default function CareersPage() {
                 }}
               >
                 <span className="serif" style={{ fontSize: "2.8rem", color: "#e8651c", display: "block", lineHeight: 1 }}>
-                  250+
+                  195+
                 </span>
                 <span style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--text-primary, #111)", marginTop: "0.6rem", display: "block" }}>
                   Completed Handed-Overs

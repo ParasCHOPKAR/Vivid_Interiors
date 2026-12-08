@@ -37,7 +37,7 @@ const liveServices = [
   {
     num: "03",
     title: "Turnkey Interior Solutions",
-    desc: "End-to-end design & execution, curated material procurement, civil alterations, electrical & plumbing coordination, and white-glove handover.",
+    desc: "End-to-end design & execution, curated material procurement, civil alterations, Electrical & Plumbing Coordination (MEP), and white-glove handover.",
     href: "/turnkey-interior-solutions-in-pune",
   },
   {
@@ -397,8 +397,8 @@ export default function Home() {
       <section className="responsive-section" style={{ background: "var(--bg-page, #faf9f6)", borderTop: "1px solid var(--border-subtle, rgba(0,0,0,0.06))", borderBottom: "1px solid var(--border-subtle, rgba(0,0,0,0.06))" }}>
         <div className="responsive-compact-grid" style={{ textAlign: "center" }}>
           {[
-            { num: 165, suffix: "+", label: "Trusted by Clients" },
-            { num: 190, suffix: "+", label: "Projects Completed" },
+            { num: 195, suffix: "+", label: "Trusted by Clients" },
+            { num: 195, suffix: "+", label: "Projects Completed" },
             { num: 480, suffix: "k+", label: "Square Feet Delivered" },
             { num: 2018, suffix: "", label: "Founded in Pune" },
           ].map((s, i) => (

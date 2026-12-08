@@ -355,7 +355,7 @@ export default function InstagramFeed() {
                 <span style={{ color: "#e8651c", fontSize: "0.85rem" }}>✓</span>
               </div>
               <p style={{ margin: 0, fontSize: "0.8rem", color: "#888" }}>
-                Vivid Interiors &amp; Developers Pune · 190+ Completed Sites · Nal Stop Chowk, Karve Road, Erandwane
+                Vivid Interiors &amp; Developers Pune · 195+ Completed Sites · Nal Stop Chowk, Karve Road, Erandwane
               </p>
             </div>
           </div>

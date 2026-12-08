@@ -414,10 +414,10 @@ export default function ProjectsPage() {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "2.5rem", textAlign: "center" }}>
           <div>
             <span style={{ fontSize: "clamp(2.5rem, 4vw, 3.8rem)", fontWeight: 300, color: "#e8651c", display: "block" }}>
-              <AnimatedNumber target={150} suffix="+" />
+              <AnimatedNumber target={195} suffix="+" />
             </span>
             <span style={{ fontSize: "0.78rem", letterSpacing: "2px", textTransform: "uppercase", color: "var(--text-muted)" }}>
-              Pune Residences &amp; Workspaces
+              Trusted by Clients
             </span>
           </div>
 
