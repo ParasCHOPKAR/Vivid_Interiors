@@ -349,32 +349,6 @@ export default function BeforeAfterSection() {
                     </h3>
                   </div>
                 </div>
-
-                {/* Details Below Card */}
-                <div style={{ padding: "1.6rem 1.8rem" }}>
-                  <p style={{ fontSize: "0.78rem", letterSpacing: "1px", textTransform: "uppercase", color: "#e8651c", marginBottom: "0.6rem", fontWeight: 600 }}>
-                    {item.location} · {item.scope}
-                  </p>
-
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid var(--border-subtle, rgba(0,0,0,0.06))" }}>
-                    <div>
-                      <span style={{ fontSize: "0.68rem", letterSpacing: "1px", textTransform: "uppercase", color: "var(--text-muted, #888)", display: "block", marginBottom: "0.2rem" }}>
-                        Before (Site Condition)
-                      </span>
-                      <p style={{ fontSize: "0.82rem", color: "var(--text-secondary, #555)", lineHeight: 1.5, margin: 0 }}>
-                        {item.beforeDesc}
-                      </p>
-                    </div>
-                    <div>
-                      <span style={{ fontSize: "0.68rem", letterSpacing: "1px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "0.2rem", fontWeight: 600 }}>
-                        After (Turnkey Handover)
-                      </span>
-                      <p style={{ fontSize: "0.82rem", color: "var(--text-primary, #111)", lineHeight: 1.5, margin: 0 }}>
-                        {item.afterDesc}
-                      </p>
-                    </div>
-                  </div>
-                </div>
               </motion.div>
             ))}
           </div>
