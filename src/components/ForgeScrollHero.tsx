@@ -254,8 +254,8 @@ export default function ForgeScrollHero({
       style={{
         position: "relative",
         height: "520vh",
-        background: "#050505",
-        color: "#fff",
+        background: "var(--bg-page, #ffffff)",
+        color: "var(--text-primary, #121212)",
         userSelect: "none",
       }}
     >
@@ -267,7 +267,7 @@ export default function ForgeScrollHero({
           height: "100vh",
           width: "100%",
           overflow: "hidden",
-          background: "#050505",
+          background: "var(--bg-page, #ffffff)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -279,7 +279,7 @@ export default function ForgeScrollHero({
             position: "absolute",
             inset: 0,
             backgroundImage:
-              "radial-gradient(rgba(255,255,255,0.03) 1px, transparent 0), radial-gradient(rgba(255,255,255,0.02) 1px, transparent 0)",
+              "radial-gradient(var(--border-medium, rgba(0,0,0,0.08)) 1px, transparent 0), radial-gradient(var(--border-subtle, rgba(0,0,0,0.04)) 1px, transparent 0)",
             backgroundSize: "32px 32px",
             backgroundPosition: "0 0, 16px 16px",
             opacity: 0.7,
@@ -296,7 +296,7 @@ export default function ForgeScrollHero({
             inset: 0,
             opacity: floorOpacity,
             background:
-              "radial-gradient(ellipse 85% 32% at 50% 88%, rgba(255,255,255,0.09) 0%, rgba(20,20,20,0.4) 45%, rgba(5,5,5,1) 80%)",
+              "radial-gradient(ellipse 85% 32% at 50% 88%, rgba(232,101,28,0.09) 0%, transparent 72%)",
             pointerEvents: "none",
           }}
         />
@@ -322,7 +322,7 @@ export default function ForgeScrollHero({
               fontWeight: 400,
               lineHeight: 1.06,
               letterSpacing: "-0.02em",
-              color: "#fff",
+              color: "var(--text-primary, #121212)",
               margin: 0,
             }}
           >
@@ -493,7 +493,7 @@ export default function ForgeScrollHero({
             maxWidth: "420px",
             fontSize: "0.92rem",
             lineHeight: 1.55,
-            color: "rgba(255,255,255,0.85)",
+            color: "var(--text-secondary, #555)",
             zIndex: 12,
             margin: 0,
             pointerEvents: "none",
@@ -503,7 +503,7 @@ export default function ForgeScrollHero({
         </motion.p>
 
         {/* ─────────────────────────────────────────────────────────
-           STAGE 2: DARK INTERIOR SANCTUARY + WORD-BY-WORD UNBLUR
+           STAGE 2: INTERIOR SANCTUARY + WORD-BY-WORD UNBLUR
            ───────────────────────────────────────────────────────── */}
         <motion.div
           style={{
@@ -521,7 +521,15 @@ export default function ForgeScrollHero({
             fill
             style={{
               objectFit: "cover",
-              filter: "brightness(0.38) contrast(1.15) saturate(0.85)",
+              filter: "contrast(1.06) saturate(0.9)",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              background: "var(--bg-page, #ffffff)",
+              opacity: 0.78,
             }}
           />
           <div
@@ -529,7 +537,7 @@ export default function ForgeScrollHero({
               position: "absolute",
               inset: 0,
               background:
-                "radial-gradient(circle at 50% 50%, transparent 20%, #050505 95%)",
+                "radial-gradient(circle at 50% 50%, transparent 15%, var(--bg-page, #ffffff) 92%)",
             }}
           />
         </motion.div>
@@ -559,7 +567,7 @@ export default function ForgeScrollHero({
               fontWeight: 400,
               lineHeight: 1.12,
               letterSpacing: "-0.02em",
-              color: "#fff",
+              color: "var(--text-primary, #121212)",
               margin: 0,
             }}
           >
@@ -781,7 +789,7 @@ export default function ForgeScrollHero({
             left: "2%",
             right: "2%",
             height: "1px",
-            background: "rgba(255,255,255,0.12)",
+            background: "var(--border-subtle, rgba(0,0,0,0.1))",
             zIndex: 50,
             pointerEvents: "none",
           }}
@@ -790,7 +798,7 @@ export default function ForgeScrollHero({
             style={{
               height: "100%",
               width: "100%",
-              background: "#fff",
+              background: "#e8651c",
               transformOrigin: "left center",
               scaleX: progressBarScaleX,
             }}

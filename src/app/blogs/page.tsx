@@ -324,7 +324,7 @@ export default function BlogsPage() {
       </section>
 
       {/* ═══════════════ GET IN TOUCH & WHATSAPP ═══════════════ */}
-      <section style={{ padding: "7rem 8%", background: "#111", color: "#fff" }}>
+      <section style={{ padding: "7rem 8%", background: "var(--bg-primary, #f7f6f2)", color: "var(--text-primary, #121212)", borderTop: "1px solid var(--border-subtle)" }}>
         <div style={{ maxWidth: "740px", margin: "0 auto", textAlign: "center" }}>
           <Reveal>
             <div style={{ width: "52px", height: "52px", borderRadius: "50%", background: "rgba(37,211,102,0.12)", border: "1px solid rgba(37,211,102,0.3)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 1.5rem" }}>
@@ -333,10 +333,10 @@ export default function BlogsPage() {
             <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "1rem", fontWeight: 600 }}>
               [ Get In Touch ]
             </span>
-            <h2 className="serif" style={{ fontSize: "clamp(2.2rem, 3.8vw, 3.4rem)", fontWeight: 400, marginBottom: "1.2rem" }}>
+            <h2 className="serif" style={{ fontSize: "clamp(2.2rem, 3.8vw, 3.4rem)", fontWeight: 400, marginBottom: "1.2rem", color: "var(--text-primary)" }}>
               Discuss Your Project With Our Pune Studio
             </h2>
-            <p style={{ color: "#aaa", fontSize: "0.98rem", lineHeight: 1.8, marginBottom: "2.5rem" }}>
+            <p style={{ color: "var(--text-secondary)", fontSize: "0.98rem", lineHeight: 1.8, marginBottom: "2.5rem" }}>
               Have a residence, villa, or commercial space in mind? Reach out to our architectural team directly via WhatsApp or schedule a private consultation during office hours (10:00 AM – 7:00 PM).
             </p>
 
@@ -375,24 +375,24 @@ export default function BlogsPage() {
               </a>
             </div>
 
-            <div style={{ display: "flex", justifyContent: "center", gap: "2rem", flexWrap: "wrap", paddingTop: "1.6rem", borderTop: "1px solid rgba(255,255,255,0.08)", fontSize: "0.9rem" }}>
+            <div style={{ display: "flex", justifyContent: "center", gap: "2rem", flexWrap: "wrap", paddingTop: "1.6rem", borderTop: "1px solid var(--border-subtle)", fontSize: "0.9rem" }}>
               <div style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem" }}>
                 <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
                   <Phone size={14} color="#e8651c" />
                   <WhatsAppIcon size={14} color="#25D366" />
                 </span>
-                <a href="tel:+919970180947" style={{ color: "#fff", textDecoration: "none", fontWeight: 500 }}>
+                <a href="tel:+919970180947" style={{ color: "var(--text-primary)", textDecoration: "none", fontWeight: 500 }}>
                   +91 99701 80947
                 </a>
-                <span style={{ fontSize: "0.72rem", color: "#25D366" }}>(Call &amp; WhatsApp)</span>
+                <span style={{ fontSize: "0.72rem", color: "#15803d", fontWeight: 600 }}>(Call &amp; WhatsApp)</span>
               </div>
 
               <div style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem" }}>
                 <Phone size={14} color="#e8651c" />
-                <a href="tel:+918999923438" style={{ color: "#fff", textDecoration: "none", fontWeight: 500 }}>
+                <a href="tel:+918999923438" style={{ color: "var(--text-primary)", textDecoration: "none", fontWeight: 500 }}>
                   +91 89999 23438
                 </a>
-                <span style={{ fontSize: "0.72rem", color: "#aaa" }}>(Call Only)</span>
+                <span style={{ fontSize: "0.72rem", color: "var(--text-muted)" }}>(Call Only)</span>
               </div>
             </div>
           </Reveal>
@@ -411,7 +411,7 @@ export default function BlogsPage() {
           >
             <motion.div
               className="modal-content"
-              style={{ maxWidth: "860px", maxHeight: "90vh", overflowY: "auto", background: "#0d0d0d", color: "#fff" }}
+              style={{ maxWidth: "860px", maxHeight: "90vh", overflowY: "auto", background: "var(--bg-modal-surface, #ffffff)", color: "var(--text-primary, #121212)" }}
               initial={{ scale: 0.95, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
@@ -427,38 +427,38 @@ export default function BlogsPage() {
 
               <div style={{ position: "relative", height: "360px", width: "100%" }}>
                 <Image src={selectedArticle.img} alt={selectedArticle.title} fill style={{ objectFit: "cover" }} />
-                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, #0d0d0d 0%, transparent 60%)" }} />
+                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(13,13,13,0.9) 0%, transparent 60%)" }} />
                 <div style={{ position: "absolute", bottom: "2rem", left: "2.5rem", right: "2.5rem" }}>
                   <span style={{ background: "#e8651c", color: "#fff", fontSize: "0.68rem", letterSpacing: "2px", textTransform: "uppercase", padding: "0.35rem 0.9rem", display: "inline-block", marginBottom: "0.8rem" }}>
                     {selectedArticle.category}
                   </span>
-                  <h2 className="serif" style={{ fontSize: "2.2rem", fontWeight: 400, lineHeight: 1.2 }}>
+                  <h2 className="serif" style={{ fontSize: "2.2rem", fontWeight: 400, lineHeight: 1.2, color: "#fff" }}>
                     {selectedArticle.title}
                   </h2>
                 </div>
               </div>
 
               <div style={{ padding: "2.5rem 3rem" }}>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderBottom: "1px solid rgba(255,255,255,0.1)", paddingBottom: "1.2rem", marginBottom: "2rem", color: "#888", fontSize: "0.85rem" }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", borderBottom: "1px solid var(--border-subtle)", paddingBottom: "1.2rem", marginBottom: "2rem", color: "var(--text-muted)", fontSize: "0.85rem" }}>
                   <div>
-                    <strong style={{ color: "#fff" }}>{selectedArticle.author}</strong> ({selectedArticle.authorRole})
+                    <strong style={{ color: "var(--text-primary)" }}>{selectedArticle.author}</strong> ({selectedArticle.authorRole})
                   </div>
                   <div>{selectedArticle.readTime} · {selectedArticle.date}</div>
                 </div>
 
-                <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem", fontSize: "1.08rem", lineHeight: 1.85, color: "#ccc", marginBottom: "2.5rem" }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem", fontSize: "1.08rem", lineHeight: 1.85, color: "var(--text-secondary)", marginBottom: "2.5rem" }}>
                   {selectedArticle.content.map((p, idx) => (
                     <p key={idx}>{p}</p>
                   ))}
                 </div>
 
-                <div style={{ background: "#161616", borderLeft: "3px solid #e8651c", padding: "2rem", marginBottom: "2.5rem" }}>
+                <div style={{ background: "var(--bg-modal-card, #f5f4ef)", borderLeft: "3px solid #e8651c", padding: "2rem", marginBottom: "2.5rem" }}>
                   <h4 style={{ fontSize: "0.78rem", letterSpacing: "2px", textTransform: "uppercase", color: "#e8651c", marginBottom: "1rem" }}>
                     Key Architectural Takeaways:
                   </h4>
                   <div style={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}>
                     {selectedArticle.takeaways.map((t, idx) => (
-                      <div key={idx} style={{ display: "flex", alignItems: "flex-start", gap: "0.75rem", color: "#ddd", fontSize: "0.95rem" }}>
+                      <div key={idx} style={{ display: "flex", alignItems: "flex-start", gap: "0.75rem", color: "var(--text-primary)", fontSize: "0.95rem" }}>
                         <Check size={16} color="#e8651c" style={{ flexShrink: 0, marginTop: "4px" }} />
                         <span>{t}</span>
                       </div>
@@ -466,8 +466,8 @@ export default function BlogsPage() {
                   </div>
                 </div>
 
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: "2rem", flexWrap: "wrap", gap: "1rem" }}>
-                  <p style={{ color: "#888", fontSize: "0.88rem" }}>Inspired by this aesthetic for your home or commercial space?</p>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid var(--border-subtle)", paddingTop: "2rem", flexWrap: "wrap", gap: "1rem" }}>
+                  <p style={{ color: "var(--text-muted)", fontSize: "0.88rem" }}>Inspired by this aesthetic for your home or commercial space?</p>
                   <ForgeButton href="/contact" variant="shimmer" onClick={() => setSelectedArticle(null)}>
                     <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
                       <LetterRoll text="CONSULT OUR ARCHITECTS" />

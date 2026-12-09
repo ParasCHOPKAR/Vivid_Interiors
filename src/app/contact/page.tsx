@@ -1,11 +1,123 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, Mail, MapPin, Clock, MessageCircle, Send, CheckCircle2, ChevronDown, ArrowRight } from "lucide-react";
 import { PageHero, Reveal, MarqueeTicker, LetterRoll } from "@/components/SharedUI";
 import GoogleMapEmbed from "@/components/GoogleMapEmbed";
 import { InstagramIcon, FacebookIcon, YoutubeIcon, WhatsAppIcon } from "@/components/SocialIcons";
+
+const puneLocationZones = [
+  {
+    zone: "Central Pune",
+    areas: [
+      "Shivajinagar",
+      "Deccan Gymkhana",
+      "Model Colony",
+      "FC Road",
+      "JM Road",
+      "Camp",
+      "Swargate",
+      "Sadashiv Peth",
+      "Budhwar Peth",
+      "Narayan Peth",
+      "Erandwane",
+      "Prabhat Road",
+      "Bund Garden",
+      "Koregaon Park",
+    ],
+  },
+  {
+    zone: "West Pune",
+    areas: [
+      "Kothrud",
+      "Karve Nagar",
+      "Warje",
+      "Bavdhan",
+      "Baner",
+      "Balewadi",
+      "Aundh",
+      "Pashan",
+      "Sus",
+      "Mahalunge",
+      "Bhugaon",
+      "Paud Road",
+    ],
+  },
+  {
+    zone: "East Pune",
+    areas: [
+      "Kharadi",
+      "Viman Nagar",
+      "Kalyani Nagar",
+      "Hadapsar",
+      "Magarpatta",
+      "Mundhwa",
+      "Wagholi",
+      "Manjari",
+      "Koregaon Park Annexe",
+      "Chandan Nagar",
+      "Vadgaon Sheri",
+      "Yerawada",
+      "Dhanori",
+      "Lohegaon",
+    ],
+  },
+  {
+    zone: "South Pune",
+    areas: [
+      "Katraj",
+      "Bibwewadi",
+      "Kondhwa",
+      "NIBM Road",
+      "Wanowrie",
+      "Wanwadi",
+      "Undri",
+      "Pisoli",
+      "Mohammedwadi",
+      "Dhankawadi",
+      "Ambegaon",
+      "Dhayari",
+      "Sinhagad Road",
+      "Narhe",
+      "Satara Road",
+    ],
+  },
+  {
+    zone: "North Pune",
+    areas: [
+      "Vishrantwadi",
+      "Tingre Nagar",
+      "Dighi",
+      "Bhosari",
+      "Charholi",
+      "Alandi",
+      "Moshi",
+      "Chikhali",
+      "Dhanori",
+    ],
+  },
+  {
+    zone: "PCMC / North-West Pune",
+    areas: [
+      "Pimpri",
+      "Chinchwad",
+      "Nigdi",
+      "Akurdi",
+      "Wakad",
+      "Hinjewadi",
+      "Pimple Saudagar",
+      "Pimple Nilakh",
+      "Pimple Gurav",
+      "Ravet",
+      "Punawale",
+      "Tathawade",
+      "Thergaon",
+      "Rahatani",
+      "Talegaon Dabhade",
+    ],
+  },
+];
 
 const contactFaqs = [
   {
@@ -29,17 +141,46 @@ const contactFaqs = [
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [showLocationSuggestions, setShowLocationSuggestions] = useState(false);
+  const [filterLocationByInput, setFilterLocationByInput] = useState(false);
+  const locationWrapperRef = useRef<HTMLDivElement>(null);
 
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
-    city: "Pune - Kothrud / Erandwane / Karve Road",
+    city: "",
     propertyType: "Luxury Apartment",
     budget: "",
     meetingType: "In-Person Studio Visit",
     message: "",
   });
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (locationWrapperRef.current && !locationWrapperRef.current.contains(event.target as Node)) {
+        setShowLocationSuggestions(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const locationQuery = filterLocationByInput ? formData.city.trim().toLowerCase() : "";
+  const filteredLocationZones = puneLocationZones
+    .map((group) => {
+      const zoneMatches = group.zone.toLowerCase().includes(locationQuery);
+      const matchingAreas =
+        !locationQuery || zoneMatches
+          ? group.areas
+          : group.areas.filter(
+              (area) =>
+                area.toLowerCase().includes(locationQuery) ||
+                `${area}, ${group.zone}`.toLowerCase().includes(locationQuery)
+            );
+      return { ...group, areas: matchingAreas };
+    })
+    .filter((group) => group.areas.length > 0);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -57,7 +198,7 @@ export default function ContactPage() {
           </>
         }
         subtitle="Schedule a private consultation with our Principal Architects. Experience the fabrics, natural stones, and lighting in person at our studios."
-        bgImage="/images/locations_studio.jpg"
+        bgImage="/images/contact-hero.jpg"
         primaryCta={{ label: "FILL INQUIRY FORM", href: "#inquiry-form" }}
         secondaryCta={{ label: "OUR STUDIOS", href: "/locations" }}
       />
@@ -66,7 +207,7 @@ export default function ContactPage() {
       <MarqueeTicker text="Direct Senior Architect Consultation ✦ Guaranteed Fixed Pricing ✦ In-Studio Material Review ✦ Nationwide Presence ✦" />
 
       {/* ═══════════════ INQUIRY FORM & STUDIO CONTACT ═══════════════ */}
-      <section id="inquiry-form" className="responsive-section" style={{ background: "#0d0d0d", color: "#fff" }}>
+      <section id="inquiry-form" className="responsive-section" style={{ background: "var(--bg-page, #ffffff)", color: "var(--text-primary, #121212)" }}>
         <div className="responsive-two-col site-max-width" style={{ alignItems: "start" }}>
           {/* Form Side */}
           <div>
@@ -74,10 +215,10 @@ export default function ContactPage() {
               <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "1rem" }}>
                 [ Private Consultation ]
               </span>
-              <h2 className="serif" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", fontWeight: 400, lineHeight: 1.15, marginBottom: "1.5rem" }}>
+              <h2 className="serif" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", fontWeight: 400, lineHeight: 1.15, marginBottom: "1.5rem", color: "var(--text-primary, #121212)" }}>
                 Tell Us About<br /><em>Your Space</em>
               </h2>
-              <p style={{ color: "#aaa", fontSize: "0.98rem", lineHeight: 1.8, marginBottom: "3rem" }}>
+              <p style={{ color: "var(--text-secondary, #555)", fontSize: "0.98rem", lineHeight: 1.8, marginBottom: "3rem" }}>
                 Complete the brief form below and our Senior Architect will review your requirements and reach out within 24 business hours.
               </p>
             </Reveal>
@@ -87,7 +228,7 @@ export default function ContactPage() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 style={{
-                  background: "#161616",
+                  background: "var(--bg-card, #ffffff)",
                   border: "1px solid #e8651c",
                   padding: "4rem 3rem",
                   textAlign: "center",
@@ -97,14 +238,14 @@ export default function ContactPage() {
                 <div style={{ width: "70px", height: "70px", borderRadius: "50%", background: "#e8651c", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 1.5rem", color: "#fff" }}>
                   <CheckCircle2 size={36} />
                 </div>
-                <h3 className="serif" style={{ fontSize: "2.2rem", marginBottom: "1rem" }}>
+                <h3 className="serif" style={{ fontSize: "2.2rem", marginBottom: "1rem", color: "var(--text-primary, #121212)" }}>
                   Inquiry Received
                 </h3>
-                <p style={{ color: "#ccc", fontSize: "1.05rem", maxWidth: "450px", margin: "0 auto 2rem", lineHeight: 1.7 }}>
+                <p style={{ color: "var(--text-secondary, #555)", fontSize: "1.05rem", maxWidth: "450px", margin: "0 auto 2rem", lineHeight: 1.7 }}>
                   Thank you, <strong>{formData.name}</strong>. Our Senior Architect for <strong>{formData.city}</strong> will contact you at <strong>{formData.phone}</strong> to confirm your <strong>{formData.meetingType}</strong>.
                 </p>
                 <button
-                  className="btn-ghost"
+                  className="btn-ghost-theme"
                   onClick={() => setSubmitted(false)}
                 >
                   SEND ANOTHER MESSAGE
@@ -114,7 +255,7 @@ export default function ContactPage() {
               <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1.8rem" }}>
                 <div className="responsive-form-grid">
                   <div>
-                    <label style={{ fontSize: "0.72rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "#888", display: "block", marginBottom: "0.6rem" }}>
+                    <label style={{ fontSize: "0.72rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--text-muted, #666)", display: "block", marginBottom: "0.6rem" }}>
                       Your Full Name *
                     </label>
                     <input
@@ -128,7 +269,7 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label style={{ fontSize: "0.72rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "#888", display: "block", marginBottom: "0.6rem" }}>
+                    <label style={{ fontSize: "0.72rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--text-muted, #666)", display: "block", marginBottom: "0.6rem" }}>
                       Email Address *
                     </label>
                     <input
@@ -144,7 +285,7 @@ export default function ContactPage() {
 
                 <div className="responsive-form-grid">
                   <div>
-                    <label style={{ fontSize: "0.72rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "#888", display: "block", marginBottom: "0.6rem" }}>
+                    <label style={{ fontSize: "0.72rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--text-muted, #666)", display: "block", marginBottom: "0.6rem" }}>
                       Phone / WhatsApp Number *
                     </label>
                     <input
@@ -157,30 +298,148 @@ export default function ContactPage() {
                     />
                   </div>
 
-                  <div>
-                    <label style={{ fontSize: "0.72rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "#888", display: "block", marginBottom: "0.6rem" }}>
+                  <div
+                    ref={locationWrapperRef}
+                    style={{ position: "relative" }}
+                    onBlur={(e) => {
+                      if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                        setShowLocationSuggestions(false);
+                      }
+                    }}
+                  >
+                    <label style={{ fontSize: "0.72rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--text-muted, #666)", display: "block", marginBottom: "0.6rem" }}>
                       City / Property Location *
                     </label>
-                    <select
-                      className="luxury-select"
-                      value={formData.city}
-                      onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    >
-                      <option value="Pune - Kothrud / Erandwane / Karve Road">Pune (Kothrud / Erandwane / Karve Rd)</option>
-                      <option value="Pune - Koregaon Park / Kalyani Nagar">Pune (Koregaon Park / Kalyani Nagar / Boat Club)</option>
-                      <option value="Pune - Baner / Balewadi / Aundh">Pune (Baner / Balewadi / Aundh)</option>
-                      <option value="Pune - Shivaji Nagar / Model Colony / Prabhat Rd">Pune (Shivaji Nagar / Model Colony / Prabhat Rd)</option>
-                      <option value="Pune - Viman Nagar / Kharadi / Magarpatta">Pune (Viman Nagar / Kharadi / Magarpatta)</option>
-                      <option value="Pune - Hinjawadi / Wakad / Bavdhan">Pune (Hinjawadi / Wakad / Bavdhan)</option>
-                      <option value="Pune Surrounds / Lonavala / Khandala">Pune Surrounds (Lonavala / Khandala Villa)</option>
-                      <option value="Overseas / NRI (Building in Pune)">International / NRI Client (Building in Pune)</option>
-                    </select>
+                    <div style={{ position: "relative" }}>
+                      <input
+                        type="text"
+                        required
+                        autoComplete="off"
+                        placeholder="Type city / Pune area (e.g. Kothrud, Baner)"
+                        className="luxury-input"
+                        style={{ paddingRight: "2.4rem" }}
+                        value={formData.city}
+                        onFocus={() => {
+                          setShowLocationSuggestions(true);
+                          setFilterLocationByInput(false);
+                        }}
+                        onChange={(e) => {
+                          setFormData({ ...formData, city: e.target.value });
+                          setFilterLocationByInput(true);
+                          setShowLocationSuggestions(true);
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === "Escape") setShowLocationSuggestions(false);
+                        }}
+                      />
+                      <button
+                        type="button"
+                        aria-label="Toggle location suggestions"
+                        onClick={() => {
+                          setFilterLocationByInput(false);
+                          setShowLocationSuggestions((prev) => !prev);
+                        }}
+                        style={{
+                          position: "absolute",
+                          right: "0.75rem",
+                          top: "50%",
+                          transform: `translateY(-50%) ${showLocationSuggestions ? "rotate(180deg)" : "rotate(0deg)"}`,
+                          background: "none",
+                          border: "none",
+                          color: "var(--text-muted, #666)",
+                          cursor: "pointer",
+                          display: "flex",
+                          alignItems: "center",
+                          padding: "0.2rem",
+                          transition: "transform 0.2s ease",
+                        }}
+                      >
+                        <ChevronDown size={16} />
+                      </button>
+                    </div>
+
+                    {showLocationSuggestions && filteredLocationZones.length > 0 && (
+                      <div
+                        role="listbox"
+                        aria-label="Pune property location suggestions"
+                        style={{
+                          position: "absolute",
+                          top: "100%",
+                          left: 0,
+                          right: 0,
+                          zIndex: 40,
+                          marginTop: "4px",
+                          maxHeight: "260px",
+                          overflowY: "auto",
+                          background: "var(--bg-card, #ffffff)",
+                          border: "1px solid var(--border-medium)",
+                          borderRadius: "4px",
+                          boxShadow: "0 18px 40px rgba(0,0,0,0.16)",
+                        }}
+                      >
+                        {filteredLocationZones.map((group) => (
+                          <div key={group.zone}>
+                            <div
+                              style={{
+                                position: "sticky",
+                                top: 0,
+                                padding: "0.45rem 0.9rem",
+                                fontSize: "0.66rem",
+                                fontWeight: 700,
+                                letterSpacing: "1.5px",
+                                textTransform: "uppercase",
+                                color: "#e8651c",
+                                background: "var(--bg-surface-elevated)",
+                                borderBottom: "1px solid var(--border-subtle)",
+                              }}
+                            >
+                              {group.zone}
+                            </div>
+                            {group.areas.map((area) => {
+                              const suggestionValue = `${area}, ${group.zone}`;
+                              const isSelected = formData.city === suggestionValue;
+                              return (
+                                <button
+                                  key={`${group.zone}-${area}`}
+                                  type="button"
+                                  role="option"
+                                  aria-selected={isSelected}
+                                  onMouseDown={(e) => {
+                                    e.preventDefault();
+                                    setFormData({ ...formData, city: suggestionValue });
+                                    setFilterLocationByInput(false);
+                                    setShowLocationSuggestions(false);
+                                  }}
+                                  style={{
+                                    width: "100%",
+                                    textAlign: "left",
+                                    padding: "0.55rem 0.9rem",
+                                    background: isSelected ? "rgba(232, 101, 28, 0.12)" : "transparent",
+                                    border: "none",
+                                    borderBottom: "1px solid var(--border-subtle)",
+                                    color: isSelected ? "#e8651c" : "var(--text-primary, #121212)",
+                                    fontSize: "0.86rem",
+                                    cursor: "pointer",
+                                    display: "flex",
+                                    justifyContent: "space-between",
+                                    alignItems: "center",
+                                  }}
+                                >
+                                  <span>{area}</span>
+                                  <span style={{ fontSize: "0.7rem", color: "var(--text-muted, #666)" }}>{group.zone}</span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
 
                 <div className="responsive-form-grid">
                   <div>
-                    <label style={{ fontSize: "0.72rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "#888", display: "block", marginBottom: "0.6rem" }}>
+                    <label style={{ fontSize: "0.72rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--text-muted, #666)", display: "block", marginBottom: "0.6rem" }}>
                       Property Scope *
                     </label>
                     <select
@@ -197,7 +456,7 @@ export default function ContactPage() {
                   </div>
 
                   <div>
-                    <label style={{ fontSize: "0.72rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "#888", display: "block", marginBottom: "0.6rem" }}>
+                    <label style={{ fontSize: "0.72rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--text-muted, #666)", display: "block", marginBottom: "0.6rem" }}>
                       Your Interior Budget
                     </label>
                     <input
@@ -211,7 +470,7 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <label style={{ fontSize: "0.72rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "#888", display: "block", marginBottom: "0.6rem" }}>
+                  <label style={{ fontSize: "0.72rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--text-muted, #666)", display: "block", marginBottom: "0.6rem" }}>
                     Preferred Consultation Mode
                   </label>
                   <div className="responsive-grid-3">
@@ -222,9 +481,9 @@ export default function ContactPage() {
                         onClick={() => setFormData({ ...formData, meetingType: m })}
                         style={{
                           padding: "0.9rem",
-                          border: formData.meetingType === m ? "1px solid #e8651c" : "1px solid rgba(255,255,255,0.12)",
-                          background: formData.meetingType === m ? "rgba(232, 101, 28, 0.15)" : "transparent",
-                          color: formData.meetingType === m ? "#fff" : "#aaa",
+                          border: formData.meetingType === m ? "1px solid #e8651c" : "1px solid var(--border-medium)",
+                          background: formData.meetingType === m ? "rgba(232, 101, 28, 0.12)" : "transparent",
+                          color: formData.meetingType === m ? "var(--text-primary)" : "var(--text-secondary)",
                           cursor: "pointer",
                           fontSize: "0.78rem",
                           letterSpacing: "0.5px",
@@ -238,7 +497,7 @@ export default function ContactPage() {
                 </div>
 
                 <div>
-                  <label style={{ fontSize: "0.72rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "#888", display: "block", marginBottom: "0.6rem" }}>
+                  <label style={{ fontSize: "0.72rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--text-muted, #666)", display: "block", marginBottom: "0.6rem" }}>
                     Project Notes & Timeline Preferences
                   </label>
                   <textarea
@@ -265,11 +524,11 @@ export default function ContactPage() {
           {/* Contact Details Side */}
           <div style={{ display: "flex", flexDirection: "column", gap: "3rem" }}>
             <Reveal direction="right">
-              <div style={{ background: "#141414", border: "1px solid rgba(255,255,255,0.08)", padding: "3rem", borderRadius: "4px" }}>
+              <div style={{ background: "var(--bg-card, #ffffff)", border: "1px solid var(--border-subtle, rgba(0,0,0,0.08))", padding: "3rem", borderRadius: "4px" }}>
                 <span style={{ fontSize: "0.72rem", letterSpacing: "2.5px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "1.2rem" }}>
                   Direct Atelier Contact
                 </span>
-                <h3 className="serif" style={{ fontSize: "2rem", marginBottom: "2rem", fontWeight: 400 }}>
+                <h3 className="serif" style={{ fontSize: "2rem", marginBottom: "2rem", fontWeight: 400, color: "var(--text-primary, #121212)" }}>
                   We Are At Your Service
                 </h3>
 
@@ -279,15 +538,15 @@ export default function ContactPage() {
                       <Phone size={18} color="#e8651c" />
                     </div>
                     <div>
-                      <span style={{ fontSize: "0.72rem", color: "#777", letterSpacing: "1.5px", textTransform: "uppercase", display: "block", marginBottom: "0.5rem" }}>Direct Phone Lines</span>
+                      <span style={{ fontSize: "0.72rem", color: "var(--text-muted, #666)", letterSpacing: "1.5px", textTransform: "uppercase", display: "block", marginBottom: "0.5rem" }}>Direct Phone Lines</span>
                       <div style={{ display: "flex", flexDirection: "column", gap: "0.55rem" }}>
                         <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", flexWrap: "wrap" }}>
                           <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
                             <Phone size={15} color="#e8651c" />
                             <WhatsAppIcon size={15} color="#25D366" />
                           </span>
-                          <a href="tel:+919970180947" style={{ color: "#fff", fontSize: "1.05rem", fontWeight: 500, display: "block", textDecoration: "none" }}>+91 99701 80947</a>
-                          <span style={{ fontSize: "0.7rem", color: "#25D366", background: "rgba(37, 211, 102, 0.14)", padding: "2px 7px", borderRadius: "3px", fontWeight: 500 }}>
+                          <a href="tel:+919970180947" style={{ color: "var(--text-primary, #121212)", fontSize: "1.05rem", fontWeight: 500, display: "block", textDecoration: "none" }}>+91 99701 80947</a>
+                          <span style={{ fontSize: "0.7rem", color: "#15803d", background: "rgba(37, 211, 102, 0.14)", padding: "2px 7px", borderRadius: "3px", fontWeight: 600 }}>
                             Call &amp; WhatsApp
                           </span>
                         </div>
@@ -295,13 +554,13 @@ export default function ContactPage() {
                           <span style={{ display: "inline-flex", alignItems: "center" }}>
                             <Phone size={15} color="#e8651c" />
                           </span>
-                          <a href="tel:+918999923438" style={{ color: "#fff", fontSize: "1.05rem", fontWeight: 500, display: "block", textDecoration: "none" }}>+91 89999 23438</a>
-                          <span style={{ fontSize: "0.7rem", color: "#aaa", background: "rgba(255, 255, 255, 0.08)", padding: "2px 7px", borderRadius: "3px", fontWeight: 500 }}>
+                          <a href="tel:+918999923438" style={{ color: "var(--text-primary, #121212)", fontSize: "1.05rem", fontWeight: 500, display: "block", textDecoration: "none" }}>+91 89999 23438</a>
+                          <span style={{ fontSize: "0.7rem", color: "var(--text-muted, #666)", background: "var(--bg-surface-elevated)", padding: "2px 7px", borderRadius: "3px", fontWeight: 500 }}>
                             Call Only
                           </span>
                         </div>
                       </div>
-                      <p style={{ color: "#777", fontSize: "0.8rem", marginTop: "0.5rem" }}>Available Mon – Sat, 10:00 AM – 7:00 PM</p>
+                      <p style={{ color: "var(--text-muted, #666)", fontSize: "0.8rem", marginTop: "0.5rem" }}>Available Mon – Sat, 10:00 AM – 7:00 PM</p>
                     </div>
                   </div>
 
@@ -310,11 +569,11 @@ export default function ContactPage() {
                       <MessageCircle size={18} color="#e8651c" />
                     </div>
                     <div>
-                      <span style={{ fontSize: "0.72rem", color: "#777", letterSpacing: "1.5px", textTransform: "uppercase", display: "block", marginBottom: "0.3rem" }}>Instant WhatsApp Concierge</span>
-                      <a href="https://wa.me/919970180947" target="_blank" rel="noopener noreferrer" style={{ color: "#25D366", fontSize: "1.05rem", fontWeight: 500 }}>
+                      <span style={{ fontSize: "0.72rem", color: "var(--text-muted, #666)", letterSpacing: "1.5px", textTransform: "uppercase", display: "block", marginBottom: "0.3rem" }}>Instant WhatsApp Concierge</span>
+                      <a href="https://wa.me/919970180947" target="_blank" rel="noopener noreferrer" style={{ color: "#15803d", fontSize: "1.05rem", fontWeight: 600 }}>
                         Chat with Design Concierge &nbsp;↗
                       </a>
-                      <p style={{ color: "#777", fontSize: "0.8rem", marginTop: "0.2rem" }}>Average response within 15 minutes</p>
+                      <p style={{ color: "var(--text-muted, #666)", fontSize: "0.8rem", marginTop: "0.2rem" }}>Average response within 15 minutes</p>
                     </div>
                   </div>
 
@@ -323,9 +582,9 @@ export default function ContactPage() {
                       <Mail size={18} color="#e8651c" />
                     </div>
                     <div>
-                      <span style={{ fontSize: "0.72rem", color: "#777", letterSpacing: "1.5px", textTransform: "uppercase", display: "block", marginBottom: "0.3rem" }}>Architectural Proposals</span>
-                      <a href="mailto:design@vividinteriorspune.com" style={{ color: "#fff", fontSize: "1.05rem" }}>design@vividinteriorspune.com</a>
-                      <p style={{ color: "#777", fontSize: "0.8rem", marginTop: "0.2rem" }}>Send architectural plans / drawings directly</p>
+                      <span style={{ fontSize: "0.72rem", color: "var(--text-muted, #666)", letterSpacing: "1.5px", textTransform: "uppercase", display: "block", marginBottom: "0.3rem" }}>Architectural Proposals</span>
+                      <a href="mailto:design@vividinteriorspune.com" style={{ color: "var(--text-primary, #121212)", fontSize: "1.05rem" }}>design@vividinteriorspune.com</a>
+                      <p style={{ color: "var(--text-muted, #666)", fontSize: "0.8rem", marginTop: "0.2rem" }}>Send architectural plans / drawings directly</p>
                     </div>
                   </div>
 
@@ -334,8 +593,8 @@ export default function ContactPage() {
                       <MapPin size={18} color="#e8651c" />
                     </div>
                     <div>
-                      <span style={{ fontSize: "0.72rem", color: "#777", letterSpacing: "1.5px", textTransform: "uppercase", display: "block", marginBottom: "0.3rem" }}>Flagship Headquarters</span>
-                      <p style={{ color: "#ddd", fontSize: "0.92rem", lineHeight: 1.6 }}>B8, New Meenal Society, Nal stop chowk, Karve Road, Erandwane, Pune, Maharashtra 411004.</p>
+                      <span style={{ fontSize: "0.72rem", color: "var(--text-muted, #666)", letterSpacing: "1.5px", textTransform: "uppercase", display: "block", marginBottom: "0.3rem" }}>Flagship Headquarters</span>
+                      <p style={{ color: "var(--text-secondary, #404040)", fontSize: "0.92rem", lineHeight: 1.6 }}>B8, New Meenal Society, Nal stop chowk, Karve Road, Erandwane, Pune, Maharashtra 411004.</p>
                     </div>
                   </div>
                 </div>
@@ -344,16 +603,16 @@ export default function ContactPage() {
 
             {/* Studio Hours Card */}
             <Reveal direction="right" delay={0.15}>
-              <div style={{ background: "#141414", border: "1px solid rgba(255,255,255,0.08)", padding: "2.5rem", borderRadius: "4px" }}>
+              <div style={{ background: "var(--bg-card, #ffffff)", border: "1px solid var(--border-subtle, rgba(0,0,0,0.08))", padding: "2.5rem", borderRadius: "4px" }}>
                 <span style={{ fontSize: "0.72rem", letterSpacing: "2.5px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "1rem" }}>
                   Visiting Hours
                 </span>
-                <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid rgba(255,255,255,0.06)", paddingBottom: "1rem", marginBottom: "1rem" }}>
-                  <span style={{ color: "#aaa" }}>Monday – Saturday</span>
-                  <strong style={{ color: "#fff" }}>10:00 AM – 7:00 PM</strong>
+                <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid var(--border-subtle)", paddingBottom: "1rem", marginBottom: "1rem" }}>
+                  <span style={{ color: "var(--text-secondary, #555)" }}>Monday – Saturday</span>
+                  <strong style={{ color: "var(--text-primary, #121212)" }}>10:00 AM – 7:00 PM</strong>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
-                  <span style={{ color: "#aaa" }}>Sunday</span>
+                  <span style={{ color: "var(--text-secondary, #555)" }}>Sunday</span>
                   <span style={{ color: "#e8651c" }}>By Advance Appointment</span>
                 </div>
               </div>
@@ -361,11 +620,11 @@ export default function ContactPage() {
 
             {/* Official Social Media Card */}
             <Reveal direction="right" delay={0.25}>
-              <div style={{ background: "#141414", border: "1px solid rgba(255,255,255,0.08)", padding: "2.5rem", borderRadius: "4px" }}>
+              <div style={{ background: "var(--bg-card, #ffffff)", border: "1px solid var(--border-subtle, rgba(0,0,0,0.08))", padding: "2.5rem", borderRadius: "4px" }}>
                 <span style={{ fontSize: "0.72rem", letterSpacing: "2.5px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "1rem" }}>
                   Connect on Social Media
                 </span>
-                <p style={{ color: "#888", fontSize: "0.85rem", lineHeight: 1.6, marginBottom: "1.5rem" }}>
+                <p style={{ color: "var(--text-muted, #666)", fontSize: "0.85rem", lineHeight: 1.6, marginBottom: "1.5rem" }}>
                   Explore daily on-site carpentry, design ideation, and completed homes across Pune.
                 </p>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.8rem" }}>
@@ -379,8 +638,8 @@ export default function ContactPage() {
                       gap: "0.6rem",
                       padding: "0.85rem 1rem",
                       borderRadius: "4px",
-                      border: "1px solid rgba(255,255,255,0.12)",
-                      color: "#fff",
+                      border: "1px solid var(--border-medium)",
+                      color: "var(--text-primary, #121212)",
                       textDecoration: "none",
                       fontSize: "0.78rem",
                       transition: "all 0.2s",
@@ -390,8 +649,8 @@ export default function ContactPage() {
                       e.currentTarget.style.color = "#e8651c";
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = "rgba(255,255,255,0.12)";
-                      e.currentTarget.style.color = "#fff";
+                      e.currentTarget.style.borderColor = "var(--border-medium)";
+                      e.currentTarget.style.color = "var(--text-primary)";
                     }}
                   >
                     <InstagramIcon size={16} color="#e8651c" />
@@ -408,8 +667,8 @@ export default function ContactPage() {
                       gap: "0.6rem",
                       padding: "0.85rem 1rem",
                       borderRadius: "4px",
-                      border: "1px solid rgba(255,255,255,0.12)",
-                      color: "#fff",
+                      border: "1px solid var(--border-medium)",
+                      color: "var(--text-primary, #121212)",
                       textDecoration: "none",
                       fontSize: "0.78rem",
                       transition: "all 0.2s",
@@ -419,8 +678,8 @@ export default function ContactPage() {
                       e.currentTarget.style.color = "#1877F2";
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = "rgba(255,255,255,0.12)";
-                      e.currentTarget.style.color = "#fff";
+                      e.currentTarget.style.borderColor = "var(--border-medium)";
+                      e.currentTarget.style.color = "var(--text-primary)";
                     }}
                   >
                     <FacebookIcon size={16} color="#1877F2" />
@@ -437,8 +696,8 @@ export default function ContactPage() {
                       gap: "0.6rem",
                       padding: "0.85rem 1rem",
                       borderRadius: "4px",
-                      border: "1px solid rgba(255,255,255,0.12)",
-                      color: "#fff",
+                      border: "1px solid var(--border-medium)",
+                      color: "var(--text-primary, #121212)",
                       textDecoration: "none",
                       fontSize: "0.78rem",
                       transition: "all 0.2s",
@@ -448,8 +707,8 @@ export default function ContactPage() {
                       e.currentTarget.style.color = "#FF0000";
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = "rgba(255,255,255,0.12)";
-                      e.currentTarget.style.color = "#fff";
+                      e.currentTarget.style.borderColor = "var(--border-medium)";
+                      e.currentTarget.style.color = "var(--text-primary)";
                     }}
                   >
                     <YoutubeIcon size={16} color="#FF0000" />
@@ -466,8 +725,8 @@ export default function ContactPage() {
                       gap: "0.6rem",
                       padding: "0.85rem 1rem",
                       borderRadius: "4px",
-                      border: "1px solid rgba(255,255,255,0.12)",
-                      color: "#fff",
+                      border: "1px solid var(--border-medium)",
+                      color: "var(--text-primary, #121212)",
                       textDecoration: "none",
                       fontSize: "0.78rem",
                       transition: "all 0.2s",
@@ -477,8 +736,8 @@ export default function ContactPage() {
                       e.currentTarget.style.color = "#25D366";
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = "rgba(255,255,255,0.12)";
-                      e.currentTarget.style.color = "#fff";
+                      e.currentTarget.style.borderColor = "var(--border-medium)";
+                      e.currentTarget.style.color = "var(--text-primary)";
                     }}
                   >
                     <WhatsAppIcon size={16} color="#25D366" />

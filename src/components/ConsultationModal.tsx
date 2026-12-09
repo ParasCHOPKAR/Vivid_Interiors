@@ -229,8 +229,8 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                 style={{
                   padding: "4rem 3rem",
                   textAlign: "center",
-                  background: "#0d0d0d",
-                  color: "#fff",
+                  background: "var(--bg-modal-surface)",
+                  color: "var(--text-primary)",
                 }}
               >
                 <div
@@ -264,13 +264,13 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                   [ Request Received · Ref #{refId} ]
                 </span>
 
-                <h3 className="serif" style={{ fontSize: "clamp(2rem, 4vw, 2.8rem)", marginBottom: "1rem" }}>
+                <h3 className="serif" style={{ fontSize: "clamp(2rem, 4vw, 2.8rem)", marginBottom: "1rem", color: "var(--text-primary)" }}>
                   Your Call Request is Confirmed!
                 </h3>
 
                 <p
                   style={{
-                    color: "#ccc",
+                    color: "var(--text-secondary)",
                     fontSize: "1rem",
                     maxWidth: "540px",
                     margin: "0 auto 2rem",
@@ -284,8 +284,8 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                 {/* Appointment Card */}
                 <div
                   style={{
-                    background: "rgba(255,255,255,0.04)",
-                    border: "1px solid rgba(255,255,255,0.1)",
+                    background: "var(--bg-modal-card)",
+                    border: "1px solid var(--border-subtle)",
                     borderRadius: "8px",
                     padding: "1.5rem 2rem",
                     maxWidth: "520px",
@@ -295,25 +295,25 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                 >
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.2rem", fontSize: "0.88rem" }}>
                     <div>
-                      <span style={{ color: "#888", display: "block", fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "1px" }}>
+                      <span style={{ color: "var(--text-muted)", display: "block", fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "1px" }}>
                         Scheduled Date
                       </span>
-                      <strong style={{ color: "#fff" }}>{selectedDateFormattedSimple}</strong>
+                      <strong style={{ color: "var(--text-primary)" }}>{selectedDateFormattedSimple}</strong>
                     </div>
                     <div>
-                      <span style={{ color: "#888", display: "block", fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "1px" }}>
+                      <span style={{ color: "var(--text-muted)", display: "block", fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "1px" }}>
                         Time &amp; Duration
                       </span>
                       <strong style={{ color: "#e8651c" }}>{selectedSlot} ({selectedDuration})</strong>
                     </div>
                     <div>
-                      <span style={{ color: "#888", display: "block", fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "1px" }}>
+                      <span style={{ color: "var(--text-muted)", display: "block", fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "1px" }}>
                         Contact Number
                       </span>
-                      <span style={{ color: "#fff" }}>{phone}</span>
+                      <span style={{ color: "var(--text-primary)" }}>{phone}</span>
                     </div>
                     <div>
-                      <span style={{ color: "#888", display: "block", fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "1px" }}>
+                      <span style={{ color: "var(--text-muted)", display: "block", fontSize: "0.72rem", textTransform: "uppercase", letterSpacing: "1px" }}>
                         Response Time
                       </span>
                       <span style={{ color: "#25d366", fontWeight: 600 }}>Within 24 Hours</span>
@@ -324,9 +324,9 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                     style={{
                       marginTop: "1.2rem",
                       paddingTop: "1rem",
-                      borderTop: "1px solid rgba(255,255,255,0.08)",
+                      borderTop: "1px solid var(--border-subtle)",
                       fontSize: "0.8rem",
-                      color: "#aaa",
+                      color: "var(--text-secondary)",
                       display: "flex",
                       alignItems: "center",
                       gap: "0.5rem",
@@ -369,9 +369,9 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                       alignItems: "center",
                       gap: "0.6rem",
                       padding: "0.9rem 1.8rem",
-                      background: "rgba(255,255,255,0.08)",
-                      border: "1px solid rgba(255,255,255,0.2)",
-                      color: "#fff",
+                      background: "var(--bg-surface-elevated)",
+                      border: "1px solid var(--border-medium)",
+                      color: "var(--text-primary)",
                       borderRadius: "4px",
                       cursor: "pointer",
                       fontSize: "0.8rem",
@@ -399,12 +399,13 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                 <div
                   className="modal-left"
                   style={{
-                    background: "#111",
-                    color: "#fff",
+                    background: "var(--bg-modal-card)",
+                    color: "var(--text-primary)",
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
                     padding: "2.4rem 2rem",
+                    borderRight: "1px solid var(--border-subtle)",
                   }}
                 >
                   <div>
@@ -426,7 +427,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                         V
                       </div>
                       <div>
-                        <h3 className="serif" style={{ fontSize: "1.3rem", margin: 0, color: "#fff" }}>
+                        <h3 className="serif" style={{ fontSize: "1.3rem", margin: 0, color: "var(--text-primary)" }}>
                           Request a Call
                         </h3>
                         <span style={{ fontSize: "0.68rem", color: "#e8651c", letterSpacing: "1.5px", textTransform: "uppercase", fontWeight: 600 }}>
@@ -435,7 +436,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                       </div>
                     </div>
 
-                    <p style={{ fontSize: "0.8rem", color: "#aaa", lineHeight: 1.5, marginBottom: "1.4rem" }}>
+                    <p style={{ fontSize: "0.8rem", color: "var(--text-secondary)", lineHeight: 1.5, marginBottom: "1.4rem" }}>
                       Select your preferred date &amp; slot. Our principal architect will connect directly with no vendor middle-men.
                     </p>
 
@@ -454,9 +455,9 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                         onClick={handlePrevMonth}
                         disabled={!canGoPrev}
                         style={{
-                          background: "rgba(255,255,255,0.06)",
-                          border: "none",
-                          color: canGoPrev ? "#e8651c" : "#333",
+                          background: "var(--bg-surface-elevated)",
+                          border: "1px solid var(--border-subtle)",
+                          color: canGoPrev ? "#e8651c" : "var(--text-faint)",
                           cursor: canGoPrev ? "pointer" : "default",
                           borderRadius: "4px",
                           width: "28px",
@@ -472,7 +473,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                       <div
                         style={{
                           fontSize: "0.88rem",
-                          color: "#fff",
+                          color: "var(--text-primary)",
                           fontWeight: 600,
                           letterSpacing: "0.5px",
                         }}
@@ -483,8 +484,8 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                         type="button"
                         onClick={handleNextMonth}
                         style={{
-                          background: "rgba(255,255,255,0.06)",
-                          border: "none",
+                          background: "var(--bg-surface-elevated)",
+                          border: "1px solid var(--border-subtle)",
                           color: "#e8651c",
                           cursor: "pointer",
                           borderRadius: "4px",
@@ -543,16 +544,16 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                   {/* Summary card at bottom of left column */}
                   <div
                     style={{
-                      background: "rgba(255,255,255,0.04)",
-                      border: "1px solid rgba(255,255,255,0.08)",
+                      background: "var(--bg-surface-elevated)",
+                      border: "1px solid var(--border-subtle)",
                       borderRadius: "6px",
                       padding: "0.85rem 1rem",
                       marginTop: "1.2rem",
                       fontSize: "0.78rem",
                     }}
                   >
-                    <div style={{ color: "#aaa", marginBottom: "0.2rem" }}>Selected Appointment:</div>
-                    <div style={{ color: "#fff", fontWeight: 600 }}>
+                    <div style={{ color: "var(--text-muted)", marginBottom: "0.2rem" }}>Selected Appointment:</div>
+                    <div style={{ color: "var(--text-primary)", fontWeight: 600 }}>
                       {selectedDateFormattedSimple} &nbsp;·&nbsp; <span style={{ color: "#e8651c" }}>{selectedSlot}</span>
                     </div>
                   </div>

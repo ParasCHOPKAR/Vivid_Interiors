@@ -160,8 +160,9 @@ export default function InstagramFeed() {
     <section
       style={{
         padding: "8rem 8%",
-        background: "var(--bg-dark-section, #0a0a0a)",
-        color: "#fff",
+        background: "var(--bg-dark-section, #f7f6f2)",
+        color: "var(--text-primary, #121212)",
+        borderTop: "1px solid var(--border-subtle, rgba(0,0,0,0.08))",
         position: "relative",
         overflow: "hidden",
       }}
@@ -202,14 +203,14 @@ export default function InstagramFeed() {
                   fontSize: "clamp(2.4rem, 4.5vw, 4rem)",
                   fontWeight: 400,
                   lineHeight: 1.12,
-                  color: "#fff",
+                  color: "var(--text-primary, #121212)",
                   marginBottom: "0.8rem",
                 }}
               >
                 Watch Our Craft in Motion
               </h2>
 
-              <p style={{ color: "#aaa", fontSize: "1rem", maxWidth: "620px", lineHeight: 1.7, margin: 0 }}>
+              <p style={{ color: "var(--text-secondary, #555)", fontSize: "1rem", maxWidth: "620px", lineHeight: 1.7, margin: 0 }}>
                 Directly from our official Instagram{" "}
                 <a
                   href="https://www.instagram.com/vivid_interiors_developers/"
@@ -283,9 +284,9 @@ export default function InstagramFeed() {
                   letterSpacing: "1.5px",
                   textDecoration: "none",
                   borderRadius: "4px",
-                  background: "rgba(255,255,255,0.06)",
-                  border: "1px solid rgba(255,255,255,0.15)",
-                  color: "#fff",
+                  background: "var(--bg-card, #ffffff)",
+                  border: "1px solid var(--border-medium, rgba(0,0,0,0.16))",
+                  color: "var(--text-primary, #121212)",
                   fontWeight: 600,
                   textTransform: "uppercase",
                 }}
@@ -300,8 +301,8 @@ export default function InstagramFeed() {
         {/* ═══════════════ PROFILE CALLOUT BANNER ═══════════════ */}
         <div
           style={{
-            background: "rgba(255,255,255,0.03)",
-            border: "1px solid rgba(255,255,255,0.08)",
+            background: "var(--bg-card, #ffffff)",
+            border: "1px solid var(--border-subtle, rgba(0,0,0,0.08))",
             borderRadius: "10px",
             padding: "1.2rem 2rem",
             marginBottom: "3rem",
@@ -330,11 +331,11 @@ export default function InstagramFeed() {
                   width: "100%",
                   height: "100%",
                   borderRadius: "50%",
-                  background: "#111",
+                  background: "var(--bg-card, #ffffff)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  color: "#fff",
+                  color: "var(--text-primary, #121212)",
                   fontWeight: 700,
                   fontSize: "1.2rem",
                 }}
@@ -348,13 +349,13 @@ export default function InstagramFeed() {
                   href="https://www.instagram.com/vivid_interiors_developers/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ color: "#fff", textDecoration: "none", fontWeight: 600, fontSize: "1rem" }}
+                  style={{ color: "var(--text-primary, #121212)", textDecoration: "none", fontWeight: 600, fontSize: "1rem" }}
                 >
                   vivid_interiors_developers
                 </a>
                 <span style={{ color: "#e8651c", fontSize: "0.85rem" }}>✓</span>
               </div>
-              <p style={{ margin: 0, fontSize: "0.8rem", color: "#888" }}>
+              <p style={{ margin: 0, fontSize: "0.8rem", color: "var(--text-muted, #666)" }}>
                 Vivid Interiors &amp; Developers Pune · 195+ Completed Sites · Nal Stop Chowk, Karve Road, Erandwane
               </p>
             </div>
@@ -662,13 +663,13 @@ export default function InstagramFeed() {
                   maxWidth: "920px",
                   height: "85vh",
                   maxHeight: "720px",
-                  background: "#111",
+                  background: "var(--bg-modal-surface, #ffffff)",
                   borderRadius: "12px",
-                  border: "1px solid rgba(255,255,255,0.15)",
+                  border: "1px solid var(--border-subtle, rgba(0,0,0,0.08))",
                   overflow: "hidden",
                   display: "grid",
                   gridTemplateColumns: "1.1fr 1fr",
-                  boxShadow: "0 30px 80px rgba(0,0,0,0.9)",
+                  boxShadow: "0 30px 80px rgba(0,0,0,0.45)",
                 }}
               >
                 {/* Close Button */}
@@ -753,8 +754,8 @@ export default function InstagramFeed() {
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
-                    background: "#111",
-                    color: "#fff",
+                    background: "var(--bg-card, #ffffff)",
+                    color: "var(--text-primary, #121212)",
                     overflowY: "auto",
                   }}
                 >
@@ -783,13 +784,13 @@ export default function InstagramFeed() {
                             href="https://www.instagram.com/vivid_interiors_developers/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            style={{ color: "#fff", textDecoration: "none" }}
+                            style={{ color: "var(--text-primary, #121212)", textDecoration: "none" }}
                           >
                             vivid_interiors_developers
                           </a>
                           <span style={{ color: "#e8651c" }}>✦</span>
                         </div>
-                        <span style={{ fontSize: "0.75rem", color: "#888" }}>
+                        <span style={{ fontSize: "0.75rem", color: "var(--text-muted, #666)" }}>
                           Vivid Interiors · Nal Stop Chowk, Pune
                         </span>
                       </div>
@@ -809,27 +810,27 @@ export default function InstagramFeed() {
                       {activeReel.tag}
                     </span>
 
-                    <h3 className="serif" style={{ fontSize: "1.6rem", fontWeight: 400, marginBottom: "1rem", lineHeight: 1.25 }}>
+                    <h3 className="serif" style={{ fontSize: "1.6rem", fontWeight: 400, marginBottom: "1rem", lineHeight: 1.25, color: "var(--text-primary, #121212)" }}>
                       {activeReel.title}
                     </h3>
 
-                    <p style={{ fontSize: "0.88rem", color: "#ccc", lineHeight: 1.7, marginBottom: "1.5rem" }}>
+                    <p style={{ fontSize: "0.88rem", color: "var(--text-secondary, #444)", lineHeight: 1.7, marginBottom: "1.5rem" }}>
                       {activeReel.caption}
                     </p>
 
                     {/* Stats pills */}
-                    <div style={{ display: "flex", gap: "1rem", padding: "1rem 0", borderTop: "1px solid rgba(255,255,255,0.08)", borderBottom: "1px solid rgba(255,255,255,0.08)", marginBottom: "1.5rem" }}>
+                    <div style={{ display: "flex", gap: "1rem", padding: "1rem 0", borderTop: "1px solid var(--border-subtle)", borderBottom: "1px solid var(--border-subtle)", marginBottom: "1.5rem" }}>
                       <div>
-                        <span style={{ display: "block", fontSize: "0.7rem", color: "#888", textTransform: "uppercase" }}>Total Plays</span>
-                        <strong style={{ fontSize: "1.1rem", color: "#fff" }}>{activeReel.views}</strong>
+                        <span style={{ display: "block", fontSize: "0.7rem", color: "var(--text-muted, #666)", textTransform: "uppercase" }}>Total Plays</span>
+                        <strong style={{ fontSize: "1.1rem", color: "var(--text-primary, #121212)" }}>{activeReel.views}</strong>
                       </div>
                       <div>
-                        <span style={{ display: "block", fontSize: "0.7rem", color: "#888", textTransform: "uppercase" }}>Likes</span>
+                        <span style={{ display: "block", fontSize: "0.7rem", color: "var(--text-muted, #666)", textTransform: "uppercase" }}>Likes</span>
                         <strong style={{ fontSize: "1.1rem", color: "#e8651c" }}>{activeReel.likes}</strong>
                       </div>
                       <div>
-                        <span style={{ display: "block", fontSize: "0.7rem", color: "#888", textTransform: "uppercase" }}>Comments</span>
-                        <strong style={{ fontSize: "1.1rem", color: "#fff" }}>{activeReel.comments}</strong>
+                        <span style={{ display: "block", fontSize: "0.7rem", color: "var(--text-muted, #666)", textTransform: "uppercase" }}>Comments</span>
+                        <strong style={{ fontSize: "1.1rem", color: "var(--text-primary, #121212)" }}>{activeReel.comments}</strong>
                       </div>
                     </div>
                   </div>
@@ -866,9 +867,9 @@ export default function InstagramFeed() {
                       }}
                       style={{
                         padding: "0.85rem",
-                        background: "rgba(255,255,255,0.06)",
-                        border: "1px solid rgba(255,255,255,0.18)",
-                        color: "#fff",
+                        background: "var(--bg-surface-elevated, #f0eee6)",
+                        border: "1px solid var(--border-medium, rgba(0,0,0,0.16))",
+                        color: "var(--text-primary, #121212)",
                         borderRadius: "4px",
                         fontSize: "0.72rem",
                         letterSpacing: "1.5px",

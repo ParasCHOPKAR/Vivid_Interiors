@@ -31,7 +31,7 @@ const serviceData: ServiceDetailConfig = {
         "Wall modifications, structural adjustments, waterproofing, premium Italian marble tiling, and precision POP plastering.",
     },
     {
-      title: "Electrical & Plumbing Coordination",
+      title: "Electrical & Plumbing Coordination (MEP)",
       description:
         "Full conduit schematics, multi-layered circuit breakers, designer bathroom plumbing fixtures, and smart home automation routing.",
     },

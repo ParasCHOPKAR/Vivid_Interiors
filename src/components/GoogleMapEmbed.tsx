@@ -212,7 +212,7 @@ export default function GoogleMapEmbed({
                         >
                           +91 89999 23438
                         </a>
-                        <span style={{ fontSize: "0.68rem", color: "#888", background: "rgba(255, 255, 255, 0.08)", padding: "1px 5px", borderRadius: "3px" }}>
+                        <span style={{ fontSize: "0.68rem", color: "var(--text-muted)", background: "var(--bg-surface-elevated)", border: "1px solid var(--border-subtle)", padding: "1px 6px", borderRadius: "3px" }}>
                           Call Only
                         </span>
                       </div>

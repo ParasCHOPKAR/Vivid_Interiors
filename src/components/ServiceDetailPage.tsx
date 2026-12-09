@@ -290,21 +290,21 @@ export default function ServiceDetailPage({ service }: { service: ServiceDetailC
             <div
               id="book-consultation"
               style={{
-                background: "linear-gradient(145deg, #161514, #0d0d0c)",
-                color: "#fff",
+                background: "var(--bg-card)",
+                color: "var(--text-primary)",
                 padding: "3rem 2.5rem",
                 borderRadius: "16px",
-                border: "1px solid rgba(255,255,255,0.12)",
-                boxShadow: "0 25px 60px rgba(0,0,0,0.3)",
+                border: "1px solid var(--border-medium)",
+                boxShadow: "0 20px 50px rgba(0,0,0,0.08)",
               }}
             >
               <span style={{ fontSize: "0.72rem", letterSpacing: "2.5px", color: "#e8651c", textTransform: "uppercase", fontWeight: 600, display: "block", marginBottom: "0.8rem" }}>
                 CONNECT WITH US
               </span>
-              <h3 className="serif" style={{ fontSize: "1.8rem", lineHeight: 1.25, fontWeight: 400, marginBottom: "1rem" }}>
+              <h3 className="serif" style={{ fontSize: "1.8rem", lineHeight: 1.25, fontWeight: 400, marginBottom: "1rem", color: "var(--text-primary)" }}>
                 Ready to Begin Your Project in Pune?
               </h3>
-              <p style={{ color: "#aaa", fontSize: "0.95rem", lineHeight: 1.7, marginBottom: "2rem" }}>
+              <p style={{ color: "var(--text-secondary)", fontSize: "0.95rem", lineHeight: 1.7, marginBottom: "2rem" }}>
                 Select your preferred slot or connect directly on WhatsApp with our design team. We respond within 24 hours.
               </p>
 
@@ -337,7 +337,7 @@ export default function ServiceDetailPage({ service }: { service: ServiceDetailC
                       <Phone size={13} color="#e8651c" />
                       <WhatsAppIcon size={13} color="#25D366" />
                     </span>
-                    <a href="tel:+919970180947" style={{ color: "#fff", textDecoration: "none", fontWeight: 500 }}>
+                    <a href="tel:+919970180947" style={{ color: "var(--text-primary)", textDecoration: "none", fontWeight: 500 }}>
                       +91 99701 80947
                     </a>
                     <span style={{ fontSize: "0.7rem", color: "#25D366" }}>(Call &amp; WhatsApp)</span>
@@ -346,10 +346,10 @@ export default function ServiceDetailPage({ service }: { service: ServiceDetailC
                     <span style={{ display: "inline-flex", alignItems: "center" }}>
                       <Phone size={13} color="#e8651c" />
                     </span>
-                    <a href="tel:+918999923438" style={{ color: "#fff", textDecoration: "none", fontWeight: 500 }}>
+                    <a href="tel:+918999923438" style={{ color: "var(--text-primary)", textDecoration: "none", fontWeight: 500 }}>
                       +91 89999 23438
                     </a>
-                    <span style={{ fontSize: "0.7rem", color: "#aaa" }}>(Call Only)</span>
+                    <span style={{ fontSize: "0.7rem", color: "var(--text-muted)" }}>(Call Only)</span>
                   </div>
                 </div>
               </div>
@@ -359,19 +359,19 @@ export default function ServiceDetailPage({ service }: { service: ServiceDetailC
       </section>
 
       {/* 6. OTHER SERVICES NAVIGATION */}
-      <section style={{ padding: "4.5rem 8%", background: "#0a0a0a", color: "#fff", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+      <section style={{ padding: "4.5rem 8%", background: "var(--bg-primary, #f7f6f2)", color: "var(--text-primary, #121212)", borderTop: "1px solid var(--border-subtle)" }}>
         <div className="site-max-width" style={{ textAlign: "center" }}>
           <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "0.8rem", fontWeight: 600 }}>
             [ Explore More ]
           </span>
-          <h3 className="serif" style={{ fontSize: "2rem", marginBottom: "1.5rem", fontWeight: 400 }}>
+          <h3 className="serif" style={{ fontSize: "2rem", marginBottom: "1.5rem", fontWeight: 400, color: "var(--text-primary)" }}>
             Comprehensive Turnkey Architecture &amp; Interiors
           </h3>
           <div style={{ display: "flex", justifyContent: "center", gap: "1.2rem", flexWrap: "wrap", marginTop: "1.5rem" }}>
-            <Link href="/services" className="btn-cta" style={{ color: "#fff", borderColor: "rgba(255,255,255,0.3)" }}>
+            <Link href="/services" className="btn-cta">
               VIEW ALL SERVICES
             </Link>
-            <Link href="/projects" className="btn-cta" style={{ color: "#fff", borderColor: "rgba(255,255,255,0.3)" }}>
+            <Link href="/projects" className="btn-cta">
               EXPLORE OUR PROJECTS
             </Link>
             <Link href="/contact" className="btn-cta solid">

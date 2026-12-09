@@ -62,7 +62,7 @@ const servicesList: ServiceItem[] = [
       "Complete Design & Turnkey Execution",
       "Curated Material Procurement (Marine Ply, Marble, Hardware)",
       "Civil & Interior Alterations Work",
-      "Electrical & Plumbing Coordination",
+      "Electrical & Plumbing Coordination (MEP)",
       "Rigorous Site Supervision & Final White-Glove Handover",
     ],
     duration: "60 – 120 Days",
@@ -276,22 +276,22 @@ export default function ServicesPage() {
       </section>
 
       {/* ═══════════════ ESTIMATOR TOOL ═══════════════ */}
-      <section id="estimator" style={{ padding: "8rem 8%", background: "#111", color: "#fff" }}>
+      <section id="estimator" style={{ padding: "8rem 8%", background: "var(--bg-primary, #f7f6f2)", color: "var(--text-primary, #121212)", borderTop: "1px solid var(--border-subtle)" }}>
         <Reveal>
           <div style={{ textAlign: "center", maxWidth: "680px", margin: "0 auto 4rem" }}>
             <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "1rem" }}>
               [ Interactive Planning ]
             </span>
-            <h2 className="serif" style={{ fontSize: "clamp(2.4rem, 4vw, 3.6rem)", fontWeight: 400, marginBottom: "1.2rem", color: "#fff" }}>
+            <h2 className="serif" style={{ fontSize: "clamp(2.4rem, 4vw, 3.6rem)", fontWeight: 400, marginBottom: "1.2rem", color: "var(--text-primary, #121212)" }}>
               Scope & Timeline Estimator
             </h2>
-            <p style={{ color: "#aaa", fontSize: "0.98rem", lineHeight: 1.8 }}>
+            <p style={{ color: "var(--text-secondary, #555)", fontSize: "0.98rem", lineHeight: 1.8 }}>
               Select your property configuration and desired craftsmanship level to preview expected turnaround time and comprehensive deliverables.
             </p>
           </div>
         </Reveal>
 
-        <div style={{ maxWidth: "860px", margin: "0 auto", background: "#181818", border: "1px solid rgba(255,255,255,0.1)", padding: "3rem", borderRadius: "4px" }}>
+        <div style={{ maxWidth: "860px", margin: "0 auto", background: "var(--bg-card, #ffffff)", border: "1px solid var(--border-subtle, rgba(0,0,0,0.08))", padding: "3rem", borderRadius: "4px" }}>
           {/* Step 1: Property Type */}
           <div style={{ marginBottom: "2.5rem" }}>
             <label style={{ fontSize: "0.75rem", letterSpacing: "2px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "1rem" }}>
@@ -309,9 +309,9 @@ export default function ServicesPage() {
                   onClick={() => setPropType(item.id)}
                   style={{
                     padding: "1rem",
-                    border: propType === item.id ? "1px solid #e8651c" : "1px solid rgba(255,255,255,0.12)",
-                    background: propType === item.id ? "rgba(232, 101, 28, 0.15)" : "transparent",
-                    color: propType === item.id ? "#fff" : "#aaa",
+                    border: propType === item.id ? "1px solid #e8651c" : "1px solid var(--border-medium)",
+                    background: propType === item.id ? "rgba(232, 101, 28, 0.12)" : "transparent",
+                    color: propType === item.id ? "var(--text-primary)" : "var(--text-secondary)",
                     cursor: "pointer",
                     fontFamily: "var(--font-inter)",
                     fontSize: "0.85rem",
@@ -343,17 +343,17 @@ export default function ServicesPage() {
                   style={{
                     padding: "1.2rem",
                     textAlign: "left",
-                    border: tier === item.id ? "1px solid #e8651c" : "1px solid rgba(255,255,255,0.12)",
-                    background: tier === item.id ? "rgba(232, 101, 28, 0.15)" : "transparent",
-                    color: tier === item.id ? "#fff" : "#aaa",
+                    border: tier === item.id ? "1px solid #e8651c" : "1px solid var(--border-medium)",
+                    background: tier === item.id ? "rgba(232, 101, 28, 0.12)" : "transparent",
+                    color: tier === item.id ? "var(--text-primary)" : "var(--text-secondary)",
                     cursor: "pointer",
                     transition: "all 0.2s ease",
                   }}
                 >
-                  <strong style={{ display: "block", color: tier === item.id ? "#e8651c" : "#fff", fontSize: "0.9rem", marginBottom: "0.4rem" }}>
+                  <strong style={{ display: "block", color: tier === item.id ? "#e8651c" : "var(--text-primary)", fontSize: "0.9rem", marginBottom: "0.4rem" }}>
                     {item.label}
                   </strong>
-                  <span style={{ fontSize: "0.78rem", color: "#888", lineHeight: 1.5, display: "block" }}>
+                  <span style={{ fontSize: "0.78rem", color: "var(--text-muted)", lineHeight: 1.5, display: "block" }}>
                     {item.desc}
                   </span>
                 </button>
@@ -362,15 +362,15 @@ export default function ServicesPage() {
           </div>
 
           {/* Result Output Card */}
-          <div style={{ background: "#111", border: "1px solid rgba(255,255,255,0.08)", padding: "2rem", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "2rem" }}>
+          <div style={{ background: "var(--bg-surface-elevated, #f0eee6)", border: "1px solid var(--border-subtle)", padding: "2rem", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "2rem" }}>
             <div>
               <span style={{ fontSize: "0.7rem", letterSpacing: "2px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "0.4rem" }}>
                 Estimated Execution Turnaround
               </span>
-              <div className="serif" style={{ fontSize: "2.5rem", color: "#fff" }}>
+              <div className="serif" style={{ fontSize: "2.5rem", color: "var(--text-primary)" }}>
                 {currentEstimate.time}
               </div>
-              <p style={{ color: "#aaa", fontSize: "0.88rem", maxWidth: "460px", marginTop: "0.5rem", lineHeight: 1.6 }}>
+              <p style={{ color: "var(--text-secondary)", fontSize: "0.88rem", maxWidth: "460px", marginTop: "0.5rem", lineHeight: 1.6 }}>
                 {currentEstimate.scope}
               </p>
             </div>

@@ -179,9 +179,8 @@ export default function Header() {
                   }}
                 >
                   <span
-                    className={`link has-menu ${activeDropdown === "services" ? "open" : ""} ${
-                      isServicesActive ? "on" : ""
-                    }`}
+                    className={`link has-menu ${activeDropdown === "services" ? "open" : ""} ${isServicesActive ? "on" : ""
+                      }`}
                   >
                     Services
                     <ChevronDown
@@ -275,7 +274,7 @@ export default function Header() {
                             Civil & Interior Work
                           </Link>
                           <Link className="dd-item" href="/turnkey-interior-solutions-in-pune" onClick={() => setActiveDropdown(null)}>
-                            Electrical & Plumbing Coordination
+                            Electrical & Plumbing Coordination (MEP)
                           </Link>
                           <Link className="dd-item" href="/turnkey-interior-solutions-in-pune" onClick={() => setActiveDropdown(null)}>
                             Site Supervision & Handover
@@ -409,9 +408,8 @@ export default function Header() {
                   }}
                 >
                   <span
-                    className={`link has-menu ${activeDropdown === "about" ? "open" : ""} ${
-                      isAboutActive ? "on" : ""
-                    }`}
+                    className={`link has-menu ${activeDropdown === "about" ? "open" : ""} ${isAboutActive ? "on" : ""
+                      }`}
                   >
                     About
                     <ChevronDown
@@ -467,9 +465,8 @@ export default function Header() {
                   }}
                 >
                   <span
-                    className={`link has-menu ${activeDropdown === "resources" ? "open" : ""} ${
-                      isResourcesActive ? "on" : ""
-                    }`}
+                    className={`link has-menu ${activeDropdown === "resources" ? "open" : ""} ${isResourcesActive ? "on" : ""
+                      }`}
                   >
                     Resources
                     <ChevronDown

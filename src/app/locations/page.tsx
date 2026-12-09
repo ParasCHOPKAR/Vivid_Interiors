@@ -305,23 +305,23 @@ export default function LocationsPage() {
       </section>
 
       {/* ═══════════════ NRI & REMOTE DESIGN SECTION ═══════════════ */}
-      <section className="responsive-section" style={{ background: "#111", color: "#fff" }}>
+      <section className="responsive-section" style={{ background: "var(--bg-primary, #f7f6f2)", color: "var(--text-primary, #121212)", borderTop: "1px solid var(--border-subtle)" }}>
         <div className="responsive-equal-two-col site-max-width">
           <div>
             <Reveal direction="left">
               <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "1.2rem" }}>
                 [ Global Architectural Service ]
               </span>
-              <h2 className="serif" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", lineHeight: 1.15, marginBottom: "2rem", fontWeight: 400 }}>
+              <h2 className="serif" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", lineHeight: 1.15, marginBottom: "2rem", fontWeight: 400, color: "var(--text-primary)" }}>
                 NRI &amp; International<br /><em>Remote Design for Pune Homes</em>
               </h2>
             </Reveal>
 
             <Reveal delay={0.1}>
-              <p style={{ lineHeight: 1.9, color: "#ccc", marginBottom: "1.5rem", fontSize: "1.05rem" }}>
+              <p style={{ lineHeight: 1.9, color: "var(--text-secondary)", marginBottom: "1.5rem", fontSize: "1.05rem" }}>
                 Over 35% of our private residences in Pune are commissioned by clients living in Dubai, London, Singapore, New York, and the Bay Area who are building their dream homes in Koregaon Park, Kalyani Nagar, Baner, and Kothrud.
               </p>
-              <p style={{ lineHeight: 1.9, color: "#888", marginBottom: "2.5rem" }}>
+              <p style={{ lineHeight: 1.9, color: "var(--text-muted)", marginBottom: "2.5rem" }}>
                 We provide complete remote transparency: live 4K site cameras, weekly high-resolution video walkthroughs, digital milestone sign-offs, and VR headset presentations delivered directly to your overseas residence.
               </p>
               <div className="responsive-pillars-grid" style={{ marginBottom: "3rem" }}>
@@ -332,8 +332,8 @@ export default function LocationsPage() {
                   { title: "Zero Travel Needed", desc: "From architectural drawings to key handover without stepping on site." },
                 ].map((item, idx) => (
                   <div key={idx} style={{ borderLeft: "2px solid #e8651c", paddingLeft: "1rem" }}>
-                    <strong style={{ color: "#fff", fontSize: "0.9rem", display: "block", marginBottom: "0.3rem" }}>{item.title}</strong>
-                    <span style={{ color: "#777", fontSize: "0.82rem", lineHeight: 1.5, display: "block" }}>{item.desc}</span>
+                    <strong style={{ color: "var(--text-primary)", fontSize: "0.9rem", display: "block", marginBottom: "0.3rem" }}>{item.title}</strong>
+                    <span style={{ color: "var(--text-muted)", fontSize: "0.82rem", lineHeight: 1.5, display: "block" }}>{item.desc}</span>
                   </div>
                 ))}
               </div>

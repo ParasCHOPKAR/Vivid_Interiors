@@ -219,7 +219,7 @@ export default function Home() {
           </div>
           <Reveal direction="right">
             <div style={{ position: "relative", height: "620px", borderRadius: "8px", overflow: "hidden", boxShadow: "0 25px 50px -15px rgba(0,0,0,0.15)" }}>
-              <ParallaxImg src="/images/home/bedroom-design.jpg" alt="Luxury Bedroom Design by Vivid Interiors" speed={0.12} />
+              <ParallaxImg src="/images/home/philosophy-bedroom.jpg" alt="Contemporary Bedroom Suite by Vivid Interiors" speed={0.12} />
               <div
                 style={{
                   position: "absolute",
@@ -250,15 +250,15 @@ export default function Home() {
       </section>
 
       {/* ═══════════════ ELEVATE YOUR INTERIORS (SERVICES) ═══════════════ */}
-      <section className="responsive-section" style={{ background: "#0d0d0d" }} id="services">
+      <section className="responsive-section" style={{ background: "var(--bg-page-alt, #f5f4ef)" }} id="services">
         <Reveal>
           <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "1rem", textAlign: "center", fontWeight: 600 }}>
             [ Elevate Your Interiors ]
           </span>
-          <h2 className="serif" style={{ fontSize: "clamp(2.5rem, 4vw, 4rem)", color: "#fff", textAlign: "center", marginBottom: "1.2rem", fontWeight: 400 }}>
+          <h2 className="serif" style={{ fontSize: "clamp(2.5rem, 4vw, 4rem)", color: "var(--text-primary, #121212)", textAlign: "center", marginBottom: "1.2rem", fontWeight: 400 }}>
             Designing Interiors That Leave a Lasting Impression
           </h2>
-          <p style={{ color: "#888", textAlign: "center", maxWidth: "620px", margin: "0 auto 5rem", fontSize: "1rem", lineHeight: 1.7 }}>
+          <p style={{ color: "var(--text-muted, #5c5c5c)", textAlign: "center", maxWidth: "620px", margin: "0 auto 5rem", fontSize: "1rem", lineHeight: 1.7 }}>
             Comprehensive architectural and interior capabilities delivered with uncompromising precision and high-spec materials.
           </p>
         </Reveal>
@@ -281,10 +281,10 @@ export default function Home() {
                   <span style={{ fontSize: "0.72rem", letterSpacing: "2.5px", color: "#e8651c", display: "block", marginBottom: "1.5rem", fontWeight: 600 }}>
                     {s.num}
                   </span>
-                  <h3 className="serif" style={{ fontSize: "1.5rem", color: "#fff", marginBottom: "0.9rem", fontWeight: 400, lineHeight: 1.25 }}>
+                  <h3 className="serif" style={{ fontSize: "1.5rem", color: "var(--text-primary, #121212)", marginBottom: "0.9rem", fontWeight: 400, lineHeight: 1.25 }}>
                     {s.title}
                   </h3>
-                  <p style={{ color: "#aaa", lineHeight: 1.8, fontSize: "0.92rem", margin: 0 }}>
+                  <p style={{ color: "var(--text-secondary, #404040)", lineHeight: 1.8, fontSize: "0.92rem", margin: 0 }}>
                     {s.desc}
                   </p>
                 </div>
@@ -429,7 +429,7 @@ export default function Home() {
               &ldquo;Expensive Villa Living — Double-Height Volumes, Bookmatched Marble &amp; Bespoke Estate Craftsmanship.&rdquo;
             </p>
             <p style={{ fontSize: "0.95rem", color: "rgba(255,255,255,0.82)", maxWidth: "640px", margin: "0 auto 2.1rem", lineHeight: 1.65 }}>
-              Architectural turnkey execution for luxury villas, bungalows, and private estates across Koregaon Park, Model Colony, Baner, and Kothrud.
+              End-to-end architectural design and turnkey execution, delivering exceptional design, quality craftsmanship, and thoughtfully curated spaces across Pune.
             </p>
             <ForgeButton href="/contact" variant="shimmer">
               <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>

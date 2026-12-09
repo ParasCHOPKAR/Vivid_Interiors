@@ -481,17 +481,17 @@ export default function HowItWorkPage() {
       </section>
 
       {/* ═══════════════ ORIGINAL PROCESS CHART DISPLAY ═══════════════ */}
-      <section id="process-chart" style={{ padding: "7rem 8%", background: "var(--bg-page-alt, #0f0f0f)", color: "#fff" }}>
+      <section id="process-chart" style={{ padding: "7rem 8%", background: "var(--bg-page-alt)", color: "var(--text-primary)" }}>
         <div style={{ maxWidth: "1320px", margin: "0 auto" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "2rem", marginBottom: "3rem" }}>
             <div>
               <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "0.8rem", fontWeight: 600 }}>
                 [ Official Workflow Chart ]
               </span>
-              <h2 className="serif" style={{ fontSize: "clamp(2.2rem, 3.8vw, 3.4rem)", fontWeight: 400, color: "#fff", lineHeight: 1.15, marginBottom: "0.8rem" }}>
+              <h2 className="serif" style={{ fontSize: "clamp(2.2rem, 3.8vw, 3.4rem)", fontWeight: 400, color: "var(--text-primary)", lineHeight: 1.15, marginBottom: "0.8rem" }}>
                 The Vivid Execution Master Chart
               </h2>
-              <p style={{ color: "#aaa", fontSize: "0.98rem", maxWidth: "600px", lineHeight: 1.7 }}>
+              <p style={{ color: "var(--text-secondary)", fontSize: "0.98rem", maxWidth: "600px", lineHeight: 1.7 }}>
                 This is the exact milestone framework created by Vivid Interiors Pune to guarantee complete synchronization between our studio, on-site civil teams, and showroom selections.
               </p>
             </div>
@@ -521,9 +521,9 @@ export default function HowItWorkPage() {
               position: "relative",
               borderRadius: "10px",
               overflow: "hidden",
-              border: "1px solid rgba(255,255,255,0.15)",
-              boxShadow: "0 25px 60px rgba(0,0,0,0.5)",
-              background: "#181818",
+              border: "1px solid var(--border-medium)",
+              boxShadow: "0 25px 60px rgba(0,0,0,0.22)",
+              background: "var(--bg-card)",
               cursor: "zoom-in",
             }}
           >
@@ -555,8 +555,8 @@ export default function HowItWorkPage() {
             <div
               style={{
                 padding: "1.2rem 2rem",
-                background: "rgba(20,20,20,0.95)",
-                borderTop: "1px solid rgba(255,255,255,0.08)",
+                background: "var(--bg-surface-elevated)",
+                borderTop: "1px solid var(--border-subtle)",
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
@@ -564,7 +564,7 @@ export default function HowItWorkPage() {
                 gap: "1rem",
               }}
             >
-              <span style={{ fontSize: "0.78rem", color: "#ccc", letterSpacing: "1px" }}>
+              <span style={{ fontSize: "0.78rem", color: "var(--text-secondary)", letterSpacing: "1px" }}>
                 Click to view full-resolution 26-Step Master Blueprint
               </span>
               <span style={{ fontSize: "0.72rem", color: "#e8651c", textTransform: "uppercase", letterSpacing: "2px", fontWeight: 600 }}>
@@ -739,13 +739,13 @@ export default function HowItWorkPage() {
                 display: "grid",
                 gridTemplateColumns: "110px 1.1fr 1.1fr 1fr",
                 padding: "1.4rem 2rem",
-                background: "var(--bg-page-alt, #0f0f0f)",
-                color: "#fff",
+                background: "var(--bg-surface-elevated)",
+                color: "var(--text-primary)",
                 fontSize: "0.72rem",
                 letterSpacing: "2px",
                 textTransform: "uppercase",
                 fontWeight: 600,
-                borderBottom: "1px solid rgba(255,255,255,0.1)",
+                borderBottom: "1px solid var(--border-medium)",
               }}
               className="process-table-grid"
             >
@@ -846,17 +846,17 @@ export default function HowItWorkPage() {
       </section>
 
       {/* ═══════════════ WHAT MAKES OUR PROCESS SUPERIOR ═══════════════ */}
-      <section className="responsive-section" style={{ background: "var(--bg-page-alt, #0d0d0d)", color: "#fff" }}>
+      <section className="responsive-section" style={{ background: "var(--bg-page-alt)", color: "var(--text-primary)" }}>
         <div style={{ maxWidth: "1320px", margin: "0 auto" }}>
           <div className="responsive-equal-two-col site-max-width">
             <div>
               <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "1rem", fontWeight: 600 }}>
                 [ The Vivid Standard ]
               </span>
-              <h2 className="serif" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", fontWeight: 400, lineHeight: 1.15, marginBottom: "1.8rem" }}>
+              <h2 className="serif" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", fontWeight: 400, lineHeight: 1.15, marginBottom: "1.8rem", color: "var(--text-primary)" }}>
                 Why Pune Homeowners Trust This 26-Step Workflow
               </h2>
-              <p style={{ color: "#aaa", fontSize: "1.02rem", lineHeight: 1.8, marginBottom: "2.5rem" }}>
+              <p style={{ color: "var(--text-secondary)", fontSize: "1.02rem", lineHeight: 1.8, marginBottom: "2.5rem" }}>
                 Most interior nightmares happen because carpenters start hammering before designs are frozen, or contractors buy substandard fittings to pocket secret dealer commissions. Our 26-step sequential pipeline completely eliminates these risks.
               </p>
 
@@ -884,10 +884,10 @@ export default function HowItWorkPage() {
                       <CheckCircle2 size={16} />
                     </div>
                     <div>
-                      <h4 style={{ fontSize: "1.05rem", fontWeight: 600, color: "#fff", marginBottom: "0.3rem" }}>
+                      <h4 style={{ fontSize: "1.05rem", fontWeight: 600, color: "var(--text-primary)", marginBottom: "0.3rem" }}>
                         {point.title}
                       </h4>
-                      <p style={{ fontSize: "0.88rem", color: "#888", lineHeight: 1.6, margin: 0 }}>
+                      <p style={{ fontSize: "0.88rem", color: "var(--text-muted)", lineHeight: 1.6, margin: 0 }}>
                         {point.desc}
                       </p>
                     </div>
@@ -897,7 +897,7 @@ export default function HowItWorkPage() {
             </div>
 
             <div style={{ position: "relative" }}>
-              <div style={{ position: "relative", height: "620px", borderRadius: "8px", overflow: "hidden", border: "1px solid rgba(255,255,255,0.12)" }}>
+              <div style={{ position: "relative", height: "620px", borderRadius: "8px", overflow: "hidden", border: "1px solid var(--border-medium)" }}>
                 <Image
                   src="/images/craft_macro_detail.jpg"
                   alt="Precision Joinery & Craftsmanship"

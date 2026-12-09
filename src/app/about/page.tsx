@@ -256,8 +256,8 @@ export default function AboutPage() {
                 }}
               >
                 <Image
-                  src="/images/about_studio.jpg"
-                  alt="Vivid Interiors Architectural Studio & Material Atelier in Pune"
+                  src="/images/about-curated-space.jpg"
+                  alt="Vivid Interiors Curated Living Room Interior Design in Pune"
                   fill
                   style={{ objectFit: "cover" }}
                   priority
@@ -271,21 +271,22 @@ export default function AboutPage() {
                   position: "absolute",
                   bottom: "-25px",
                   left: "-25px",
-                  background: "#0d0d0d",
-                  color: "#fff",
+                  background: "var(--bg-card, #ffffff)",
+                  color: "var(--text-primary, #121212)",
                   padding: "1.5rem 2rem",
                   borderRadius: "6px",
-                  boxShadow: "0 20px 40px rgba(0,0,0,0.3)",
+                  boxShadow: "0 20px 40px rgba(0,0,0,0.14)",
+                  border: "1px solid var(--border-subtle, rgba(0,0,0,0.08))",
                   borderLeft: "3px solid #e8651c",
                 }}
               >
                 <span style={{ fontSize: "0.68rem", letterSpacing: "2px", color: "#e8651c", textTransform: "uppercase", display: "block" }}>
                   ESTABLISHED 2018
                 </span>
-                <span className="serif" style={{ fontSize: "1.3rem", display: "block", marginTop: "0.2rem" }}>
+                <span className="serif" style={{ fontSize: "1.3rem", display: "block", marginTop: "0.2rem", color: "var(--text-primary, #121212)" }}>
                   Erandwane, Pune
                 </span>
-                <span style={{ fontSize: "0.78rem", color: "#888", display: "block" }}>
+                <span style={{ fontSize: "0.78rem", color: "var(--text-muted, #666)", display: "block" }}>
                   Maharashtra, India
                 </span>
               </div>
@@ -402,7 +403,7 @@ export default function AboutPage() {
           Directly from vividinteriorspune.com/about/ "Our Clients"
           "Experience the difference with our customer service."
           ───────────────────────────────────────────────────────────── */}
-      <section style={{ padding: "6.5rem 8%", background: "#0a0a0a", color: "#fff" }}>
+      <section style={{ padding: "6.5rem 8%", background: "var(--bg-primary, #f7f6f2)", color: "var(--text-primary, #121212)" }}>
         <div style={{ maxWidth: "1280px", margin: "0 auto" }}>
           <div style={{ textAlign: "center", maxWidth: "680px", margin: "0 auto 3.8rem" }}>
             <span
@@ -424,13 +425,13 @@ export default function AboutPage() {
                 fontSize: "clamp(2.2rem, 3.8vw, 3.2rem)",
                 lineHeight: 1.15,
                 fontWeight: 400,
-                color: "#fff",
+                color: "var(--text-primary, #121212)",
                 marginBottom: "1rem",
               }}
             >
               Experience The Difference With Our Customer Service
             </h2>
-            <p style={{ color: "#999", fontSize: "0.98rem", lineHeight: 1.8 }}>
+            <p style={{ color: "var(--text-secondary, #555)", fontSize: "0.98rem", lineHeight: 1.8 }}>
               From prestigious international corporations to educational academies and premier residences across Pune and Maharashtra.
             </p>
           </div>
@@ -450,6 +451,7 @@ export default function AboutPage() {
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
+                      border: "1px solid var(--border-subtle, rgba(0,0,0,0.06))",
                     }}
                   >
                     <div style={{ position: "relative", width: "100%", height: "100%" }}>
@@ -462,7 +464,7 @@ export default function AboutPage() {
                       />
                     </div>
                   </div>
-                  <span style={{ fontSize: "0.9rem", fontWeight: 600, color: "#fff", display: "block" }}>
+                  <span style={{ fontSize: "0.9rem", fontWeight: 600, color: "var(--text-primary, #121212)", display: "block" }}>
                     {client.name}
                   </span>
                   <span style={{ fontSize: "0.74rem", color: "#e8651c", display: "block", marginTop: "0.25rem" }}>
@@ -543,7 +545,8 @@ export default function AboutPage() {
           ───────────────────────────────────────────────────────────── */}
       <section
         style={{
-          background: "#0d0d0d",
+          background: "var(--bg-page, #ffffff)",
+          borderTop: "1px solid var(--border-subtle, rgba(0,0,0,0.08))",
           padding: "7.5rem 8%",
           textAlign: "center",
           overflow: "hidden",
@@ -559,7 +562,7 @@ export default function AboutPage() {
             width: "550px",
             height: "550px",
             background:
-              "radial-gradient(circle, rgba(232,101,28,0.15) 0%, transparent 70%)",
+              "radial-gradient(circle, rgba(232,101,28,0.1) 0%, transparent 70%)",
             pointerEvents: "none",
           }}
         />
@@ -581,7 +584,7 @@ export default function AboutPage() {
             className="serif"
             style={{
               fontSize: "clamp(2.8rem, 6vw, 6.2rem)",
-              color: "#fff",
+              color: "var(--text-primary, #121212)",
               fontStyle: "italic",
               fontWeight: 400,
               lineHeight: 1.08,
@@ -592,7 +595,7 @@ export default function AboutPage() {
           </h2>
           <p
             style={{
-              color: "#aaa",
+              color: "var(--text-secondary, #555)",
               fontSize: "1.05rem",
               maxWidth: "580px",
               margin: "0 auto 2.8rem",
@@ -641,7 +644,7 @@ export default function AboutPage() {
               </span>
             </button>
             <Link
-              className="btn-ghost"
+              className="btn-ghost-theme"
               style={{ padding: "1.1rem 2.8rem" }}
               href="/contact"
             >

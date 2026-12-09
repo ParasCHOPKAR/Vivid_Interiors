@@ -11,7 +11,6 @@ import {
   MapPin,
   Maximize2,
   Calendar,
-  Layers,
   Check,
   Play,
   Pause,
@@ -32,7 +31,7 @@ import {
   ForgeButton,
   LetterRoll,
 } from "@/components/SharedUI";
-import { allProjects, Project } from "@/data/projects";
+import { allProjects, featuredHomeProjects, proposedProjects, Project } from "@/data/projects";
 
 const categories = ["All"];
 
@@ -279,52 +278,6 @@ const projectReels: ProjectReel[] = [
   },
 ];
 
-// Live media gallery items (Photoshoot + Walkthroughs)
-interface MediaItem {
-  id: string;
-  type: "image" | "video";
-  src: string;
-  poster?: string;
-  title: string;
-  category: "shoot1" | "shoot2" | "videos" | "site";
-}
-
-const liveMediaItems: MediaItem[] = [
-  // Shoot 1 Photos
-  { id: "s1-1", type: "image", src: "/drive-media/photos/1st-shoot/DSC05217.JPG", title: "Living Room Architecture & Fluting", category: "shoot1" },
-  { id: "s1-2", type: "image", src: "/drive-media/photos/1st-shoot/DSC05218.JPG", title: "Bespoke TV Unit & Lighting", category: "shoot1" },
-  { id: "s1-3", type: "image", src: "/drive-media/photos/1st-shoot/DSC05221.JPG", title: "Dining Suite & Natural Daylight", category: "shoot1" },
-  { id: "s1-4", type: "image", src: "/drive-media/photos/1st-shoot/DSC05225.JPG", title: "Sculptural carpentry finishing", category: "shoot1" },
-  { id: "s1-5", type: "image", src: "/drive-media/photos/1st-shoot/DSC05231.JPG", title: "False Ceiling & Ambient Coves", category: "shoot1" },
-  { id: "s1-6", type: "image", src: "/drive-media/photos/1st-shoot/DSC05235.JPG", title: "Executive Dining & Fluting", category: "shoot1" },
-  { id: "s1-7", type: "image", src: "/drive-media/photos/1st-shoot/DSC05244.JPG", title: "Bedroom Wardrobe Perspective", category: "shoot1" },
-  { id: "s1-8", type: "image", src: "/drive-media/photos/1st-shoot/DSC05256.JPG", title: "Warm Material Transitions", category: "shoot1" },
-
-  // Shoot 2 Photos
-  { id: "s2-1", type: "image", src: "/drive-media/photos/2nd-shoot/DSC07368.JPG", title: "Contemporary Living Hall", category: "shoot2" },
-  { id: "s2-2", type: "image", src: "/drive-media/photos/2nd-shoot/DSC07369.JPG", title: "Modular Entertainment Wall", category: "shoot2" },
-  { id: "s2-3", type: "image", src: "/drive-media/photos/2nd-shoot/DSC07372.JPG", title: "Minimalist Kitchen Cabinetry", category: "shoot2" },
-  { id: "s2-4", type: "image", src: "/drive-media/photos/2nd-shoot/DSC07375.JPG", title: "Linear Lighting & Ceiling Flow", category: "shoot2" },
-  { id: "s2-5", type: "image", src: "/drive-media/photos/2nd-shoot/DSC07380.JPG", title: "Master Bed & Backlit Flutes", category: "shoot2" },
-  { id: "s2-6", type: "image", src: "/drive-media/photos/2nd-shoot/DSC07384.JPG", title: "Wardrobe Dressing Area", category: "shoot2" },
-  { id: "s2-7", type: "image", src: "/drive-media/photos/2nd-shoot/DSC07393.JPG", title: "Vanity & Mirror Illumination", category: "shoot2" },
-  { id: "s2-8", type: "image", src: "/drive-media/photos/2nd-shoot/DSC07410.JPG", title: "Spatial Perspective & Finishes", category: "shoot2" },
-
-  // Real Walkthrough Videos
-  { id: "v-1", type: "video", src: "/instagram-media/videos/instagram_30_June__2026_DaNnOomMvbD.mp4", poster: "/instagram-media/thumbnails/instagram_30_June__2026_DaNnOomMvbD.jpg", title: "2BHK Living Hall Walkthrough", category: "videos" },
-  { id: "v-2", type: "video", src: "/instagram-media/videos/instagram_23_October__2026_De12uhtITuv.mp4", poster: "/instagram-media/thumbnails/instagram_23_October__2026_De12uhtITuv.jpg", title: "Bedrooms Designed to Inspire Tour", category: "videos" },
-  { id: "v-3", type: "video", src: "/instagram-media/videos/instagram_15_June__2026_DZnDzQ2StA8.mp4", poster: "/instagram-media/thumbnails/instagram_15_June__2026_DZnDzQ2StA8.jpg", title: "Master Suite Sanctuary Reel", category: "videos" },
-  { id: "v-4", type: "video", src: "/instagram-media/videos/instagram_16_May__2026_DYZr75BMR5_.mp4", poster: "/instagram-media/thumbnails/instagram_16_May__2026_DYZr75BMR5_.jpg", title: "Modular Kitchen & Dining Tour", category: "videos" },
-  { id: "v-5", type: "video", src: "/instagram-media/videos/instagram_27_November__2025_DRj-WMnEiUq.mp4", poster: "/instagram-media/thumbnails/instagram_27_November__2025_DRj-WMnEiUq.jpg", title: "Dream Kids Bedroom Walkthrough", category: "videos" },
-  { id: "v-6", type: "video", src: "/instagram-media/videos/instagram_10_June__2026_DZaSSP-skLz.mp4", poster: "/instagram-media/thumbnails/instagram_10_June__2026_DZaSSP-skLz.jpg", title: "Multipurpose Bedroom & Study Tour", category: "videos" },
-
-  // Site Raw Photos
-  { id: "st-1", type: "image", src: "/drive-media/photos/site-raw/20250910_150707.jpg", title: "Structural Framing & Conduits", category: "site" },
-  { id: "st-2", type: "image", src: "/drive-media/photos/site-raw/20250910_150040.jpg", title: "Precision Modular Joinery Fitting", category: "site" },
-  { id: "st-3", type: "image", src: "/drive-media/photos/site-raw/20250910_150228.jpg", title: "Acoustic Wall Substrate Assembly", category: "site" },
-  { id: "st-4", type: "image", src: "/drive-media/photos/site-raw/20250910_150448.jpg", title: "False Ceiling Channel Alignment", category: "site" },
-];
-
 export default function ProjectsPage() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -333,7 +286,10 @@ export default function ProjectsPage() {
     if (typeof window !== "undefined") {
       const projectId = new URLSearchParams(window.location.search).get("project");
       if (projectId) {
-        const match = allProjects.find((item) => item.id === projectId);
+        const match =
+          allProjects.find((item) => item.id === projectId) ??
+          featuredHomeProjects.find((item) => item.id === projectId) ??
+          proposedProjects.find((item) => item.id === projectId);
         if (match) setSelectedProject(match);
       }
     }
@@ -346,10 +302,6 @@ export default function ProjectsPage() {
   const [isReelMuted, setIsReelMuted] = useState(false);
   const reelModalVideoRef = useRef<HTMLVideoElement>(null);
 
-  // Media gallery tab & lightbox
-  const [mediaTab, setMediaTab] = useState<"all" | "shoot1" | "shoot2" | "videos" | "site">("all");
-  const [lightboxItem, setLightboxItem] = useState<MediaItem | null>(null);
-
   const filteredProjects =
     activeCategory === "All"
       ? allProjects
@@ -359,11 +311,6 @@ export default function ProjectsPage() {
     activeReelCategory === "all"
       ? projectReels
       : projectReels.filter((r) => r.roomCategory === activeReelCategory);
-
-  const filteredMedia =
-    mediaTab === "all"
-      ? liveMediaItems
-      : liveMediaItems.filter((m) => m.category === mediaTab);
 
   const handleOpenReelModal = (reel: ProjectReel) => {
     setActiveReelModal(reel);
@@ -534,7 +481,7 @@ export default function ProjectsPage() {
       </section>
 
       {/* ═══════════════ CINEMATIC PROJECT REELS & WALKTHROUGHS ═══════════════ */}
-      <section id="project-reels" style={{ padding: "7rem 8%", background: "var(--bg-dark-section)", color: "#fff", position: "relative", overflow: "hidden" }}>
+      <section id="project-reels" style={{ padding: "7rem 8%", background: "var(--bg-dark-section)", color: "var(--text-primary)", position: "relative", overflow: "hidden" }}>
         {/* Subtle ambient backdrop glow */}
         <div style={{ position: "absolute", top: "-10%", left: "50%", transform: "translateX(-50%)", width: "800px", height: "400px", background: "radial-gradient(circle, rgba(232,101,28,0.12) 0%, transparent 70%)", pointerEvents: "none", zIndex: 0 }} />
 
@@ -544,10 +491,10 @@ export default function ProjectsPage() {
               <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "inline-flex", alignItems: "center", gap: "8px", marginBottom: "0.8rem", fontWeight: 600 }}>
                 <Sparkles size={14} color="#e8651c" /> [ Authentic Social Reels &amp; Video Tours ]
               </span>
-              <h2 className="serif" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", fontWeight: 400, marginBottom: "1rem", color: "#fff" }}>
+              <h2 className="serif" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", fontWeight: 400, marginBottom: "1rem", color: "var(--text-primary)" }}>
                 Real Project Reels &amp; Site Walkthroughs
               </h2>
-              <p style={{ color: "#aaa", fontSize: "1.05rem", lineHeight: 1.8 }}>
+              <p style={{ color: "var(--text-secondary)", fontSize: "1.05rem", lineHeight: 1.8 }}>
                 Experience our completed spaces through authentic video walkthroughs, behind-the-scenes carpentry craftsmanship, and real client handovers across Pune. Hover over any reel to preview; touch to view cinema full-screen.
               </p>
             </div>
@@ -655,8 +602,8 @@ export default function ProjectsPage() {
           </motion.div>
 
           {/* Social Proof Footer */}
-          <div style={{ marginTop: "4.5rem", textAlign: "center", borderTop: "1px solid rgba(255,255,255,0.08)", paddingTop: "3rem" }}>
-            <p style={{ color: "#888", fontSize: "0.88rem", marginBottom: "1.5rem" }}>
+          <div style={{ marginTop: "4.5rem", textAlign: "center", borderTop: "1px solid var(--border-subtle)", paddingTop: "3rem" }}>
+            <p style={{ color: "var(--text-muted)", fontSize: "0.88rem", marginBottom: "1.5rem" }}>
               Explore our full digital archive of 43+ verified project reels, live construction stories, and Pune client testimonials.
             </p>
             <a
@@ -672,108 +619,71 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      {/* ═══════════════ REAL PHOTOSHOOT ARCHIVES GALLERY ═══════════════ */}
-      <section style={{ padding: "7rem 8%", background: "var(--bg-primary)" }}>
+      {/* ═══════════════ OUR UPCOMING & PROPOSED WORK ═══════════════ */}
+      <section id="upcoming-proposed-work" style={{ padding: "7rem 8%", background: "var(--bg-primary)", color: "var(--text-primary)", borderTop: "1px solid var(--border-subtle)" }}>
         <div className="site-max-width">
           <Reveal>
-            <div style={{ textAlign: "center", maxWidth: "750px", margin: "0 auto 3.5rem" }}>
-              <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "0.8rem", fontWeight: 600 }}>
-                [ Direct Site Archives ]
-              </span>
-              <h2 className="serif" style={{ fontSize: "clamp(2.4rem, 4vw, 3.8rem)", fontWeight: 400, marginBottom: "1rem" }}>
-                Real Shoot Archives &amp; Walkthroughs
-              </h2>
-              <p style={{ color: "var(--text-secondary)", fontSize: "1rem", lineHeight: 1.8 }}>
-                Authentic high-resolution camera captures and on-site video walkthroughs from our latest luxury.
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: "4rem", flexWrap: "wrap", gap: "1.5rem" }}>
+              <div>
+                <span style={{ fontSize: "0.72rem", letterSpacing: "3px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "0.8rem", fontWeight: 600 }}>
+                  [ Upcoming &amp; Proposed Work ]
+                </span>
+                <h2 className="serif" style={{ fontSize: "clamp(2.2rem, 3.8vw, 3.4rem)", fontWeight: 400, color: "var(--text-primary)" }}>
+                  Our Upcoming &amp; Proposed Work ({proposedProjects.length})
+                </h2>
+              </div>
+              <p style={{ color: "var(--text-secondary)", fontSize: "0.96rem", maxWidth: "460px", lineHeight: 1.7, margin: 0 }}>
+                Explore 3D interior concepts and architectural proposals currently in execution planning across Pune &amp; PCMC. Click any concept to view all room renders.
               </p>
             </div>
           </Reveal>
 
-          {/* Media Filter Tabs */}
-          <div style={{ display: "flex", justifyContent: "center", gap: "0.8rem", flexWrap: "wrap", marginBottom: "3.5rem" }}>
-            {[
-              { id: "all", label: "All Media", icon: Layers },
-            ].map((tab) => {
-              const Icon = tab.icon;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setMediaTab(tab.id as any)}
-                  className={`filter-pill ${mediaTab === tab.id ? "active" : ""}`}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "0.5rem",
-                    padding: "0.75rem 1.4rem",
-                    fontSize: "0.78rem",
-                  }}
-                >
-                  <Icon size={14} />
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Media Items Grid */}
           <motion.div layout className="responsive-cards-grid">
-            <AnimatePresence>
-              {filteredMedia.map((m, idx) => (
-                <motion.div
-                  layout
-                  key={m.id}
-                  className="forge-card"
-                  initial={{ opacity: 0, y: 25 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.45, delay: idx * 0.05 }}
-                  onClick={() => setLightboxItem(m)}
-                  style={{
-                    cursor: "pointer",
-                    borderRadius: "6px",
-                    overflow: "hidden",
-                    background: "var(--bg-card)",
-                    borderColor: "var(--border-subtle)",
-                  }}
-                >
-                  <div style={{ position: "relative", height: "300px", width: "100%", overflow: "hidden" }}>
-                    {m.type === "video" ? (
-                      <>
-                        <video
-                          src={m.src}
-                          muted
-                          loop
-                          playsInline
-                          onMouseEnter={(e) => (e.currentTarget as HTMLVideoElement).play().catch(() => { })}
-                          onMouseLeave={(e) => (e.currentTarget as HTMLVideoElement).pause()}
-                          poster={m.poster}
-                          style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                        />
-                        <div style={{ position: "absolute", top: "1rem", right: "1rem", background: "#e8651c", color: "#fff", width: "36px", height: "36px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                          <Play size={16} fill="#fff" />
-                        </div>
-                      </>
-                    ) : (
-                      <Image
-                        src={m.src}
-                        alt={m.title}
-                        fill
-                        style={{ objectFit: "cover", transition: "transform 0.5s ease" }}
-                      />
-                    )}
-                    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%)" }} />
-                    <div style={{ position: "absolute", bottom: "1.2rem", left: "1.4rem", right: "1.4rem" }}>
-                      <span style={{ fontSize: "0.65rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "#e8651c", fontWeight: 600, display: "block", marginBottom: "0.2rem" }}>
-                        {m.type === "video" ? "WALKTHROUGH REEL" : "ARCHITECTURAL CAPTURE"}
-                      </span>
-                      <h4 className="serif" style={{ fontSize: "1.15rem", fontWeight: 400, color: "#fff", margin: 0 }}>
-                        {m.title}
-                      </h4>
-                    </div>
+            {proposedProjects.map((item, idx) => (
+              <motion.div
+                key={item.id}
+                className="forge-card"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.45, delay: (idx % 3) * 0.08 }}
+                onClick={() => setSelectedProject(item)}
+                style={{ cursor: "pointer", background: "var(--bg-card)", borderColor: "var(--border-subtle)", padding: "1.2rem", borderRadius: "6px" }}
+              >
+                <div style={{ position: "relative", height: "340px", overflow: "hidden", marginBottom: "1.3rem", borderRadius: "4px" }}>
+                  <div className="forge-card-img" style={{ width: "100%", height: "100%", position: "relative" }}>
+                    <ParallaxImg src={item.img} alt={item.title} speed={0.05} />
                   </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
+                  <span style={{ position: "absolute", top: "1rem", left: "1rem", background: "#e8651c", color: "#fff", fontSize: "0.64rem", letterSpacing: "2px", textTransform: "uppercase", padding: "0.35rem 0.9rem", zIndex: 3, fontWeight: 600, borderRadius: "2px" }}>
+                    PROPOSED
+                  </span>
+                  <span style={{ position: "absolute", top: "1rem", right: "1rem", background: "rgba(10,10,10,0.82)", backdropFilter: "blur(8px)", color: "#fff", fontSize: "0.62rem", letterSpacing: "1px", textTransform: "uppercase", padding: "0.35rem 0.75rem", zIndex: 3, fontWeight: 600, border: "1px solid rgba(255,255,255,0.15)", borderRadius: "999px" }}>
+                    {item.gallery.length} VIEWS
+                  </span>
+                  <div style={{ position: "absolute", bottom: "1rem", right: "1rem", background: "rgba(13,13,13,0.88)", backdropFilter: "blur(8px)", color: "#fff", padding: "0.45rem 0.9rem", fontSize: "0.7rem", letterSpacing: "1px", textTransform: "uppercase", zIndex: 3, display: "flex", alignItems: "center", gap: "0.45rem", borderRadius: "2px" }}>
+                    <span>PREVIEW CONCEPT</span> <Maximize2 size={12} />
+                  </div>
+                </div>
+
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+                  <div>
+                    <span style={{ fontSize: "0.68rem", letterSpacing: "1.8px", textTransform: "uppercase", color: "#e8651c", fontWeight: 600, display: "block", marginBottom: "0.3rem" }}>
+                      Proposed {item.projectCode} · {item.spaceFocus}
+                    </span>
+                    <h3 className="serif" style={{ fontSize: "1.45rem", fontWeight: 400, marginBottom: "0.3rem", color: "var(--text-primary)" }}>
+                      {item.title}
+                    </h3>
+                    <p style={{ fontSize: "0.82rem", color: "var(--text-muted)", letterSpacing: "0.8px" }}>
+                      {item.location} &nbsp;·&nbsp; {item.area}
+                    </p>
+                    <p style={{ color: "var(--text-secondary)", fontSize: "0.88rem", marginTop: "0.7rem", lineHeight: 1.6, maxWidth: "380px" }}>
+                      {item.tagline}
+                    </p>
+                  </div>
+                  <ArrowUpRight size={20} color="#e8651c" style={{ flexShrink: 0, marginTop: "0.4rem" }} />
+                </div>
+              </motion.div>
+            ))}
           </motion.div>
         </div>
       </section>
@@ -794,13 +704,13 @@ export default function ProjectsPage() {
               style={{
                 maxWidth: "920px",
                 maxHeight: "92vh",
-                background: "#0d0d0d",
-                color: "#fff",
+                background: "var(--bg-modal-surface)",
+                color: "var(--text-primary)",
                 padding: "0",
                 borderRadius: "10px",
                 overflow: "hidden",
-                border: "1px solid rgba(255,255,255,0.12)",
-                boxShadow: "0 25px 60px rgba(0,0,0,0.8)",
+                border: "1px solid var(--border-medium)",
+                boxShadow: "0 25px 60px rgba(0,0,0,0.45)",
               }}
               initial={{ scale: 0.95, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
@@ -844,30 +754,30 @@ export default function ProjectsPage() {
                 </div>
 
                 {/* Right: Reel Information & Actions */}
-                <div style={{ padding: "2.5rem 2.2rem", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#111", borderLeft: "1px solid rgba(255,255,255,0.08)" }}>
+                <div style={{ padding: "2.5rem 2.2rem", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "var(--bg-modal-card)", borderLeft: "1px solid var(--border-subtle)" }}>
                   <div>
                     {/* Header meta */}
                     <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "1rem" }}>
                       <span className="project-reel-badge-live">
                         <span className="pulse-dot" /> {activeReelModal.categoryLabel}
                       </span>
-                      <span style={{ fontSize: "0.75rem", color: "#888" }}>{activeReelModal.location}</span>
+                      <span style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>{activeReelModal.location}</span>
                     </div>
 
-                    <h3 className="serif" style={{ fontSize: "1.8rem", fontWeight: 400, color: "#fff", lineHeight: 1.3, marginBottom: "1.2rem" }}>
+                    <h3 className="serif" style={{ fontSize: "1.8rem", fontWeight: 400, color: "var(--text-primary)", lineHeight: 1.3, marginBottom: "1.2rem" }}>
                       {activeReelModal.title}
                     </h3>
 
-                    <p style={{ color: "#bbb", fontSize: "0.95rem", lineHeight: 1.7, marginBottom: "1.8rem" }}>
+                    <p style={{ color: "var(--text-secondary)", fontSize: "0.95rem", lineHeight: 1.7, marginBottom: "1.8rem" }}>
                       {activeReelModal.description}
                     </p>
 
                     {/* Architectural Highlights */}
-                    <div style={{ background: "rgba(255,255,255,0.03)", padding: "1.2rem", borderRadius: "6px", border: "1px solid rgba(255,255,255,0.06)", marginBottom: "1.8rem" }}>
+                    <div style={{ background: "var(--bg-surface-elevated)", padding: "1.2rem", borderRadius: "6px", border: "1px solid var(--border-subtle)", marginBottom: "1.8rem" }}>
                       <span style={{ fontSize: "0.68rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "#e8651c", display: "block", marginBottom: "0.5rem", fontWeight: 700 }}>
                         Spatial Scope
                       </span>
-                      <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem", fontSize: "0.86rem", color: "#ccc" }}>
+                      <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem", fontSize: "0.86rem", color: "var(--text-secondary)" }}>
                         <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                           <Check size={13} color="#e8651c" /> 100% In-House Factory Joinery
                         </div>
@@ -882,7 +792,7 @@ export default function ProjectsPage() {
                   </div>
 
                   {/* Actions Bottom */}
-                  <div style={{ borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: "1.5rem" }}>
+                  <div style={{ borderTop: "1px solid var(--border-subtle)", paddingTop: "1.5rem" }}>
                     <div style={{ display: "flex", gap: "0.8rem", marginBottom: "1rem" }}>
                       <ForgeButton href="/contact" variant="shimmer" style={{ flex: 1, textAlign: "center" }} onClick={() => setActiveReelModal(null)}>
                         <span>COMMISSION THIS DESIGN →</span>
@@ -899,20 +809,20 @@ export default function ProjectsPage() {
                         justifyContent: "center",
                         gap: "8px",
                         fontSize: "0.82rem",
-                        color: "#aaa",
+                        color: "var(--text-secondary)",
                         textDecoration: "none",
                         padding: "0.6rem",
                         borderRadius: "4px",
-                        border: "1px solid rgba(255,255,255,0.1)",
+                        border: "1px solid var(--border-medium)",
                         transition: "all 0.2s",
                       }}
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.color = "#fff";
+                        e.currentTarget.style.color = "var(--text-primary)";
                         e.currentTarget.style.borderColor = "#e8651c";
                       }}
                       onMouseLeave={(e) => {
-                        e.currentTarget.style.color = "#aaa";
-                        e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)";
+                        e.currentTarget.style.color = "var(--text-secondary)";
+                        e.currentTarget.style.borderColor = "var(--border-medium)";
                       }}
                     >
                       <InstagramIcon size={16} color="#e8651c" />
@@ -927,67 +837,6 @@ export default function ProjectsPage() {
         )}
       </AnimatePresence>
 
-      {/* ═══════════════ MEDIA LIGHTBOX MODAL ═══════════════ */}
-      <AnimatePresence>
-        {lightboxItem && (
-          <motion.div
-            className="modal-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setLightboxItem(null)}
-          >
-            <motion.div
-              className="modal-content"
-              style={{ maxWidth: "980px", maxHeight: "90vh", background: "#0a0a0a", color: "#fff", padding: "1.5rem" }}
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                className="close-modal"
-                style={{ color: "#fff", background: "rgba(0,0,0,0.7)", width: "38px", height: "38px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 10 }}
-                onClick={() => setLightboxItem(null)}
-              >
-                <X size={20} />
-              </button>
-
-              <div style={{ position: "relative", minHeight: "480px", maxHeight: "70vh", width: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                {lightboxItem.type === "video" ? (
-                  <video
-                    src={lightboxItem.src}
-                    controls
-                    autoPlay
-                    playsInline
-                    style={{ maxWidth: "100%", maxHeight: "65vh", borderRadius: "4px" }}
-                  />
-                ) : (
-                  <div style={{ position: "relative", width: "100%", height: "65vh" }}>
-                    <Image
-                      src={lightboxItem.src}
-                      alt={lightboxItem.title}
-                      fill
-                      style={{ objectFit: "contain" }}
-                    />
-                  </div>
-                )}
-              </div>
-
-              <div style={{ marginTop: "1.2rem", display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: "1rem" }}>
-                <div>
-                  <h3 className="serif" style={{ fontSize: "1.4rem", margin: 0, fontWeight: 400 }}>{lightboxItem.title}</h3>
-                  <span style={{ fontSize: "0.78rem", color: "#888" }}>Vivid Interiors Pune Project Archives</span>
-                </div>
-                <ForgeButton href="/contact" variant="shimmer" onClick={() => setLightboxItem(null)}>
-                  <span>INQUIRE FOR YOUR PROPERTY →</span>
-                </ForgeButton>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/* ═══════════════ CLIENT SPOTLIGHT ═══════════════ */}
       <section style={{ padding: "8rem 8%", background: "var(--bg-card)", textAlign: "center", borderTop: "1px solid var(--border-subtle)" }}>
         <Reveal>
@@ -995,7 +844,7 @@ export default function ProjectsPage() {
             [ Client Spotlight ]
           </span>
           <p className="serif" style={{ fontSize: "clamp(1.8rem, 3.2vw, 2.8rem)", maxWidth: "860px", margin: "0 auto 2.5rem", lineHeight: 1.4, color: "var(--text-primary)" }}>
-            &ldquo;Vivid Interiors transformed our Model Colony duplex into an architectural masterpiece. The level of joinery detail and the lighting composition exceeds the finest luxury hotels we have visited.&rdquo;
+            &ldquo;Vivid Interiors transformed our Model Colony duplex into an architectural masterpiece. The level of joinery detail and the lighting composition exceeds the finest luxury.&rdquo;
           </p>
           <span style={{ fontSize: "0.85rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--text-muted)", fontWeight: 600 }}>
             Rajesh &amp; Malini Singhania &nbsp;·&nbsp; Model Colony, Pune
@@ -1020,7 +869,7 @@ export default function ProjectsPage() {
           >
             <motion.div
               className="modal-content"
-              style={{ maxWidth: "900px", maxHeight: "90vh", overflowY: "auto", background: "#0d0d0d", color: "#fff" }}
+              style={{ maxWidth: "900px", maxHeight: "90vh", overflowY: "auto", background: "var(--bg-modal-surface)", color: "var(--text-primary)", border: "1px solid var(--border-medium)" }}
               initial={{ scale: 0.95, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
@@ -1036,24 +885,54 @@ export default function ProjectsPage() {
 
               <div style={{ position: "relative", height: "400px", width: "100%" }}>
                 <Image src={selectedProject.img} alt={selectedProject.title} fill style={{ objectFit: "cover" }} />
-                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, #0d0d0d 0%, transparent 60%)" }} />
+                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(10,10,10,0.85) 0%, transparent 65%)" }} />
                 <div style={{ position: "absolute", bottom: "2rem", left: "2.5rem" }}>
                   <span style={{ background: "#e8651c", color: "#fff", fontSize: "0.68rem", letterSpacing: "2px", textTransform: "uppercase", padding: "0.4rem 1rem", display: "inline-block", marginBottom: "0.8rem", fontWeight: 600, borderRadius: "2px" }}>
                     {selectedProject.category}
                   </span>
-                  <h2 className="serif" style={{ fontSize: "2.5rem", fontWeight: 400 }}>{selectedProject.title}</h2>
-                  <p style={{ color: "#aaa", fontSize: "0.9rem" }}>{selectedProject.location} · Completed {selectedProject.year}</p>
+                  <h2 className="serif" style={{ fontSize: "2.5rem", fontWeight: 400, color: "#fff" }}>{selectedProject.title}</h2>
+                  <p style={{ color: "#ddd", fontSize: "0.9rem" }}>{selectedProject.location} · {selectedProject.area}</p>
                 </div>
               </div>
 
               <div style={{ padding: "2.5rem 3rem" }}>
-                <p style={{ fontSize: "1.08rem", lineHeight: 1.8, color: "#ccc", marginBottom: "2.5rem" }}>
+                <p style={{ fontSize: "1.08rem", lineHeight: 1.8, color: "var(--text-secondary)", marginBottom: "2.5rem" }}>
                   {selectedProject.desc}
                 </p>
 
+                {/* Project Gallery Captures */}
+                {selectedProject.gallery && selectedProject.gallery.length > 0 && (
+                  <div style={{ marginBottom: "2.5rem" }}>
+                    <h4 style={{ fontSize: "0.75rem", letterSpacing: "2px", textTransform: "uppercase", color: "#e8651c", marginBottom: "1rem" }}>
+                      Project Photography Gallery
+                    </h4>
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "0.85rem" }}>
+                      {selectedProject.gallery.map((imgSrc, gIdx) => (
+                        <div
+                          key={gIdx}
+                          style={{
+                            position: "relative",
+                            height: "150px",
+                            borderRadius: "6px",
+                            overflow: "hidden",
+                            border: "1px solid var(--border-subtle)",
+                          }}
+                        >
+                          <Image
+                            src={imgSrc}
+                            alt={`${selectedProject.title} photo ${gIdx + 1}`}
+                            fill
+                            style={{ objectFit: "cover" }}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {/* Walkthrough Video Preview inside Project Modal if available */}
                 {selectedProject.walkthroughVideo && (
-                  <div style={{ marginBottom: "2.5rem", background: "#161616", padding: "1.5rem", borderRadius: "8px", border: "1px solid rgba(255,255,255,0.08)" }}>
+                  <div style={{ marginBottom: "2.5rem", background: "var(--bg-modal-card)", padding: "1.5rem", borderRadius: "8px", border: "1px solid var(--border-subtle)" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
                       <span style={{ fontSize: "0.72rem", letterSpacing: "2px", textTransform: "uppercase", color: "#e8651c", fontWeight: 700, display: "inline-flex", alignItems: "center", gap: "6px" }}>
                         <Play size={12} fill="#e8651c" /> PROJECT WALKTHROUGH REEL
@@ -1063,7 +942,7 @@ export default function ProjectsPage() {
                           href={selectedProject.instaUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          style={{ color: "#aaa", fontSize: "0.78rem", display: "inline-flex", alignItems: "center", gap: "5px", textDecoration: "none" }}
+                          style={{ color: "var(--text-muted)", fontSize: "0.78rem", display: "inline-flex", alignItems: "center", gap: "5px", textDecoration: "none" }}
                         >
                           <InstagramIcon size={13} color="#e8651c" /> Watch on Instagram
                         </a>
@@ -1081,14 +960,14 @@ export default function ProjectsPage() {
                   </div>
                 )}
 
-                <div className="responsive-form-grid" style={{ borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: "2rem", marginBottom: "2.5rem" }}>
+                <div className="responsive-form-grid" style={{ borderTop: "1px solid var(--border-subtle)", paddingTop: "2rem", marginBottom: "2.5rem" }}>
                   <div>
                     <h4 style={{ fontSize: "0.75rem", letterSpacing: "2px", textTransform: "uppercase", color: "#e8651c", marginBottom: "1rem" }}>
                       Curated Material Palette
                     </h4>
                     <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem" }}>
                       {selectedProject.materials.map((m, idx) => (
-                        <div key={idx} style={{ display: "flex", alignItems: "center", gap: "0.75rem", color: "#bbb", fontSize: "0.9rem" }}>
+                        <div key={idx} style={{ display: "flex", alignItems: "center", gap: "0.75rem", color: "var(--text-secondary)", fontSize: "0.9rem" }}>
                           <Check size={14} color="#e8651c" /> {m}
                         </div>
                       ))}
@@ -1101,7 +980,7 @@ export default function ProjectsPage() {
                     </h4>
                     <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem" }}>
                       {selectedProject.scope.map((s, idx) => (
-                        <div key={idx} style={{ display: "flex", alignItems: "center", gap: "0.75rem", color: "#bbb", fontSize: "0.9rem" }}>
+                        <div key={idx} style={{ display: "flex", alignItems: "center", gap: "0.75rem", color: "var(--text-secondary)", fontSize: "0.9rem" }}>
                           <Check size={14} color="#e8651c" /> {s}
                         </div>
                       ))}
@@ -1109,12 +988,12 @@ export default function ProjectsPage() {
                   </div>
                 </div>
 
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: "2rem", flexWrap: "wrap", gap: "1rem" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid var(--border-subtle)", paddingTop: "2rem", flexWrap: "wrap", gap: "1rem" }}>
                   <div>
-                    <span style={{ fontSize: "0.72rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "#888", display: "block" }}>
+                    <span style={{ fontSize: "0.72rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--text-muted)", display: "block" }}>
                       Location &amp; Scale
                     </span>
-                    <strong style={{ color: "#fff", fontSize: "1.1rem" }}>{selectedProject.location}</strong>
+                    <strong style={{ color: "var(--text-primary)", fontSize: "1.1rem" }}>{selectedProject.location}</strong>
                   </div>
                   <ForgeButton href="/contact" variant="shimmer" onClick={() => setSelectedProject(null)}>
                     <span>COMMISSION A RESIDENCE →</span>

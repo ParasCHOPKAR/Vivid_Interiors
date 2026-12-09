@@ -726,7 +726,7 @@ export default function CareersPage() {
       {/* ─────────────────────────────────────────────────────────────
           5. SPONTANEOUS APPLICATION / DIRECT HR TOUCHPOINT
           ───────────────────────────────────────────────────────────── */}
-      <section style={{ padding: "6.5rem 8%", background: "#0a0a0a", color: "#fff" }}>
+      <section style={{ padding: "6.5rem 8%", background: "var(--bg-primary, #f7f6f2)", color: "var(--text-primary, #121212)", borderTop: "1px solid var(--border-subtle)" }}>
         <div style={{ maxWidth: "1280px", margin: "0 auto", textAlign: "center" }}>
           <span
             style={{
@@ -741,10 +741,10 @@ export default function CareersPage() {
           >
             [ General Inquiries ]
           </span>
-          <h2 className="serif" style={{ fontSize: "clamp(2.4rem, 4.2vw, 3.6rem)", fontWeight: 400, color: "#fff", marginBottom: "1.2rem" }}>
+          <h2 className="serif" style={{ fontSize: "clamp(2.4rem, 4.2vw, 3.6rem)", fontWeight: 400, color: "var(--text-primary)", marginBottom: "1.2rem" }}>
             Don&apos;t See Your Exact Role?
           </h2>
-          <p style={{ color: "#aaa", fontSize: "1.02rem", maxWidth: "620px", margin: "0 auto 2.8rem", lineHeight: 1.8 }}>
+          <p style={{ color: "var(--text-secondary)", fontSize: "1.02rem", maxWidth: "620px", margin: "0 auto 2.8rem", lineHeight: 1.8 }}>
             We are always eager to welcome outstanding architects, site supervisors, BIM visualizers, and spatial artists. Send your portfolio directly to our senior directors.
           </p>
 
@@ -784,17 +784,17 @@ export default function CareersPage() {
                 letterSpacing: "1.5px",
                 textTransform: "uppercase",
                 fontWeight: 600,
-                background: "rgba(37, 211, 102, 0.15)",
-                color: "#25D366",
-                border: "1px solid rgba(37, 211, 102, 0.4)",
+                background: "rgba(37, 211, 102, 0.14)",
+                color: "#15803d",
+                border: "1px solid rgba(37, 211, 102, 0.45)",
               }}
             >
-              <WhatsAppIcon size={16} color="#25D366" />
+              <WhatsAppIcon size={16} color="#15803d" />
               <span>Connect on WhatsApp</span>
             </a>
           </div>
 
-          <div style={{ marginTop: "3.5rem", paddingTop: "2.5rem", borderTop: "1px solid rgba(255,255,255,0.08)", display: "flex", justifyContent: "center", gap: "2.5rem", flexWrap: "wrap", fontSize: "0.85rem", color: "#888" }}>
+          <div style={{ marginTop: "3.5rem", paddingTop: "2.5rem", borderTop: "1px solid var(--border-subtle)", display: "flex", justifyContent: "center", gap: "2.5rem", flexWrap: "wrap", fontSize: "0.85rem", color: "var(--text-muted)" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
               <MapPin size={15} color="#e8651c" />
               <span>B8, New Meenal Society, Nal Stop Chowk, Karve Road, Erandwane, Pune 411004</span>

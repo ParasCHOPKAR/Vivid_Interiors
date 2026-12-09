@@ -55,14 +55,10 @@ export default function FloatingActions() {
               width: "48px",
               height: "48px",
               borderRadius: "50%",
-              backgroundColor: "#111",
-              color: "#fff",
-              border: "1px solid rgba(255,255,255,0.1)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               cursor: "pointer",
-              boxShadow: "0 10px 25px rgba(0,0,0,0.2)",
               transition: "background-color 0.3s ease"
             }}
             aria-label="Scroll to top"
@@ -88,14 +84,10 @@ export default function FloatingActions() {
           width: "56px",
           height: "56px",
           borderRadius: "50%",
-          backgroundColor: "#111", 
-          color: "#fff",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           cursor: "pointer",
-          boxShadow: "0 10px 25px rgba(0,0,0,0.2)",
-          border: "1px solid rgba(255,255,255,0.15)",
           transition: "background-color 0.3s ease, color 0.3s ease",
           position: "relative",
         }}

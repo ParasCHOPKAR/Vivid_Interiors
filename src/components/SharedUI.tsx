@@ -60,7 +60,7 @@ export function ForgeButton({
   children: React.ReactNode;
   className?: string;
   style?: React.CSSProperties;
-  variant?: "shimmer" | "orange" | "dark" | "ghost";
+  variant?: "shimmer" | "orange" | "dark" | "ghost" | "ghost-theme";
 }) {
   const baseClass =
     variant === "shimmer"
@@ -69,6 +69,8 @@ export function ForgeButton({
       ? "btn-orange"
       : variant === "ghost"
       ? "btn-ghost"
+      : variant === "ghost-theme"
+      ? "btn-ghost-theme"
       : "btn-dark";
 
   const content = typeof children === "string" ? <LetterRoll text={children} /> : children;
@@ -296,7 +298,7 @@ export function PageHero({
           style={{
             position: "absolute",
             inset: 0,
-            background: "linear-gradient(to top, #0a0a0a 0%, transparent 45%)",
+            background: "linear-gradient(to top, rgba(10,10,10,0.45) 0%, transparent 45%)",
           }}
         />
       </motion.div>

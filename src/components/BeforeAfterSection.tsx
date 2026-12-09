@@ -22,7 +22,7 @@ interface Transformation {
 const transformations: Transformation[] = [
   {
     id: "villa-living",
-    title: "The Karve Estate — Living Sanctuary",
+    title: "The Kothrud Bedroom Designs— Living Sanctuary",
     location: "Karve Road / Erandwane, Pune",
     scope: "Full Turnkey Interior & Civil Restructuring",
     duration: "115 Days",

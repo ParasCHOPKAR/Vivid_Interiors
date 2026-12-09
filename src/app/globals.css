@@ -1,15 +1,19 @@
 :root,
 [data-theme="light"] {
   --theme: light;
-  --bg-primary: #f5f4ef;
-  --bg-page: #faf9f6;
-  --bg-page-alt: #ffffff;
+  --bg-primary: #f7f6f2;
+  --bg-page: #ffffff;
+  --bg-page-alt: #f5f4ef;
   --bg-surface: #ffffff;
-  --bg-surface-elevated: #f0eee6;
+  --bg-surface-elevated: #eceae2;
   --bg-card: #ffffff;
   --bg-card-border: rgba(0, 0, 0, 0.08);
   --bg-card-hover: #f9f8f4;
-  --bg-dark-section: #0d0d0d;
+  --bg-dark-section: #f7f6f2;
+  --bg-footer-cta: #f5f4ef;
+  --bg-footer: #ffffff;
+  --bg-modal-surface: #ffffff;
+  --bg-modal-card: #f5f4ef;
 
   --text-primary: #121212;
   --text-secondary: #404040;
@@ -80,6 +84,10 @@
   --bg-card-border: rgba(255, 255, 255, 0.08);
   --bg-card-hover: #1b1b1b;
   --bg-dark-section: #080808;
+  --bg-footer-cta: #0d0d0d;
+  --bg-footer: #080808;
+  --bg-modal-surface: #0d0d0d;
+  --bg-modal-card: #161616;
 
   --text-primary: #f5f5f5;
   --text-secondary: #c8c8c8;
@@ -404,13 +412,24 @@ a {
   transition: opacity 0.2s ease;
 }
 
+.footer-logo-img {
+  width: 170px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: none !important;
+  transition: opacity 0.2s ease;
+}
+
 /* Theme-adaptive logo text:
    - Dark theme: Authentic orange icon + WHITE text (/images/logo.png)
    - White / Light background: Authentic orange icon + BLACK text (/images/logo-dark-text.png) */
-.brand-logo-img.logo-dark-theme {
+.brand-logo-img.logo-dark-theme,
+.footer-logo-img.logo-dark-theme {
   display: block !important;
 }
-.brand-logo-img.logo-light-theme {
+.brand-logo-img.logo-light-theme,
+.footer-logo-img.logo-light-theme {
   display: none !important;
 }
 
@@ -418,27 +437,33 @@ a {
 [data-theme="light"] .brand-logo-img.logo-dark-theme,
 :root:not([data-theme="dark"]) .brand-logo-img.logo-dark-theme,
 .theme-light .brand-logo-img.logo-dark-theme,
-.brand.is-light .brand-logo-img.logo-dark-theme {
+.brand.is-light .brand-logo-img.logo-dark-theme,
+[data-theme="light"] .footer-logo-img.logo-dark-theme,
+:root:not([data-theme="dark"]) .footer-logo-img.logo-dark-theme {
   display: none !important;
 }
 
 [data-theme="light"] .brand-logo-img.logo-light-theme,
 :root:not([data-theme="dark"]) .brand-logo-img.logo-light-theme,
 .theme-light .brand-logo-img.logo-light-theme,
-.brand.is-light .brand-logo-img.logo-light-theme {
+.brand.is-light .brand-logo-img.logo-light-theme,
+[data-theme="light"] .footer-logo-img.logo-light-theme,
+:root:not([data-theme="dark"]) .footer-logo-img.logo-light-theme {
   display: block !important;
 }
 
 /* Dark background / Dark theme: ALWAYS show the white-text logo */
 [data-theme="dark"] .brand-logo-img.logo-dark-theme,
 .theme-dark .brand-logo-img.logo-dark-theme,
-.brand.is-dark .brand-logo-img.logo-dark-theme {
+.brand.is-dark .brand-logo-img.logo-dark-theme,
+[data-theme="dark"] .footer-logo-img.logo-dark-theme {
   display: block !important;
 }
 
 [data-theme="dark"] .brand-logo-img.logo-light-theme,
 .theme-dark .brand-logo-img.logo-light-theme,
-.brand.is-dark .brand-logo-img.logo-light-theme {
+.brand.is-dark .brand-logo-img.logo-light-theme,
+[data-theme="dark"] .footer-logo-img.logo-light-theme {
   display: none !important;
 }
 
@@ -1119,14 +1144,14 @@ a {
 }
 
 .modal-content {
-  background: #fff;
-  color: #000;
+  background: var(--bg-modal-surface);
+  color: var(--text-primary);
   border-radius: 8px;
   width: 90%;
   max-width: 800px;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
 }
 
 .close-modal {
@@ -1137,7 +1162,7 @@ a {
   border: none;
   font-size: 1.5rem;
   cursor: pointer;
-  color: #999;
+  color: var(--text-muted);
 }
 
 .modal-inner {
@@ -1147,8 +1172,8 @@ a {
 .modal-left {
   flex: 1;
   padding: 3rem;
-  background: #2a3b5c;
-  color: #fff;
+  background: var(--bg-modal-card);
+  color: var(--text-primary);
   text-align: center;
 }
 
@@ -1185,7 +1210,7 @@ a {
   align-items: center;
   justify-content: center;
   height: 28px;
-  color: #888;
+  color: var(--text-muted);
   font-size: 0.75rem;
   font-weight: 600;
 }
@@ -1193,7 +1218,7 @@ a {
 .calendar-day-btn {
   background: transparent;
   border: 1px solid transparent;
-  color: #eee;
+  color: var(--text-primary);
   width: 30px;
   height: 30px;
   border-radius: 50%;
@@ -1209,8 +1234,8 @@ a {
 }
 
 .calendar-day-btn:hover:not(:disabled) {
-  background: rgba(232, 101, 28, 0.25);
-  color: #fff;
+  background: rgba(232, 101, 28, 0.18);
+  color: var(--text-primary);
   border-color: rgba(232, 101, 28, 0.5);
 }
 
@@ -1635,9 +1660,9 @@ section {
   font-size: 0.72rem;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  background: rgba(255, 255, 255, 0.05);
-  color: #aaa;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--bg-surface, rgba(255, 255, 255, 0.05));
+  color: var(--text-secondary, #aaa);
+  border: 1px solid var(--border-medium, rgba(255, 255, 255, 0.12));
   cursor: pointer;
   transition: all 0.3s ease;
 }
@@ -1863,8 +1888,8 @@ section {
 /* Forge Subtle Carbon Card Border & Hover Glow */
 .forge-card {
   position: relative;
-  background: #111111;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.08));
   overflow: hidden;
   transition: border-color 0.4s ease, transform 0.4s cubic-bezier(0.43, 0.195, 0.02, 1), box-shadow 0.4s ease;
 }
@@ -2011,15 +2036,16 @@ button {
 
 /* Floating Actions theme responsiveness */
 [data-theme="light"] .floating-action-btn {
-  background-color: #1a1a1a;
-  color: #ffffff;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  background-color: #ffffff;
+  color: #121212;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
 }
 
 [data-theme="dark"] .floating-action-btn {
   background-color: #1a1a1a;
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
 }
 
@@ -2402,8 +2428,8 @@ video {
   width: 240px;
   flex-shrink: 0;
   margin-right: 2.25rem;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(0, 0, 0, 0.08));
   border-radius: 10px;
   padding: 1.4rem;
   text-align: center;
@@ -2417,5 +2443,5 @@ video {
 .client-marquee-card:hover {
   transform: translateY(-4px);
   border-color: rgba(232, 101, 28, 0.55);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--bg-card-hover, #f9f8f4);
 }
