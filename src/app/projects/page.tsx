@@ -1190,12 +1190,14 @@ export default function ProjectsPage() {
                             {vid.title}
                           </span>
                           <video
-                            src={vid.src}
                             controls
                             playsInline
                             preload="metadata"
                             style={{ width: "100%", maxHeight: "260px", borderRadius: "6px", background: "#000" }}
-                          />
+                          >
+                            <source src={vid.src} type="video/mp4" />
+                            Your browser does not support MP4 video playback.
+                          </video>
                         </div>
                       ))}
                     </div>

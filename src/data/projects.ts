@@ -22,6 +22,14 @@ export interface Project {
   videos?: { title: string; src: string }[];
 }
 
+// Project videos are stored in Git LFS. Vercel's normal Git checkout contains
+// LFS pointer files, so production playback must use GitHub's LFS media origin.
+// Development continues to use the local files from `public`.
+const projectVideoSource = (path: string) =>
+  process.env.NODE_ENV === "production"
+    ? `https://media.githubusercontent.com/media/ParasCHOPKAR/Vivid_Interiors/main/public${path}`
+    : path;
+
 export const allProjects: Project[] = [
   {
     id: "moshi-pcmc",
@@ -53,9 +61,9 @@ export const allProjects: Project[] = [
     materials: ["Fluted Velvet Headboards", "Stone Laminate Wardrobes", "Moulded Wall Paneling", "Brushed Brass Pendants"],
     scope: ["Complete Residential Design", "Custom Wardrobe & Window Seating", "Architectural Lighting Layout", "End-to-End Execution"],
     videos: [
-      { title: "Living Room Walkthrough", src: "/videos/projects/moshi-pcmc/living.mp4" },
-      { title: "Master Bedroom Tour", src: "/videos/projects/moshi-pcmc/bedroom-1.mp4" },
-      { title: "Second Bedroom Tour", src: "/videos/projects/moshi-pcmc/bedroom-2.mp4" },
+      { title: "Living Room Walkthrough", src: projectVideoSource("/videos/projects/moshi-pcmc/living.mp4") },
+      { title: "Master Bedroom Tour", src: projectVideoSource("/videos/projects/moshi-pcmc/bedroom-1.mp4") },
+      { title: "Second Bedroom Tour", src: projectVideoSource("/videos/projects/moshi-pcmc/bedroom-2.mp4") },
     ],
   },
   {
@@ -92,9 +100,9 @@ export const allProjects: Project[] = [
     walkthroughPoster: "/instagram-media/thumbnails/instagram_30_June__2026_DaNnOomMvbD.jpg",
     instaUrl: "https://www.instagram.com/reel/DaNnOomMvbD/",
     videos: [
-      { title: "Bedroom Walkthrough", src: "/videos/projects/model-colony-pune/bedroom-1.mp4" },
-      { title: "Suite Walkthrough", src: "/videos/projects/model-colony-pune/bedroom-2.mp4" },
-      { title: "Site Interior Tour", src: "/videos/projects/model-colony-pune/walkthrough.mp4" },
+      { title: "Bedroom Walkthrough", src: projectVideoSource("/videos/projects/model-colony-pune/bedroom-1.mp4") },
+      { title: "Suite Walkthrough", src: projectVideoSource("/videos/projects/model-colony-pune/bedroom-2.mp4") },
+      { title: "Site Interior Tour", src: projectVideoSource("/videos/projects/model-colony-pune/walkthrough.mp4") },
     ],
   },
   {
@@ -159,8 +167,8 @@ export const allProjects: Project[] = [
     materials: ["Solid Teak Indoor Swing", "Soft Neutral Upholstery", "Carved Timber Wall Medallions", "Backlit Onyx Pooja Unit"],
     scope: ["Living, Kitchen & Pooja Design", "Master & Guest Bedrooms", "Custom Entertainment Console", "End-to-End Contracting"],
     videos: [
-      { title: "Living Hall Walkthrough", src: "/videos/projects/wakad-pcmc/hall.mp4" },
-      { title: "Bedrooms Walkthrough", src: "/videos/projects/wakad-pcmc/bedrooms.mp4" },
+      { title: "Living Hall Walkthrough", src: projectVideoSource("/videos/projects/wakad-pcmc/hall.mp4") },
+      { title: "Bedrooms Walkthrough", src: projectVideoSource("/videos/projects/wakad-pcmc/bedrooms.mp4") },
     ],
   },
   {
@@ -193,10 +201,10 @@ export const allProjects: Project[] = [
     materials: ["Arched Wood Framing", "Backlit Smoked Glass Shelves", "Fluted Matte Wardrobes", "Botanical Wall Feature"],
     scope: ["Space-Optimized Planning", "Bespoke Bedroom Joinery", "Built-in Window Seating", "Complete Turnkey Fit-out"],
     videos: [
-      { title: "Living Hall Walkthrough", src: "/videos/projects/wakad-vtp-pcmc/hall.mp4" },
-      { title: "Modular Kitchen Walkthrough", src: "/videos/projects/wakad-vtp-pcmc/kitchen.mp4" },
-      { title: "First Bedroom Walkthrough", src: "/videos/projects/wakad-vtp-pcmc/bedroom-1.mp4" },
-      { title: "Second Bedroom Walkthrough", src: "/videos/projects/wakad-vtp-pcmc/bedroom-2.mp4" },
+      { title: "Living Hall Walkthrough", src: projectVideoSource("/videos/projects/wakad-vtp-pcmc/hall.mp4") },
+      { title: "Modular Kitchen Walkthrough", src: projectVideoSource("/videos/projects/wakad-vtp-pcmc/kitchen.mp4") },
+      { title: "First Bedroom Walkthrough", src: projectVideoSource("/videos/projects/wakad-vtp-pcmc/bedroom-1.mp4") },
+      { title: "Second Bedroom Walkthrough", src: projectVideoSource("/videos/projects/wakad-vtp-pcmc/bedroom-2.mp4") },
     ],
   },
   {
@@ -286,9 +294,9 @@ export const featuredHomeProjects: Project[] = [
     walkthroughPoster: "/instagram-media/thumbnails/instagram_30_June__2026_DaNnOomMvbD.jpg",
     instaUrl: "https://www.instagram.com/reel/DaNnOomMvbD/",
     videos: [
-      { title: "Bedroom Walkthrough", src: "/videos/projects/model-colony-pune/bedroom-1.mp4" },
-      { title: "Suite Walkthrough", src: "/videos/projects/model-colony-pune/bedroom-2.mp4" },
-      { title: "Site Interior Tour", src: "/videos/projects/model-colony-pune/walkthrough.mp4" },
+      { title: "Bedroom Walkthrough", src: projectVideoSource("/videos/projects/model-colony-pune/bedroom-1.mp4") },
+      { title: "Suite Walkthrough", src: projectVideoSource("/videos/projects/model-colony-pune/bedroom-2.mp4") },
+      { title: "Site Interior Tour", src: projectVideoSource("/videos/projects/model-colony-pune/walkthrough.mp4") },
     ],
   },
   {
