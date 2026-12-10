@@ -20,6 +20,8 @@ import {
   Camera,
   Sparkles,
   ExternalLink,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { InstagramIcon } from "@/components/SocialIcons";
 import {
@@ -281,6 +283,17 @@ const projectReels: ProjectReel[] = [
 export default function ProjectsPage() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [activeModalImgIdx, setActiveModalImgIdx] = useState(0);
+  const [modalSlideDir, setModalSlideDir] = useState<1 | -1>(1);
+  const [isModalHovered, setIsModalHovered] = useState(false);
+  const modalGalleryStripRef = useRef<HTMLDivElement>(null);
+
+  const openProjectModal = (proj: Project) => {
+    setSelectedProject(proj);
+    setActiveModalImgIdx(0);
+    setModalSlideDir(1);
+    setIsModalHovered(false);
+  };
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -290,10 +303,60 @@ export default function ProjectsPage() {
           allProjects.find((item) => item.id === projectId) ??
           featuredHomeProjects.find((item) => item.id === projectId) ??
           proposedProjects.find((item) => item.id === projectId);
-        if (match) setSelectedProject(match);
+        if (match) {
+          openProjectModal(match);
+        }
       }
     }
   }, []);
+
+  const modalGallery = selectedProject
+    ? selectedProject.gallery && selectedProject.gallery.length > 0
+      ? selectedProject.gallery
+      : [selectedProject.img]
+    : [];
+  const safeModalImgIdx = modalGallery.length > 0 ? activeModalImgIdx % modalGallery.length : 0;
+
+  const selectModalImage = (nextIdx: number) => {
+    if (modalGallery.length === 0) return;
+    const normalized = (nextIdx + modalGallery.length) % modalGallery.length;
+    setModalSlideDir(nextIdx >= safeModalImgIdx ? 1 : -1);
+    setActiveModalImgIdx(normalized);
+  };
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") {
+        setModalSlideDir(1);
+        setActiveModalImgIdx((prev) => (modalGallery.length > 0 ? (prev + 1) % modalGallery.length : 0));
+      } else if (e.key === "ArrowLeft") {
+        setModalSlideDir(-1);
+        setActiveModalImgIdx((prev) => (modalGallery.length > 0 ? (prev - 1 + modalGallery.length) % modalGallery.length : 0));
+      } else if (e.key === "Escape") {
+        setSelectedProject(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedProject, modalGallery.length]);
+
+  useEffect(() => {
+    if (!modalGalleryStripRef.current) return;
+    const activeThumb = modalGalleryStripRef.current.children[safeModalImgIdx] as HTMLElement | undefined;
+    if (activeThumb) {
+      activeThumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+  }, [safeModalImgIdx, selectedProject]);
+
+  useEffect(() => {
+    if (!selectedProject || modalGallery.length <= 1 || isModalHovered) return;
+    const timer = setInterval(() => {
+      setModalSlideDir(1);
+      setActiveModalImgIdx((prev) => (prev + 1) % modalGallery.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [selectedProject, modalGallery.length, isModalHovered]);
 
   // Project Reels category filter and modal
   const [activeReelCategory, setActiveReelCategory] = useState<"all" | "living" | "bedroom" | "kitchen" | "kids" | "site">("all");
@@ -435,18 +498,15 @@ export default function ProjectsPage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                onClick={() => setSelectedProject(p)}
+                onClick={() => openProjectModal(p)}
                 style={{ cursor: "pointer", background: "var(--bg-card)", borderColor: "var(--border-subtle)", padding: "1.2rem", borderRadius: "6px" }}
               >
                 <div style={{ position: "relative", height: "420px", overflow: "hidden", marginBottom: "1.5rem", borderRadius: "4px" }}>
                   <div className="forge-card-img" style={{ width: "100%", height: "100%", position: "relative" }}>
                     <ParallaxImg src={p.img} alt={p.title} speed={0.06} />
                   </div>
-                  <span style={{ position: "absolute", top: "1.2rem", left: "1.2rem", background: "#e8651c", color: "#fff", fontSize: "0.65rem", letterSpacing: "2px", textTransform: "uppercase", padding: "0.4rem 1rem", zIndex: 3, fontWeight: 600, borderRadius: "2px" }}>
-                    {p.category}
-                  </span>
 
-                  {p.walkthroughVideo && (
+                  {(p.walkthroughVideo || (p.videos && p.videos.length > 0)) && (
                     <span style={{ position: "absolute", top: "1.2rem", right: "1.2rem", background: "rgba(10,10,10,0.85)", backdropFilter: "blur(8px)", color: "#fff", fontSize: "0.62rem", letterSpacing: "1px", textTransform: "uppercase", padding: "0.35rem 0.75rem", zIndex: 3, fontWeight: 600, display: "inline-flex", alignItems: "center", gap: "5px", border: "1px solid rgba(255,255,255,0.15)", borderRadius: "999px" }}>
                       <Play size={10} fill="#e8651c" color="#e8651c" /> REEL AVAILABLE
                     </span>
@@ -647,7 +707,7 @@ export default function ProjectsPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.45, delay: (idx % 3) * 0.08 }}
-                onClick={() => setSelectedProject(item)}
+                onClick={() => openProjectModal(item)}
                 style={{ cursor: "pointer", background: "var(--bg-card)", borderColor: "var(--border-subtle)", padding: "1.2rem", borderRadius: "6px" }}
               >
                 <div style={{ position: "relative", height: "340px", overflow: "hidden", marginBottom: "1.3rem", borderRadius: "4px" }}>
@@ -883,13 +943,109 @@ export default function ProjectsPage() {
                 <X size={20} />
               </button>
 
-              <div style={{ position: "relative", height: "400px", width: "100%" }}>
-                <Image src={selectedProject.img} alt={selectedProject.title} fill style={{ objectFit: "cover" }} />
-                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(10,10,10,0.85) 0%, transparent 65%)" }} />
-                <div style={{ position: "absolute", bottom: "2rem", left: "2.5rem" }}>
-                  <span style={{ background: "#e8651c", color: "#fff", fontSize: "0.68rem", letterSpacing: "2px", textTransform: "uppercase", padding: "0.4rem 1rem", display: "inline-block", marginBottom: "0.8rem", fontWeight: 600, borderRadius: "2px" }}>
-                    {selectedProject.category}
-                  </span>
+              {/* Main Sliding Hero Showcase */}
+              <div
+                onMouseEnter={() => setIsModalHovered(true)}
+                onMouseLeave={() => setIsModalHovered(false)}
+                style={{ position: "relative", height: "440px", width: "100%", overflow: "hidden", background: "#080808" }}
+              >
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={modalGallery[safeModalImgIdx] ?? selectedProject.img}
+                    initial={{ opacity: 0, x: modalSlideDir * 40 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -modalSlideDir * 40 }}
+                    transition={{ duration: 0.28, ease: "easeOut" }}
+                    style={{ position: "absolute", inset: 0 }}
+                  >
+                    <Image
+                      src={modalGallery[safeModalImgIdx] ?? selectedProject.img}
+                      alt={`${selectedProject.title} — View ${safeModalImgIdx + 1}`}
+                      fill
+                      style={{ objectFit: "cover" }}
+                    />
+                  </motion.div>
+                </AnimatePresence>
+
+                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(10,10,10,0.86) 0%, transparent 62%)", pointerEvents: "none" }} />
+
+                {modalGallery.length > 1 && (
+                  <>
+                    <div
+                      style={{
+                        position: "absolute",
+                        top: "1.2rem",
+                        left: "1.5rem",
+                        background: "rgba(10,10,10,0.72)",
+                        backdropFilter: "blur(8px)",
+                        color: "#fff",
+                        fontSize: "0.7rem",
+                        letterSpacing: "1.5px",
+                        padding: "0.35rem 0.85rem",
+                        borderRadius: "999px",
+                        border: "1px solid rgba(255,255,255,0.16)",
+                        zIndex: 8,
+                        fontWeight: 600,
+                      }}
+                    >
+                      {safeModalImgIdx + 1} / {modalGallery.length}
+                    </div>
+
+                    <button
+                      type="button"
+                      aria-label="Previous image"
+                      onClick={() => selectModalImage(safeModalImgIdx - 1)}
+                      style={{
+                        position: "absolute",
+                        left: "1rem",
+                        top: "50%",
+                        transform: "translateY(-50%)",
+                        width: "42px",
+                        height: "42px",
+                        borderRadius: "50%",
+                        background: "rgba(10,10,10,0.68)",
+                        backdropFilter: "blur(8px)",
+                        color: "#fff",
+                        border: "1px solid rgba(255,255,255,0.22)",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        cursor: "pointer",
+                        zIndex: 8,
+                      }}
+                    >
+                      <ChevronLeft size={20} />
+                    </button>
+
+                    <button
+                      type="button"
+                      aria-label="Next image"
+                      onClick={() => selectModalImage(safeModalImgIdx + 1)}
+                      style={{
+                        position: "absolute",
+                        right: "1rem",
+                        top: "50%",
+                        transform: "translateY(-50%)",
+                        width: "42px",
+                        height: "42px",
+                        borderRadius: "50%",
+                        background: "rgba(10,10,10,0.68)",
+                        backdropFilter: "blur(8px)",
+                        color: "#fff",
+                        border: "1px solid rgba(255,255,255,0.22)",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        cursor: "pointer",
+                        zIndex: 8,
+                      }}
+                    >
+                      <ChevronRight size={20} />
+                    </button>
+                  </>
+                )}
+
+                <div style={{ position: "absolute", bottom: "1.8rem", left: "2.5rem", right: "2.5rem", pointerEvents: "none" }}>
                   <h2 className="serif" style={{ fontSize: "2.5rem", fontWeight: 400, color: "#fff" }}>{selectedProject.title}</h2>
                   <p style={{ color: "#ddd", fontSize: "0.9rem" }}>{selectedProject.location} · {selectedProject.area}</p>
                 </div>
@@ -900,38 +1056,151 @@ export default function ProjectsPage() {
                   {selectedProject.desc}
                 </p>
 
-                {/* Project Gallery Captures */}
-                {selectedProject.gallery && selectedProject.gallery.length > 0 && (
+                {/* Interactive Sliding Gallery Strip */}
+                {modalGallery.length > 0 && (
                   <div style={{ marginBottom: "2.5rem" }}>
-                    <h4 style={{ fontSize: "0.75rem", letterSpacing: "2px", textTransform: "uppercase", color: "#e8651c", marginBottom: "1rem" }}>
-                      Project Photography Gallery
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem", gap: "1rem" }}>
+                      <h4 style={{ fontSize: "0.75rem", letterSpacing: "2px", textTransform: "uppercase", color: "#e8651c", margin: 0 }}>
+                        Project Photography Gallery ({modalGallery.length})
+                      </h4>
+                      {modalGallery.length > 1 && (
+                        <div style={{ display: "flex", gap: "0.45rem" }}>
+                          <button
+                            type="button"
+                            aria-label="Slide gallery left"
+                            onClick={() => selectModalImage(safeModalImgIdx - 1)}
+                            style={{
+                              width: "32px",
+                              height: "32px",
+                              borderRadius: "50%",
+                              background: "var(--bg-surface-elevated)",
+                              border: "1px solid var(--border-medium)",
+                              color: "var(--text-primary)",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              cursor: "pointer",
+                            }}
+                          >
+                            <ChevronLeft size={16} />
+                          </button>
+                          <button
+                            type="button"
+                            aria-label="Slide gallery right"
+                            onClick={() => selectModalImage(safeModalImgIdx + 1)}
+                            style={{
+                              width: "32px",
+                              height: "32px",
+                              borderRadius: "50%",
+                              background: "var(--bg-surface-elevated)",
+                              border: "1px solid var(--border-medium)",
+                              color: "var(--text-primary)",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              cursor: "pointer",
+                            }}
+                          >
+                            <ChevronRight size={16} />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+
+                    <div
+                      ref={modalGalleryStripRef}
+                      style={{
+                        display: "flex",
+                        gap: "0.75rem",
+                        overflowX: "auto",
+                        paddingBottom: "0.5rem",
+                        scrollSnapType: "x proximity",
+                      }}
+                    >
+                      {modalGallery.map((imgSrc, gIdx) => {
+                        const isActive = gIdx === safeModalImgIdx;
+                        return (
+                          <button
+                            key={`${imgSrc}-${gIdx}`}
+                            type="button"
+                            onClick={() => selectModalImage(gIdx)}
+                            aria-label={`View image ${gIdx + 1} in main display`}
+                            style={{
+                              position: "relative",
+                              flexShrink: 0,
+                              width: "148px",
+                              height: "102px",
+                              borderRadius: "6px",
+                              overflow: "hidden",
+                              border: isActive ? "2px solid #e8651c" : "1px solid var(--border-subtle)",
+                              padding: 0,
+                              cursor: "pointer",
+                              opacity: isActive ? 1 : 0.72,
+                              transition: "all 0.2s ease",
+                              scrollSnapAlign: "start",
+                              background: "#111",
+                            }}
+                          >
+                            <Image
+                              src={imgSrc}
+                              alt={`${selectedProject.title} photo ${gIdx + 1}`}
+                              fill
+                              style={{ objectFit: "cover" }}
+                            />
+                            <span
+                              style={{
+                                position: "absolute",
+                                bottom: "4px",
+                                right: "6px",
+                                background: isActive ? "#e8651c" : "rgba(0,0,0,0.65)",
+                                color: "#fff",
+                                fontSize: "0.62rem",
+                                padding: "1px 6px",
+                                borderRadius: "999px",
+                                fontWeight: 600,
+                              }}
+                            >
+                              {gIdx + 1}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {/* Project Walkthrough Videos (from Drive folder) */}
+                {selectedProject.videos && selectedProject.videos.length > 0 ? (
+                  <div style={{ marginBottom: "2.5rem" }}>
+                    <h4 style={{ fontSize: "0.75rem", letterSpacing: "2px", textTransform: "uppercase", color: "#e8651c", marginBottom: "1rem", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                      <Play size={12} fill="#e8651c" /> Project Walkthrough Videos ({selectedProject.videos.length})
                     </h4>
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "0.85rem" }}>
-                      {selectedProject.gallery.map((imgSrc, gIdx) => (
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "1rem" }}>
+                      {selectedProject.videos.map((vid, vIdx) => (
                         <div
-                          key={gIdx}
+                          key={`${vid.src}-${vIdx}`}
                           style={{
-                            position: "relative",
-                            height: "150px",
-                            borderRadius: "6px",
-                            overflow: "hidden",
+                            background: "var(--bg-modal-card)",
                             border: "1px solid var(--border-subtle)",
+                            borderRadius: "8px",
+                            padding: "0.9rem",
                           }}
                         >
-                          <Image
-                            src={imgSrc}
-                            alt={`${selectedProject.title} photo ${gIdx + 1}`}
-                            fill
-                            style={{ objectFit: "cover" }}
+                          <span style={{ fontSize: "0.78rem", fontWeight: 600, color: "var(--text-primary)", display: "block", marginBottom: "0.6rem" }}>
+                            {vid.title}
+                          </span>
+                          <video
+                            src={vid.src}
+                            controls
+                            playsInline
+                            preload="metadata"
+                            style={{ width: "100%", maxHeight: "260px", borderRadius: "6px", background: "#000" }}
                           />
                         </div>
                       ))}
                     </div>
                   </div>
-                )}
-
-                {/* Walkthrough Video Preview inside Project Modal if available */}
-                {selectedProject.walkthroughVideo && (
+                ) : selectedProject.walkthroughVideo && (
                   <div style={{ marginBottom: "2.5rem", background: "var(--bg-modal-card)", padding: "1.5rem", borderRadius: "8px", border: "1px solid var(--border-subtle)" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
                       <span style={{ fontSize: "0.72rem", letterSpacing: "2px", textTransform: "uppercase", color: "#e8651c", fontWeight: 700, display: "inline-flex", alignItems: "center", gap: "6px" }}>
@@ -960,43 +1229,9 @@ export default function ProjectsPage() {
                   </div>
                 )}
 
-                <div className="responsive-form-grid" style={{ borderTop: "1px solid var(--border-subtle)", paddingTop: "2rem", marginBottom: "2.5rem" }}>
-                  <div>
-                    <h4 style={{ fontSize: "0.75rem", letterSpacing: "2px", textTransform: "uppercase", color: "#e8651c", marginBottom: "1rem" }}>
-                      Curated Material Palette
-                    </h4>
-                    <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem" }}>
-                      {selectedProject.materials.map((m, idx) => (
-                        <div key={idx} style={{ display: "flex", alignItems: "center", gap: "0.75rem", color: "var(--text-secondary)", fontSize: "0.9rem" }}>
-                          <Check size={14} color="#e8651c" /> {m}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <h4 style={{ fontSize: "0.75rem", letterSpacing: "2px", textTransform: "uppercase", color: "#e8651c", marginBottom: "1rem" }}>
-                      Scope of Works
-                    </h4>
-                    <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem" }}>
-                      {selectedProject.scope.map((s, idx) => (
-                        <div key={idx} style={{ display: "flex", alignItems: "center", gap: "0.75rem", color: "var(--text-secondary)", fontSize: "0.9rem" }}>
-                          <Check size={14} color="#e8651c" /> {s}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid var(--border-subtle)", paddingTop: "2rem", flexWrap: "wrap", gap: "1rem" }}>
-                  <div>
-                    <span style={{ fontSize: "0.72rem", letterSpacing: "1.5px", textTransform: "uppercase", color: "var(--text-muted)", display: "block" }}>
-                      Location &amp; Scale
-                    </span>
-                    <strong style={{ color: "var(--text-primary)", fontSize: "1.1rem" }}>{selectedProject.location}</strong>
-                  </div>
+                <div style={{ display: "flex", justifyContent: "center", alignItems: "center", borderTop: "1px solid var(--border-subtle)", paddingTop: "2rem" }}>
                   <ForgeButton href="/contact" variant="shimmer" onClick={() => setSelectedProject(null)}>
-                    <span>COMMISSION A RESIDENCE →</span>
+                    <span>ENQUIRE NOW →</span>
                   </ForgeButton>
                 </div>
               </div>

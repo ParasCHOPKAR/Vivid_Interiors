@@ -75,7 +75,7 @@ export default function AboutPage() {
         stage2Line2={["Meets", "Interiors"]}
         leftImage="/images/vivid_about_dsc07443.webp"
         centerImage="/images/about-hero-center.jpg"
-        rightImage="/images/vivid_about_dsc07477.webp"
+        rightImage="/images/about-hero-right.jpg"
         interiorImage="/images/vivid_about_dsc07453.webp"
         portalImage="/images/vivid_about_dsc07376.webp"
         marqueeBrands={[
